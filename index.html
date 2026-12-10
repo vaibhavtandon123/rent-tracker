@@ -441,22 +441,6 @@ form:has(.efs input[value="sub"]:checked) .ef-sub,form:has(.efs input[value="dir
 .rb-now{display:flex;justify-content:space-between;gap:10px}.rb-now span{color:var(--muted)}.rb-now b{font-family:var(--display)}
 .rentbox .nr{display:none}.rentbox:has(#r-newon:checked) .nr{display:grid}.rentbox:has(#r-newon:checked) p.nr{display:block}
 
-/* Electricity colour */
-:root{--elec-bg:#FFF1BF;--elec-ink:#6B4E00;--elec-line:#E8C65A}
-:root[data-theme="dark"]{--elec-bg:#3A3112;--elec-ink:#F3D772;--elec-line:#6B5A1E}
-.p-elec{background:var(--elec-bg);color:var(--elec-ink)}
-.p-elec::before{display:none}
-.p-elec.due{box-shadow:inset 0 0 0 1px var(--elec-line)}
-.pt-elec{background:var(--elec-bg)!important;color:var(--elec-ink)!important}
-.pt-elec::before{content:"⚡ "}
-.ecol{background:color-mix(in srgb,var(--elec-bg) 55%,transparent)}
-.kv-elec,.li-elec{background:var(--elec-bg)!important}
-.kv-elec > span:first-child{color:var(--elec-ink)}
-.elec-row{background:var(--elec-bg);border-color:var(--elec-line);gap:12px}
-.elec-row b{color:var(--elec-ink)}
-.ezap{font-size:22px;line-height:1}
-.etag{background:var(--elec-bg);color:var(--elec-ink);border:0;border-radius:6px;padding:6px 10px}
-[data-action="bijli"]{background:var(--elec-bg)!important;border-color:var(--elec-line)!important;color:var(--elec-ink)!important}
 /* Required details and adding one in place */
 .req{display:inline-block;font-size:11.5px;font-weight:600;color:var(--over);border:1px solid currentColor;border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:1px}
 .kv-add{display:grid!important;gap:8px;background:var(--sunk)}
@@ -464,6 +448,44 @@ form:has(.efs input[value="sub"]:checked) .ef-sub,form:has(.efs input[value="dir
 .kv-add input,.kv-add textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;font:inherit}
 .inedit form{margin-top:4px}
 .pextra{display:grid;gap:8px;padding:10px 14px;background:var(--part-bg);border-radius:8px;margin:6px 0 10px}
+
+/* v63 */
+input[type="date"],input[type="time"],input[type="month"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:40px;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.dbody{will-change:transform}
+@media (min-width:761px){
+  html,body{overflow:hidden}
+  .app{height:100vh;height:100dvh}
+  .side{height:100vh;height:100dvh;overflow:hidden;padding-bottom:14px}
+  .side-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain;margin:0 -12px;padding:0 12px}
+  .side-foot{margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+}
+.nav-add{border:0;background:none;color:var(--side-mute);font:inherit;font-size:13px;font-weight:600;text-align:left;padding:6px 10px;cursor:pointer;border-radius:6px}
+.nav-add:hover{color:var(--gold);background:rgba(255,255,255,.06)}
+.nav .count.pend{color:#FFD27A;font-weight:600}
+/* small UPI screenshot button */
+.drop.drop-sm{padding:8px 12px;gap:10px;border-width:1px;background:transparent;width:max-content;max-width:100%}
+.drop.drop-sm .ic{width:28px;height:28px;background:var(--accent-soft)}
+.drop.drop-sm .ic svg{width:16px;height:16px}
+.drop.drop-sm b{font-size:13.5px}
+.drop.drop-sm #ocr-msg{display:block;font-size:12px}
+/* notes */
+.ntag{border:1px solid var(--line);background:var(--surface);border-radius:99px;font:inherit;font-size:12px;font-weight:600;padding:1px 8px;margin-left:6px;cursor:pointer;color:var(--ink);vertical-align:1px}
+.ntag:hover{border-color:var(--side)}
+.li.hl{background:var(--part-bg)}
+.nedit{display:grid;gap:8px;flex:1}
+/* settings tabs */
+.stabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:16px;max-width:620px}
+.stab{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:9px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
+.stab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--side)}
+.stab .n{background:var(--over);color:#fff;border-radius:99px;font-size:11.5px;padding:0 6px;margin-left:4px}
+/* settled months */
+.cmbox{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.cm-sum{padding:10px 12px;border-radius:8px;background:var(--sunk);font-size:13.5px}
+.dzone{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+/* electricity to do */
+.etodo .li .main .t{font-weight:600}
+.tsum-v.soft{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -578,8 +600,8 @@ function call(fn,...args){ return new Promise((res,rej)=>{
 const errMsg = e => String(e&&e.message||e||"");
 function userErr(e){ const m=errMsg(e); if(m.includes("BAD_EMAIL")) return "Check the email address."; return m.includes("WRONG_PASSWORD")?"Current password is wrong.":m.includes("SHORT_PASSWORD")?"Password must be at least 8 characters.":m.includes("BAD_USER_ID")?"User ID: 3 to 30 letters or numbers, no spaces.":m.includes("KEEP_ONE_ADMIN")?"You can't remove or demote your own admin account.":m.includes("NOT_ALLOWED")?"Only an admin can do that.":"Couldn't save. Check your internet and try again."; }
 let S = null, rev = 0, saving = false, dirty = false, syncState = "saved", folderUrl = "", readableUrl = "";
-const APP_VERSION = 62;
-const VERSIONS = [[1, "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], [2, "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], [3, "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], [4, "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], [5, "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], [6, "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], [7, "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], [8, "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], [9, "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], [10, "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], [11, "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], [12, "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], [13, "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], [14, "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], [15, "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], [16, "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], [17, "16 Oct 2026", "Remove a tenant's app login."], [18, "16 Oct 2026", "Delete a sign-up registration; safer saving."], [19, "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], [20, "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], [21, "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], [22, "17 Oct 2026", "Move-in date in the flat form."], [23, "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], [24, "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], [25, "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], [26, "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], [27, "18 Oct 2026", "Smoother popups that close with a swipe."], [28, "18 Oct 2026", "Meter fix: old reading editable for each month."], [29, "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], [30, "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], [31, "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], [32, "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], [33, "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], [34, "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], [35, "25 Oct 2026", "Electricity labels show the 15th–15th period."], [36, "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], [37, "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], [38, "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], [39, "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], [40, "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], [41, "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], [42, "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], [43, "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], [44, "4 Nov 2026", "Tenants listed by building, then flat number."], [45, "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], [46, "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], [47, "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], [48, "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], [49, "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], [50, "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], [51, "5 Nov 2026", "\"Not entered · Add\" stays on one line."], [52, "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], [53, "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], [54, "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], [55, "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], [56, "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], [57, "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], [58, "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], [59, "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], [60, "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], [61, "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], [62, "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; ⚡ colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."]];
+const APP_VERSION = 63;
+const VERSIONS = [[1, "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], [2, "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], [3, "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], [4, "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], [5, "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], [6, "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], [7, "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], [8, "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], [9, "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], [10, "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], [11, "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], [12, "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], [13, "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], [14, "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], [15, "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], [16, "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], [17, "16 Oct 2026", "Remove a tenant's app login."], [18, "16 Oct 2026", "Delete a sign-up registration; safer saving."], [19, "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], [20, "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], [21, "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], [22, "17 Oct 2026", "Move-in date in the flat form."], [23, "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], [24, "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], [25, "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], [26, "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], [27, "18 Oct 2026", "Smoother popups that close with a swipe."], [28, "18 Oct 2026", "Meter fix: old reading editable for each month."], [29, "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], [30, "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], [31, "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], [32, "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], [33, "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], [34, "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], [35, "25 Oct 2026", "Electricity labels show the 15th–15th period."], [36, "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], [37, "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], [38, "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], [39, "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], [40, "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], [41, "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], [42, "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], [43, "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], [44, "4 Nov 2026", "Tenants listed by building, then flat number."], [45, "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], [46, "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], [47, "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], [48, "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], [49, "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], [50, "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], [51, "5 Nov 2026", "\"Not entered · Add\" stays on one line."], [52, "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], [53, "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], [54, "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], [55, "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], [56, "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], [57, "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], [58, "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], [59, "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], [60, "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], [61, "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], [62, "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."], [63, "10 Dec 2026", "Notes can be edited; a note that tags a tenant shows a small note mark next to their name on the building page. Building settings button on each building page, with Mark old months as settled (nothing pre-ticked, shows what will change, Undo). Advanced settings removed: Rent and stay is shown plainly, Meter changed is in the room's Electricity box, Delete tenant is at the bottom of More. Settings page with tabs: My account, Team, Tenant logins, Messages, Data & backup; + Add building in the menu. Electricity to do on the Dashboard after the bill date. Rent not yet due shows in plain colour. Small UPI screenshot button. Date and time boxes fit on phones. Boxes spring back at the ends. Files that won't open say why, with Open in Google Drive. Left menu stays still on iPad and computer, Sign out pinned. No yellow electricity colour or lightning icons."]];
 const fileCache = {};
 function emptyState(){ return { version:1, units:[], payments:[], expenses:[], settlements:[], docs:[], meta:{ pinHash:null, created:Date.now() } }; }
 function fillFixedElec(st){ (st.units||[]).forEach(u=>{ if(u.vacant||u.selfElecFrom||u.elecType!=="fixed"||!(+u.elecFixed>0)) return; const from=[u.elecFrom||CUR,u.startMonth||CUR].sort().pop(); if(from>CUR) return; u.bijli=u.bijli||{}; monthsBetween(from,CUR).forEach(m=>{ if(u.bijli[m]==null||u.bijli[m]==="") u.bijli[m]=+u.elecFixed; }); }); }
@@ -778,7 +800,7 @@ function statusPills(u,ym){
   const s=status(u,ym); if(s==="vacant"||s==="ns") return pill(s,u,ym);
   const late=todayISO()>dueDateOf(u,ym), rd=rentDue(u,ym);
   let h=s==="paid"?`<span class="pill p-paid">Rent paid</span>`:s==="closed"?`<span class="pill p-closed">Rent closed</span>`:`<span class="pill ${late?"p-overdue":s==="partial"?"p-partial":"p-upcoming"}" title="${late?"Overdue":"Due "+shortDate(dueDateOf(u,ym))}">Rent ${money(rd)}</span>`;
-  if(bijliFor(u,ym)>0) h+=elecPaid(u,ym)?` <span class="pill p-elec">⚡ Electricity paid ✓</span>`:isClosed(u,ym,"elec")?` <span class="pill p-elec">⚡ Electricity closed</span>`:` <span class="pill p-elec due">⚡ Electricity ${money(elecDue(u,ym))}</span>`;
+  if(bijliFor(u,ym)>0) h+=elecPaid(u,ym)?` <span class="pill p-paid">Electricity paid</span>`:isClosed(u,ym,"elec")?` <span class="pill p-closed">Electricity closed</span>`:` <span class="pill p-partial">Electricity ${money(elecDue(u,ym))}</span>`;
   return `<span class="spills">${h}</span>`;
 }
 const pill=(s,u,ym)=>`<span class="pill p-${s}">${s==="upcoming"&&u?"Due "+shortDate(dueDateOf(u,ym)):STATUS_TXT[s]}</span>`;
@@ -897,12 +919,23 @@ document.addEventListener("gesturestart",e=>{ try{ e.preventDefault(); }catch(_)
   const canScroll=(el,ax)=>{ const st=getComputedStyle(el), ov=ax==="y"?st.overflowY:st.overflowX; return /(auto|scroll)/.test(ov) && (ax==="y"?el.scrollHeight>el.clientHeight+1:el.scrollWidth>el.clientWidth+1); };
   document.addEventListener("touchstart",e=>{ const t=e.touches[0]; if(t){ sx=t.clientX; sy=t.clientY; } },{passive:true});
   const phone=window.matchMedia?matchMedia("(max-width:760px)"):{matches:true};
+  // Rubber-band: at the top or bottom of a box the content follows the finger a little, then springs back.
+  let rb=null, rbFrom=null;
+  const rbEnd=()=>{ if(rb){ const b=rb; b.style.transition=reducedMotion()?"none":"transform .45s cubic-bezier(.22,1.2,.36,1)"; b.style.transform=""; setTimeout(()=>{ b.style.transition=""; },480); } rb=null; rbFrom=null; };
+  document.addEventListener("touchend",rbEnd,{passive:true}); document.addEventListener("touchcancel",rbEnd,{passive:true});
   document.addEventListener("touchmove",e=>{
     if(!e.cancelable) return;
     if(e.touches.length>1){ e.preventDefault(); return; }
-    if(!phone.matches) return;
     const t=e.touches[0]; if(!t) return;
     const dx=t.clientX-sx, dy=t.clientY-sy, ax=Math.abs(dx)>Math.abs(dy)?"x":"y";
+    const dw=e.target.closest&&e.target.closest(".drawer");
+    if(dw&&ax==="y"&&!(e.target.closest("input,textarea,select,.tscroll"))){
+      const top=dw.scrollTop<=0, bottom=dw.scrollTop+dw.clientHeight>=dw.scrollHeight-1;
+      if((dy>0&&top)||(dy<0&&bottom)||rb){
+        const body=dw.querySelector(".dbody"); if(body){ if(rbFrom===null) rbFrom=dy; const off=dy-rbFrom; if(rb||(off>0&&top)||(off<0&&bottom)){ rb=body; const m=off/(1+Math.abs(off)/220)*0.55; body.style.transition="none"; body.style.transform=`translateY(${m}px)`; e.preventDefault(); return; } }
+      } else rbFrom=null;
+    }
+    if(!phone.matches) return;
     for(let el=e.target; el && el!==document.body && el!==document.documentElement; el=el.parentElement){
       if(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT") return;
       if(canScroll(el,ax)){
@@ -920,14 +953,14 @@ function renderMobileNav(){
   const cur = v => ui.view===v?' aria-current="page"':'';
   const chips=$("bchips"), tabs=$("tabbar"); if(!chips||!tabs) return;
   chips.innerHTML = `<button class="bchip" type="button" data-nav="dash"${cur("dash")}>All</button>`+BKEYS.map(k=>{ const o=ov(k); return `<button class="bchip" type="button" data-nav="${k}"${cur(k)}><span class="bdot" style="background:${bcolor(k)}"></span>${esc(BUILDINGS[k].name)}${o?`<span class="n">${o}</span>`:""}</button>`; }).join("");
-  const more=["rooms","expenses","moveouts","backup","settings"].includes(ui.view);
+  const more=["rooms","expenses","moveouts","settings"].includes(ui.view);
   const tb=(v,label,icon)=>`<button type="button" data-nav="${v}"${cur(v)}>${icon}<span>${label}</span></button>`;
   tabs.innerHTML = tb("dash","Home",I.dash)+tb("payments","Payments",I.pay)+`<button type="button" class="tplus" data-action="pay" aria-label="Record payment"><span class="pc">+</span><span>Record</span></button>`+tb("tenants","Tenants",I.ten)+`<button type="button" data-action="more-menu"${more?' aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button>`;
 }
 function dMore(){
   const it=(v,label,icon)=>`<button class="li click" type="button" data-action="more-go" data-v="${v}" style="width:100%;border:0;background:none;text-align:left;font:inherit;display:flex;align-items:center;gap:12px;padding:14px 16px"><span style="width:22px;height:22px;display:inline-flex">${icon}</span><b style="flex:1">${label}</b><span class="muted">›</span></button>`;
   return `${head("More","Signed in as "+(ME?ME.name:""))}
-  <div class="list">${it("rooms","Rooms",I.room)}${it("expenses","Expenses",I.exp)}${it("moveouts","Move-outs & deposits",I.out)}${it("backup","Google Drive & backup",I.backup)}${it("settings",isAdmin()?"Account & users":"Account",I.set)}</div>
+  <div class="list">${it("rooms","Rooms",I.room)}${it("expenses","Expenses",I.exp)}${it("moveouts","Move-outs & deposits",I.out)}${it("settings","Settings",I.set)}</div>
   <div class="actions" style="justify-content:space-between;align-items:center"><button class="linkbtn verbtn" type="button" data-action="versions">Version ${APP_VERSION} · see all versions</button><button class="btn sm" type="button" data-action="logout">Sign out</button></div>`;
 }
 function renderSide(){
@@ -935,22 +968,26 @@ function renderSide(){
   const nb = (v,label,icon,count,alert) => `<button type="button" data-nav="${v}" ${ui.view===v?'aria-current="page"':""}>${icon}<span>${label}</span>${count!=null?`<span class="count ${alert?"alert":""}">${count}</span>`:""}</button>`;
   const bdot = c => `<span class="bdot" style="background:${c}"></span>`;
 
-  $("side").innerHTML = `
+  if(isAdmin()&&ui.tenants==null){ ui.tenants="loading"; call("listTenants").then(r=>{ ui.tenants=r; renderSide(); }).catch(()=>{ ui.tenants={tenants:[],pending:[]}; }); }
+  const pend=ui.tenants&&ui.tenants.pending?ui.tenants.pending.length:0;
+  $("side").innerHTML = `<div class="side-scroll">
     <div class="brand"><div class="logo">${LOGO_SVG}</div><div><b>Rent Tracker</b><span>${BKEYS.length} building${BKEYS.length===1?"":"s"}, ${S.units.length} rooms</span></div></div>
     <nav class="nav" aria-label="Main">${nb("dash","Dashboard",I.dash)}${nb("payments","Payments",I.pay)}${nb("tenants","Tenants",I.ten,(S.tenants||[]).filter(t=>unitOfTenant(t)).length)}${nb("rooms","Rooms",I.room)}</nav>
     <nav class="nav" aria-label="Buildings"><div class="nav-label">Buildings</div>
       ${BKEYS.map(k=>{ const o=overdue(k); return nb(k,BUILDINGS[k].name,bdot(bcolor(k)), o?o+" overdue":S.units.filter(u=>u.b===k).length, o>0); }).join("")}
+      ${isAdmin()?`<button type="button" class="nav-add" data-action="bldg-new">+ Add building</button>`:""}
     </nav>
     <nav class="nav" aria-label="More"><div class="nav-label">More</div>
-      ${nb("expenses","Expenses",I.exp)}${nb("moveouts","Move-outs & deposits",I.out)}${nb("backup","Google Drive & backup",I.backup)}${nb("settings",isAdmin()?"Account & users":"Account",I.set)}
-    </nav>
+      ${nb("expenses","Expenses",I.exp)}${nb("moveouts","Move-outs & deposits",I.out)}${nb("settings","Settings",I.set)}${pend?`<style>.nav [data-nav="settings"]::after{content:"${pend} waiting";margin-left:auto;font-size:12px;font-weight:600;color:#FFD27A}</style>`:""}
+    </nav></div>
     <div class="side-foot"><button class="linkbtn verbtn" type="button" data-action="versions" title="See all app versions">Version ${APP_VERSION}</button>${syncHTML()}<span>Signed in as <b style="color:var(--ink)">${esc(ME?ME.name:"")}</b></span><button class="btn sm" type="button" data-action="logout">Sign out</button></div>`;
 }
 const TITLES = { dash:["Dashboard",""], payments:["Payments","All rent received"], 
-  expenses:["Expenses","Repairs, bills, tax and staff"], moveouts:["Move-outs & deposits","Deposit settlements and past tenants"], backup:["Google Drive & backup","Where your data is kept"], settings:["Account","Your sign-in and who can use the app"],
+  expenses:["Expenses","Repairs, bills, tax and staff"], moveouts:["Move-outs & deposits","Deposit settlements and past tenants"], backup:["Settings",""], settings:["Settings","Your account, team, tenant logins, messages and backup"],
   tenants:["Tenants","Everyone who has rented from you, current and past"], rooms:["Rooms","Fixed rent, deposit and details for each room"] };
 function render(){
   if(!S) return;
+  if(ui.view==="backup"){ ui.view="settings"; ui.setTab="data"; }
   renderSide(); renderMobileNav();
   $("month-label").textContent = monthLabel(ui.month,true);
   if(!isBView(ui.view)&&!TITLES[ui.view]) ui.view="dash";
@@ -966,6 +1003,22 @@ function backupBanner(){
   if(!S.units.length) return `<div class="banner info"><span><b>Welcome to Rent Tracker.</b> Bring in your flats, tenants and payments from the offline app's backup file, or start by adding flats.</span><button class="btn primary sm" type="button" data-nav="backup">Import data</button></div>`;
   return "";
   return `<div class="banner"><span><b>${S.meta.lastBackup?"No backup for "+Math.floor(days)+" days.":"You haven't backed up yet."}</b> Your data lives only on this Mac. Save a copy to Google Drive.</span><button class="btn primary sm" type="button" data-action="do-backup">Back up now</button></div>`;
+}
+// After a building's bill date: what electricity work is still open this month.
+function elecTodo(){
+  if(ui.month!==CUR) return "";
+  const day=+todayISO().slice(8,10), items=[];
+  BKEYS.forEach(k=>{ const c=cyc(k); if(c!==1&&day<c) return;
+    const us=S.units.filter(u=>u.b===k&&!vacantIn(u,CUR)).sort(byName), per=elecPeriod(k,CUR);
+    const sub=us.filter(u=>elecTypeOf(u)==="sub"&&(u.meter||{})[CUR]==null&&!(+((u.bijli||{})[CUR])||0));
+    const man=us.filter(u=>elecTypeOf(u)==="manual"&&!(+((u.bijli||{})[CUR])||0));
+    const dir=us.filter(u=>elecTypeOf(u)==="direct"&&!selfPaidFor(u,CUR));
+    if(sub.length) items.push({k,t:"Sub-meter readings not entered",s:sub.length+" room"+(sub.length>1?"s":"")+", "+per});
+    if(man.length) items.push({k,t:"Electricity amount not entered",s:man.map(u=>short(u.name)).join(", ")+", "+per});
+    if(dir.length) items.push({k,t:"Own meter bill not confirmed",s:dir.map(u=>short(u.name)+(u.tenant?" ("+String(u.tenant).split(" ")[0]+")":"")).join(", ")});
+  });
+  if(!items.length) return "";
+  return `<section class="etodo"><div class="sec-head"><h2>Electricity to do</h2></div><div class="card"><div class="list" style="border:0">${items.map(x=>`<div class="li"><div class="main"><div class="t">${esc(bname(x.k))}: ${esc(x.t)}</div><div class="s" style="white-space:normal">${esc(x.s)}</div></div><button class="btn sm" type="button" data-action="bijli" data-b="${x.k}">Open</button></div>`).join("")}</div></div></section>`;
 }
 function vDash(){
   const t=totals(ui.month); const pct=t.expected?Math.min(100,t.collected/t.expected*100):0;
@@ -994,6 +1047,7 @@ function vDash(){
     </div>`; }).join("")}
     <div class="legend" aria-hidden="true"><span class="s-paid">Paid</span><span class="s-partial">Part paid</span><span class="s-overdue">Overdue</span><span class="s-upcoming">Not due yet</span><span class="s-vacant">Vacant</span></div>
   </section>
+  ${elecTodo()}
   ${(()=>{ const dn=(S.notes||[]).filter(n=>n.date&&!n.done).sort((a,b)=>a.date.localeCompare(b.date)); return dn.length?`<section><div class="sec-head"><h2>Notes with dates</h2></div><div class="card"><div class="list">${dn.map(n=>`<div style="cursor:pointer" data-action="notes" data-b="${esc(n.b)}" data-ym="${n.ym}">${noteRow(n,true)}</div>`).join("")}</div></div></section>`:""; })()}
   <section>
     <div class="sec-head"><h2>Not paid yet</h2><button class="btn primary sm" type="button" data-action="pay">+ Record payment</button></div>
@@ -1023,7 +1077,11 @@ function noteRow(n,showB){ const late=n.date&&!n.done&&n.date<todayISO();
   return `<div class="li" style="align-items:flex-start"><input type="checkbox" data-note="${n.id}" ${n.done?"checked":""} aria-label="Done" style="width:18px;height:18px;margin-top:3px;flex:none">
     <div class="main" style="${n.done?"opacity:.5;text-decoration:line-through":""}"><div class="t" style="white-space:normal;font-weight:500">${noteHTML(n)}</div>
     <div class="s" style="white-space:normal">${n.date?`<b style="color:${late?"var(--over)":"var(--ink)"}">📅 ${esc(dateLabel(n.date))}</b> · `:""}${showB?esc(bname(n.b))+" · ":""}${esc(n.by||"")}${n.by?" · ":""}${esc(shortDate(new Date(n.created).toISOString().slice(0,10)))}</div></div>
-    <button class="btn sm ghost" type="button" data-action="del-note" data-id="${n.id}" aria-label="Delete note">✕</button></div>`; }
+    <button class="btn sm ghost" type="button" data-action="note-edit" data-id="${n.id}">Edit</button><button class="btn sm ghost" type="button" data-action="del-note" data-id="${n.id}" aria-label="Delete note">✕</button></div>`; }
+function noteEditRow(n){ return `<div class="li" style="align-items:flex-start"><form data-form="note-edit" data-id="${n.id}" class="nedit">
+    <textarea name="text" required style="min-height:70px;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface)">${esc(n.text)}</textarea>
+    <div class="actions" style="align-items:flex-end"><div class="field" style="flex:0 1 190px"><label for="ne-date-${n.id}">Date (optional)</label><input id="ne-date-${n.id}" name="date" type="date" value="${esc(n.date||"")}"></div>
+    <button class="btn sm primary" type="submit">Save</button><button class="btn sm" type="button" data-action="note-edit-cancel">Cancel</button></div></form></div>`; }
 function dNotes(d){
   const k=d.b, ym=d.ym||ui.month, list=notesFor(k,ym);
   return `${head("Notes · "+esc(monthLabel(ym,true)), esc(bname(k)))}
@@ -1035,7 +1093,7 @@ function dNotes(d){
         <button class="btn" type="button" data-action="note-at">@ Tag tenant</button><button class="btn primary" type="submit">Add note</button></div>
       <span class="hint" style="margin:0">Notes with a date also show on the Dashboard until they are ticked.</span>
     </form>
-    ${list.length?`<div class="list">${list.map(n=>noteRow(n,false)).join("")}</div>`:`<p class="hint">No notes for ${esc(monthLabel(ym,true))} yet.</p>`}
+    ${list.length?`<div class="list">${list.map(n=>d.editNote===n.id?noteEditRow(n):(d.focus===n.id?noteRow(n,false).replace('<div class="li"','<div class="li hl"'):noteRow(n,false))).join("")}</div>`:`<p class="hint">No notes for ${esc(monthLabel(ym,true))} yet.</p>`}
   </div>`;
 }
 function noteSuggest(){
@@ -1048,36 +1106,45 @@ function noteSuggest(){
 function vBuilding(k){
   const us=S.units.filter(u=>u.b===k).sort(byName); const t=totals(ui.month,k);
   return `<div class="filters"><div class="small muted">${t.occupied} of ${t.count} occupied · ${money(t.collected)} of ${money(t.expected)} collected in ${esc(monthLabel(ui.month))}</div>
-    <div class="actions"><button class="btn sm" type="button" data-action="bijli" data-b="${k}">⚡ Electricity · ${esc(elecShort(k,ui.month))}</button><button class="btn sm" type="button" data-action="sendbills" data-b="${k}">Send bills</button><button class="btn sm" type="button" data-action="new-unit" data-b="${k}">+ Add flat</button><button class="btn sm" type="button" data-action="notes" data-b="${k}">Notes${(()=>{ const n=notesFor(k,ui.month).filter(x=>!x.done).length; return n?" · "+n:""; })()}</button><button class="btn primary sm" type="button" data-action="pay" data-b="${k}">+ Record payment</button></div></div>
-  <div class="card">${us.length?`<div class="tscroll"><table class="table cards"><thead><tr><th>Flat</th><th>Tenant</th><th class="num">Rent</th><th class="num ecol">⚡ Electricity${cyc(k)!==1?`<div class="small muted" style="text-transform:none;letter-spacing:0;font-weight:500">${esc(elecShort(k,ui.month))}</div>`:""}</th><th class="hide-sm">Due date</th><th>Status</th></tr></thead><tbody>
+    <div class="actions"><button class="btn sm" type="button" data-action="bijli" data-b="${k}">Electricity · ${esc(elecShort(k,ui.month))}</button><button class="btn sm" type="button" data-action="sendbills" data-b="${k}">Send bills</button><button class="btn sm" type="button" data-action="new-unit" data-b="${k}">+ Add flat</button><button class="btn sm" type="button" data-action="notes" data-b="${k}">Notes${(()=>{ const n=notesFor(k,ui.month).filter(x=>!x.done).length; return n?" · "+n:""; })()}</button>${isAdmin()?`<button class="btn sm" type="button" data-action="bldg-edit" data-id="${k}">Building settings</button>`:""}<button class="btn primary sm" type="button" data-action="pay" data-b="${k}">+ Record payment</button></div></div>
+  <div class="card">${us.length?`<div class="tscroll"><table class="table cards"><thead><tr><th>Flat</th><th>Tenant</th><th class="num">Rent</th><th class="num ecol">Electricity${cyc(k)!==1?`<div class="small muted" style="text-transform:none;letter-spacing:0;font-weight:500">${esc(elecShort(k,ui.month))}</div>`:""}</th><th class="hide-sm">Due date</th><th>Status</th></tr></thead><tbody>
     ${us.map(u=>{ const s=status(u,ui.month), vac=vacantIn(u,ui.month), pt=vac?pastTenantIn(u,ui.month):null; return `<tr class="click" data-open="${u.id}"><td><span class="flatno">${esc(short(u.name))}</span></td>
-      <td>${vac?(pt?`<span class="vacant-t">${esc(pt.tenant)} (moved out)</span>`:`<span class="vacant-t">Vacant</span>`):`<span class="tname">${esc(u.tenant)}</span>`}<div class="small muted">${esc(u.name)}${vac?"":`<span class="show-sm"> · due ${ordinal(dueDayOf(u))}</span>`}</div></td>
+      <td>${vac?(pt?`<span class="vacant-t">${esc(pt.tenant)} (moved out)</span>`:`<span class="vacant-t">Vacant</span>`):`<span class="tname">${esc(u.tenant)}</span>${(()=>{ const ns=(S.notes||[]).filter(n=>n.b===k&&n.ym===ui.month&&!n.done&&u.tenantId&&(n.tenantIds||[]).includes(u.tenantId)); return ns.length?`<button type="button" class="ntag" data-action="notes" data-b="${k}" data-ym="${ui.month}" data-focus="${ns[0].id}" title="${esc(ns.map(n=>n.text).join(" / "))}">📝${ns.length>1?" "+ns.length:""}</button>`:""; })()}`}<div class="small muted">${esc(u.name)}${vac?"":`<span class="show-sm"> · due ${ordinal(dueDayOf(u))}</span>`}</div></td>
       <td class="num">${vac?`<span class="muted">${stdRentFor(u,ui.month)!==null?money(stdRentFor(u,ui.month)):(u.rent?money(u.rent):"—")}</span>`:rentHTML(u,ui.month)}</td>
       <td class="num ecol">${vac?(elecTypeOf(u)==="sub"&&meterUnits(u,ui.month)!=null?`<span class="small muted">${+meterUnits(u,ui.month).toFixed(2)} units · ${unkOcc(u,ui.month)?"Unknown "+money((u.unknownElec||{})[ui.month]||0)+" · not collected":"not billed"}</span>`:`<span class="muted">—</span>`):selfElec(u,ui.month)?`<span class="small muted">Own bill</span>`:bijliFor(u,ui.month)?`<div>${isSub(k)&&meterUnits(u,ui.month)!=null?`<span class="small muted">${+meterUnits(u,ui.month).toFixed(2)} units · </span>`:""}${money(bijliFor(u,ui.month))}</div>`:`<span class="muted">—</span>`}</td>
       <td class="hide-sm">${vac?"":dueText(u)}${!vac&&u.payAfter?`<div class="small muted">not in advance</div>`:""}</td><td>${statusPills(u,ui.month)}</td></tr>`; }).join("")}
   </tbody></table></div>`:`<div class="empty">No flats added yet.<br><br><button class="btn primary" type="button" data-action="new-unit" data-b="${k}">+ Add the first flat</button></div>`}</div>
-  ${isAdmin()?closeMonthsHTML(k):""}`;
+`;
 }
 function closedPeriodText(c){ const L=m=>monthLabel(m,true); return !c.from?"Beginning – "+L(c.to):c.from===c.to?L(c.to):L(c.from)+" – "+L(c.to); }
 function closeMonthsHTML(k){
   const us=S.units.filter(u=>u.b===k).sort(byName); if(!us.length) return "";
-  const st=us.map(u=>u.startMonth).filter(Boolean).sort()[0]||CUR, ms=monthsBetween(st<CUR?st:CUR,CUR), prev=shiftMonth(CUR,-1);
-  const opt=(m,sel)=>`<option value="${m}" ${m===sel?"selected":""}>${esc(monthLabel(m,true))}</option>`;
+  const st=us.map(u=>u.startMonth).filter(Boolean).sort()[0]||CUR, ms=monthsBetween(st<CUR?st:CUR,CUR);
+  const opt=m=>`<option value="${m}">${esc(monthLabel(m,true))}</option>`;
   const list=(S.closed||[]).filter(c=>c.b===k);
   const kinds=c=>[c.rent?"Rent":"",c.elec?"Electricity":""].filter(Boolean).join(", ");
   const flats=c=>c.units?("Flats "+c.units.map(id=>unitById(id)).filter(Boolean).sort(byName).map(u=>short(u.name)).join(", ")):"All flats";
-  return `<details class="adv danger" style="margin-top:16px" ${ui.cmOpen===k?"open":""}><summary>Advanced settings</summary><div class="advin">
-    <div><b>Close old months</b><div class="hint">Closed months are not counted as pending anywhere and show as "Closed". Nothing is deleted, and payments already recorded stay as they are. A closed period can be reopened at any time.</div></div>
-    <div class="actions" style="align-items:flex-end">
-      <div class="field" style="flex:1 1 150px"><label for="cm-from">From</label><select id="cm-from"><option value="">Beginning</option>${ms.map(m=>opt(m,"")).join("")}</select></div>
-      <div class="field" style="flex:1 1 150px"><label for="cm-to">To</label><select id="cm-to">${ms.slice().reverse().map(m=>opt(m,ms.includes(prev)?prev:CUR)).join("")}</select></div>
-    </div>
-    <div class="actions"><label class="chk" for="cm-rent"><input type="checkbox" id="cm-rent" checked> Rent</label><label class="chk" for="cm-elec"><input type="checkbox" id="cm-elec" checked> Electricity</label></div>
-    <label class="chk" for="cm-all"><input type="checkbox" id="cm-all" checked> All flats</label>
-    <div class="actions" style="padding-left:8px">${us.map(u=>`<label class="chk" for="cm-u-${u.id}"><input type="checkbox" id="cm-u-${u.id}" data-cmu="${u.id}" checked> ${esc(short(u.name))}${u.vacant?"":" · "+esc(u.tenant||"")}</label>`).join("")}</div>
-    <div><button class="btn danger" type="button" data-action="close-months" data-b="${k}">Close months</button></div>
-    ${list.length?`<div><div class="small" style="font-weight:700;margin-bottom:6px">Closed periods</div><div class="list">${list.map(c=>`<div class="li"><div class="main"><div class="t">${esc(closedPeriodText(c))}</div><div class="s">${esc(kinds(c))} · ${esc(flats(c))}</div></div><button class="btn sm" type="button" data-action="reopen-closed" data-id="${c.id}" data-b="${k}">Reopen</button></div>`).join("")}</div></div>`:""}
-  </div></details>`;
+  return `<div class="cmbox" data-b="${k}">
+    <div><h2 style="font-size:16px">Mark old months as settled</h2><p class="hint" style="margin:4px 0 0">For old months you don't want counted as pending. Nothing is deleted, payments stay as they are, and you can undo it any time.</p></div>
+    <div class="two"><div class="field"><label for="cm-from">From</label><select id="cm-from"><option value="">Choose…</option><option value="*">The very beginning</option>${ms.map(opt).join("")}</select></div>
+      <div class="field"><label for="cm-to">To</label><select id="cm-to"><option value="">Choose…</option>${ms.slice().reverse().map(opt).join("")}</select></div></div>
+    <div class="actions"><label class="chk" for="cm-rent"><input type="checkbox" id="cm-rent"> Rent</label><label class="chk" for="cm-elec"><input type="checkbox" id="cm-elec"> Electricity</label></div>
+    <label class="chk" for="cm-all"><input type="checkbox" id="cm-all"> All flats</label>
+    <div class="actions" style="padding-left:8px">${us.map(u=>`<label class="chk" for="cm-u-${u.id}"><input type="checkbox" id="cm-u-${u.id}" data-cmu="${u.id}"> ${esc(short(u.name))}${u.vacant?"":" ("+esc(String(u.tenant||"").split(" ")[0])+")"}</label>`).join("")}</div>
+    <div class="cm-sum" id="cm-sum">Choose the months, Rent or Electricity, and the flats.</div>
+    <div><button class="btn" type="button" data-action="close-months" data-b="${k}">Mark as settled</button></div>
+    ${list.length?`<div><div class="small" style="font-weight:700;margin-bottom:6px">Settled periods</div><div class="list">${list.map(c=>`<div class="li"><div class="main"><div class="t">${esc(closedPeriodText(c))}</div><div class="s">${esc(kinds(c))}, ${esc(flats(c))}</div></div><button class="btn sm" type="button" data-action="reopen-closed" data-id="${c.id}" data-b="${k}">Undo</button></div>`).join("")}</div></div>`:""}
+  </div>`;
+}
+function cmSummary(){
+  const box=document.querySelector(".cmbox"), out=$("cm-sum"); if(!box||!out) return; const k=box.dataset.b;
+  let from=($("cm-from")||{}).value||"", to=($("cm-to")||{}).value||""; const rent=!!($("cm-rent")||{}).checked, elec=!!($("cm-elec")||{}).checked, all=!!($("cm-all")||{}).checked;
+  if(all) document.querySelectorAll("input[data-cmu]").forEach(x=>x.checked=true);
+  const ids=Array.from(document.querySelectorAll("input[data-cmu]")).filter(x=>x.checked).map(x=>x.dataset.cmu);
+  if(!from||!to||(!rent&&!elec)||!ids.length){ out.textContent="Choose the months, Rent or Electricity, and the flats."; return; }
+  const f=from==="*"?"":from; if(f&&f>to){ out.textContent="The From month must be on or before the To month."; return; }
+  let amt=0, n=0; ids.map(unitById).filter(Boolean).forEach(u=>{ let a=0; if(!u.startMonth) return; monthsBetween(f&&f>u.startMonth?f:u.startMonth,to).forEach(m=>{ if(!movedInBy(u,m)||vacantIn(u,m)) return; if(rent&&!isClosed(u,m,"rent")) a+=rentDue(u,m); if(elec&&!isClosed(u,m,"elec")) a+=elecDue(u,m); }); if(a>0){ amt+=a; n++; } });
+  out.innerHTML=amt>0?`<b>${money(amt)}</b> pending from ${n} flat${n>1?"s":""} (${esc(closedPeriodText({from:f,to}))}) will be marked settled. You can undo this any time.`:`Nothing is pending in ${esc(closedPeriodText({from:f,to}))} for these flats. Marking it settled changes nothing now.`;
 }
 
 function vTenants(){
@@ -1106,7 +1173,7 @@ function filterTenantRows(){ const q=String(ui.tSearch||"").trim().toLowerCase()
 function vRooms(){
   return `<div class="filters"><div class="small muted">Tenants without a discount pay the room's fixed rent. Changing it updates their rent from the month you choose.</div><button class="btn primary sm" type="button" data-action="new-room">+ Add room</button></div>
   ${BKEYS.map(k=>{ const us=S.units.filter(u=>u.b===k).sort(byName); return `<section><div class="sec-head"><h2>${esc(BUILDINGS[k].name)}</h2><span class="small muted">${us.length} room${us.length===1?"":"s"}</span></div>
-    <div class="card">${us.length?`<div class="tscroll"><table class="table cards"><thead><tr><th>Room</th><th>Type</th><th class="hide-sm">Floor</th><th class="num">Fixed rent</th><th class="num">Deposit</th><th class="hide-sm ecol">⚡ Electricity</th><th>Now</th></tr></thead><tbody>
+    <div class="card">${us.length?`<div class="tscroll"><table class="table cards"><thead><tr><th>Room</th><th>Type</th><th class="hide-sm">Floor</th><th class="num">Fixed rent</th><th class="num">Deposit</th><th class="hide-sm ecol">Electricity</th><th>Now</th></tr></thead><tbody>
     ${us.map(u=>{ const sr=stdRentLatest(u); return `<tr class="click" data-room="${u.id}"><td><span class="flatno">${esc(short(u.name))}</span><div class="small muted">${esc(u.name)}</div></td><td>${esc(u.roomType||"—")}</td><td class="hide-sm">${esc(u.floor||"—")}</td>
       <td class="num">${sr!==null?money(sr):`<span class="muted">Not set</span>`}</td><td class="num">${u.stdDeposit?money(u.stdDeposit):`<span class="muted">—</span>`}</td><td class="hide-sm small ecol">${ELEC_SHORT[elecTypeOf(u)]}${elecTypeOf(u)==="fixed"?" "+money(u.elecFixed):""}${bpOf(u)&&elecTypeOf(u)!=="manual"?`<div class="muted">BP ${esc(bpOf(u))}</div>${elecTypeOf(u)==="direct"&&bpShared(u).length?`<span class="pill p-upcoming" style="margin-top:3px">Meter shared</span>`:""}`:""}</td>
       <td>${u.vacant?`<span class="pill p-vacant">Vacant</span>`:`<span class="small">${esc(u.tenant)}</span>${u.discount?discDot("Discounted price"):""}`}</td></tr>`; }).join("")}
@@ -1124,10 +1191,10 @@ function payHistory(list){
   list.forEach(p=>{ payParts(p).forEach(([k,lab,amt])=>{ if(!amt) return; const key=k==="oth"?p.month+"|"+lab:p.month; const m=sec[k][key]=sec[k][key]||{month:p.month,label:lab,items:[]}; m.items.push({p,amt}); }); });
   const table=(title,o,showLabel)=>{ const rows=Object.values(o).sort((a,b)=>b.month.localeCompare(a.month)||String(a.label).localeCompare(String(b.label))); if(!rows.length) return "";
     const tot=rows.reduce((s,r)=>s+r.items.reduce((x,i)=>x+i.amt,0),0);
-    return `<div class="box"><div style="padding:10px 14px;font-weight:700;background:${/⚡/.test(title)?"var(--elec-bg);color:var(--elec-ink)":"var(--sunk)"};border-bottom:1px solid var(--line)">${title}</div><div class="tscroll"><table class="table cards"><thead><tr><th>Month</th><th>Paid on</th><th class="num">Amount</th></tr></thead><tbody>
+    return `<div class="box"><div style="padding:10px 14px;font-weight:700;background:var(--sunk);border-bottom:1px solid var(--line)">${title}</div><div class="tscroll"><table class="table cards"><thead><tr><th>Month</th><th>Paid on</th><th class="num">Amount</th></tr></thead><tbody>
     ${rows.map(r=>{ const its=r.items.slice().sort((a,b)=>payKey(a.p).localeCompare(payKey(b.p))); return `<tr><td style="white-space:nowrap;vertical-align:top"><b>${esc(monthLabel(r.month))}</b>${showLabel?`<div class="small muted">${esc(r.label)}</div>`:""}</td><td style="vertical-align:top">${its.map(i=>`<div style="white-space:nowrap">${pDate(i.p,1)}${i.p.mode?` <span class="small muted">· ${esc(i.p.mode)}</span>`:""}</div>`).join("")}</td><td class="num" style="vertical-align:top">${its.map(i=>`<div><b>${money(i.amt)}</b></div>`).join("")}${its.length>1?`<div class="small muted">Total ${money(its.reduce((s,i)=>s+i.amt,0))}</div>`:""}</td></tr>`; }).join("")}
     <tr><td colspan="2"><b>Total</b></td><td class="num"><b>${money(tot)}</b></td></tr></tbody></table></div></div>`; };
-  return table("Rent",sec.rent)+table("⚡ Electricity",sec.elec)+table("Other charges",sec.oth,true);
+  return table("Rent",sec.rent)+table("Electricity",sec.elec)+table("Other charges",sec.oth,true);
 }
 let PAYSORT="date"; try{ PAYSORT=localStorage.getItem("rt_paysort")||"date"; }catch(_){}
 const payKey = p => (p.date || (p.month+"-01")) + (p.time||"") + String(p.created||"");
@@ -1201,23 +1268,13 @@ function vSettings(){
   if(isAdmin() && ui.tenants==null){ ui.tenants="loading"; call("listTenants").then(r=>{ ui.tenants=r; if(ui.view==="settings") render(); }).catch(()=>{ ui.tenants={tenants:[],pending:[]}; }); }
   const T = ui.tenants && ui.tenants.tenants ? ui.tenants : null;
   const roleTxt = r => r==="admin"?"Admin":"Full access";
-  return `<section class="card" style="padding:20px 22px;display:grid;gap:12px;max-width:620px;margin-bottom:16px">
-    <div class="sec-head" style="margin:0"><h2>Buildings</h2><button class="btn primary sm" type="button" data-action="bldg-new">+ Add building</button></div>
-    <div class="list">${BKEYS.map(k=>{ const n=S.units.filter(u=>u.b===k).length; return `<div class="li"><span style="width:10px;height:10px;border-radius:3px;background:${bcolor(k)};flex:none"></span><div class="main"><div class="t">${esc(BUILDINGS[k].name)}</div><div class="s">${esc(BUILDINGS[k].place||"")}${BUILDINGS[k].place?" · ":""}${n} flat${n===1?"":"s"}${BUILDINGS[k].subMeter?" · sub-meter billing":""}</div></div><button class="btn sm ghost" type="button" data-action="bldg-edit" data-id="${esc(k)}">Edit</button></div>`; }).join("")}</div>
-    <p class="hint" style="margin:0">After adding a building, open it from the left menu and use <b>+ Add flat</b>.</p>
-  </section>
-  <section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px">
-    <h2>Your account</h2>
-    <div class="field"><span class="lbl">Appearance on this device</span><div class="tabs" role="group" aria-label="Appearance">${[["light","Light"],["dark","Dark"],["auto","Same as device"]].map(([k,l])=>`<button type="button" data-action="theme" data-k="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</div></div>
-    <div class="box"><div class="kv"><span>Name</span><b>${esc(ME?ME.name:"")}</b></div><div class="kv"><span>User ID</span><b>${esc(ME?ME.id:"")}</b></div><div class="kv"><span>Access</span><b>${esc(roleTxt(ME&&ME.role))}</b></div></div>
-    <form data-form="pw-change">
-      <div class="two"><div class="field"><label for="pw-old">Current password</label><input id="pw-old" name="old" type="password" autocomplete="current-password" required></div>
-      <div class="field"><label for="pw-new">New password (8+ characters)</label><input id="pw-new" name="pw" type="password" autocomplete="new-password" minlength="8" required></div></div>
-      <div><button class="btn primary" type="submit">Change password</button></div>
-    </form>
-  </section>
+  const TABS = isAdmin() ? [["account","My account"],["team","Team"],["tlogins","Tenant logins"],["messages","Messages"],["data","Data & backup"]] : [["account","My account"],["data","Data & backup"]];
+  if(!TABS.some(x=>x[0]===ui.setTab)) ui.setTab="account";
+  const pendN = T&&T.pending ? T.pending.length : 0;
+  const tabs = `<div class="stabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" class="stab" data-action="set-tab" data-k="${k}" aria-selected="${ui.setTab===k}">${l}${k==="tlogins"&&pendN?`<span class="n">${pendN}</span>`:""}</button>`).join("")}</div>`;
+  if(ui.setTab==="team") return tabs+`
   ${isAdmin()?`<section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px">
-    <h2>Users</h2>
+    <h2>Team</h2>
     <p class="muted" style="margin:0">"Full access" users can see and change all data, including documents. Only an Admin can add users, remove them or reset passwords.</p>
     ${!Array.isArray(ui.users)?`<p class="hint">Loading…</p>`:`<div class="list">${ui.users.map(u=>{
       if(ui.confirmUser===u.id) return `<div class="li"><div class="confirm" style="flex:1"><span>Remove ${esc(u.name)} (${esc(u.id)})? They will be signed out everywhere.</span><div class="actions"><button class="btn sm danger" type="button" data-action="del-user" data-id="${esc(u.id)}">Remove</button><button class="btn sm" type="button" data-action="cancel-user">Cancel</button></div></div></div>`;
@@ -1233,14 +1290,15 @@ function vSettings(){
         <div class="field"><label for="ua-email">Email (gets tenant approval requests, alerts and reports)</label><input id="ua-email" name="email" type="email"></div>
         <div><button class="btn primary" type="submit">Add user</button></div>
       </form></details>
-  </section>`:""}
+  </section>`:""}`;
+  if(ui.setTab==="tlogins") return tabs+`
   ${isAdmin()?`<section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px">
-    <h2>Tenant accounts</h2>
+    <h2>Tenant logins</h2>
     <p class="muted" style="margin:0">Tenants sign up from the sign-in page. You get an email to approve them. They see only their own rent and electricity bills. When a tenant moves out, their sign-in stops but the record stays here.</p>
     ${T?(ui.bulk?`<form data-form="bulk-logins" class="box" style="padding:14px 16px;display:grid;gap:10px">
       <b>Create logins for current tenants</b>
       <span class="small muted">Every current tenant without a login gets one. Username = their full name (and mobile number, if saved). They must set their own password the first time they sign in.</span>
-      <div class="field"><label for="bl-pw">First password for everyone</label><input id="bl-pw" name="pw" type="text" minlength="8" required value="123456789"></div>
+      <div class="field"><label for="bl-pw">First password for everyone</label><input id="bl-pw" name="pw" type="text" minlength="8" required value="" placeholder="8 or more characters"></div>
       <div class="actions"><button class="btn primary" type="submit">Create logins</button><button class="btn" type="button" data-action="bulk-cancel">Cancel</button></div>
     </form>`:`<div><button class="btn" type="button" data-action="bulk-open">Create logins for current tenants</button></div>`):""}
     ${ui.bulkMade?`<div class="box" style="padding:12px 14px"><b>${ui.bulkMade.length?ui.bulkMade.length+" logins created":"Everyone already has a login"}</b>${ui.bulkMade.map(m=>`<div class="kv"><span>${esc(m.flat)}</span><b>${esc(m.username||"—")}${m.mobile?" · "+esc(m.mobile):""}</b></div>`).join("")}</div>`:""}
@@ -1248,29 +1306,35 @@ function vSettings(){
     ${T.pending.length?`<div><div class="eyebrow" style="margin-bottom:6px">Waiting for approval</div><div class="list">${T.pending.map(r=>`<div class="li"><div class="main"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.flat)} · ${esc(r.mobile)}${r.username?" · "+esc(r.username):""}${r.members?" · "+esc(r.members)+" people":""}</div>${r.address?`<div class="s">${esc(r.address)}</div>`:""}${r.livesThere?`<div class="s" style="color:var(--over)">⚠ ${esc(r.livesThere)} lives in this flat. Move them out first, or reject. If it is the same person, reject and use “Set up login” on their profile.</div>`:""}</div><button class="btn sm ghost" type="button" data-action="view-aadhaar" data-id="${esc(r.reqId)}">Aadhaar</button>${r.livesThere?"":`<button class="btn sm primary" type="button" data-action="approve-req" data-id="${esc(r.reqId)}">Approve</button>`}<button class="btn sm ghost danger" type="button" data-action="reject-req" data-id="${esc(r.reqId)}">Reject</button></div>`).join("")}</div></div>`:""}
     ${T.tenants.length?`<div class="list">${T.tenants.slice().sort((a,b)=>(b.active-a.active)||String(a.name).localeCompare(b.name)).map(t=>`<div class="li ${tenantByAccount(t.id)?"click":""}" ${tenantByAccount(t.id)?`data-tenant="${tenantByAccount(t.id).id}"`:""}><div class="main"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.flat)} · login ${esc(t.mobile)}${t.username?" or "+esc(t.username):""}</div></div><span class="pill ${t.active?"p-paid":"p-vacant"}">${t.active?"Active":"Moved out"}</span><button class="btn sm ghost" type="button" data-action="acc-ask-del" data-id="${esc(t.id)}" style="color:var(--over)">Delete</button></div>${ui.accDel===t.id?`<div class="li"><div class="confirm" style="flex:1"><span>Delete ${esc(t.name)}'s registration? They won't be able to sign in. Rent records stay, and they can sign up again.</span><div class="actions"><button class="btn sm danger" type="button" data-action="acc-del" data-id="${esc(t.id)}">Delete</button><button class="btn sm" type="button" data-action="acc-keep">Keep</button></div></div></div>`:""}`).join("")}</div>`
       :(T.pending.length?"":`<p class="hint">No tenant accounts yet.</p>`)}`}
-  </section>`:""}
+  </section>`:""}`;
+  if(ui.setTab==="messages") return tabs+`
   ${isAdmin()?`<section class="card" style="padding:20px 22px;display:grid;gap:12px;max-width:620px">
     <h2>Messages</h2>
     <label class="chk" for="nt-email"><input type="checkbox" id="nt-email" ${notifyOn("email")?"checked":""}> Send emails</label>
     <p class="hint" style="margin:-6px 0 0 28px">Bills, receipts, due-date reminders, overdue alerts, daily summary and monthly report. Sign-up and approval emails always go.</p>
     <label class="chk" for="nt-wa"><input type="checkbox" id="nt-wa" ${notifyOn("wa")?"checked":""}> Show WhatsApp buttons</label>
     <p class="hint" style="margin:-6px 0 0 28px">Reminder, receipt, bill and settlement buttons for WhatsApp.</p>
-  </section>
-  <section class="card" style="padding:20px 22px;display:grid;gap:12px;max-width:620px">
-    <h2>Emails</h2>
+    <div class="sec-head" style="margin:6px 0 0"><h2 style="font-size:15px">What gets emailed</h2></div>
     <div class="box">
       <div class="kv"><span>Automatic emails</span><b>Off · nothing is emailed by itself</b></div>
       <div class="kv"><span>Bills and receipts</span><b>Only when you press Email and then Send</b></div>
       <div class="kv"><span>New tenant sign-ups</span><b>You and staff get the approval email</b></div>
     </div>
     <div><button class="btn" type="button" data-action="send-test-report">Send a test report now</button></div>
-  </section>`:""}
-  <section class="card" style="padding:20px 22px;display:grid;gap:10px;max-width:620px">
-    <h2>About your data</h2>
-    <p class="muted" style="margin:0">Everything is saved in Vaibhav's Google Drive, in the Rent Management folder. Only people with a user ID and password can open it. Each device stays signed in for 30 days; use Sign out on a shared phone or computer.</p>
+  </section>`:""}`;
+  if(ui.setTab==="data") return tabs+`<div style="display:grid;gap:16px;max-width:620px">${vBackup()}<p class="muted small" style="margin:0;max-width:620px">Everything is saved in your Google Drive, in the Rent Management folder${folderUrl?` (<a href="${esc(folderUrl)}" target="_blank" rel="noopener">open</a>)`:""}. Only people with a user ID and password can open the app. Each device stays signed in for 30 days; use Sign out on a shared phone or computer.</p></div>`;
+  return tabs+`
+  <section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px">
+    <h2>Your account</h2>
+    <div class="field"><span class="lbl">Appearance on this device</span><div class="tabs" role="group" aria-label="Appearance">${[["light","Light"],["dark","Dark"],["auto","Same as device"]].map(([k,l])=>`<button type="button" data-action="theme" data-k="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</div></div>
+    <div class="box"><div class="kv"><span>Name</span><b>${esc(ME?ME.name:"")}</b></div><div class="kv"><span>User ID</span><b>${esc(ME?ME.id:"")}</b></div><div class="kv"><span>Access</span><b>${esc(roleTxt(ME&&ME.role))}</b></div></div>
+    ${ui.pwOpen?`<form data-form="pw-change">
+      <div class="two"><div class="field"><label for="pw-old">Current password</label><input id="pw-old" name="old" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="pw-new">New password (8+ characters)</label><input id="pw-new" name="pw" type="password" autocomplete="new-password" minlength="8" required></div></div>
+      <div class="actions"><button class="btn primary" type="submit">Change password</button><button class="btn" type="button" data-action="pw-close">Cancel</button></div>
+    </form>`:`<div><button class="btn" type="button" data-action="pw-open">Change password</button></div>`}
   </section>`;
 }
-
 /* ================= drawer ================= */
 function openDrawer(d){ ui.drawer=d; renderDrawer(); if(d&&d.type==="bijli") updateMeterCalc(); }
 let closeT=null;
@@ -1313,7 +1377,7 @@ function renderDrawer(){
   clearTimeout(closeT);
   // keep typed values in an open form when re-rendering
   const keepVals = d.keep && prev ? Array.from(prev.querySelectorAll("input[id],select[id],textarea[id]")).filter(e=>e.type!=="file").map(e=>[e.id, e.type==="checkbox"||e.type==="radio"?e.checked:e.value, e.type]) : null;
-  $("drawer-root").innerHTML=`<div class="scrim${entering?" off":""}" data-action="scrim"><div class="drawer${entering&&fromX==null?" off":""}" role="dialog" aria-modal="true">${html}</div></div>`;
+  $("drawer-root").innerHTML=`<div class="scrim${entering?" off":""}" data-action="scrim"><div class="drawer${entering&&fromX==null?" off":""}" role="dialog" aria-modal="true"><div class="dbody">${html}</div></div></div>`;
   const dr=$("drawer-root").querySelector(".drawer");
   if(entering){ const sc=dr.parentNode;
     if(fromX!=null){ dr.classList.add("dragging"); dr.style.transform=`translateX(${fromX}px)`; }
@@ -1333,9 +1397,10 @@ function pendParts(u,t){ let rent=0, elec=0, ch=0;
 function ledgerHTML(u,t,d){
   const rows=tenantRows(t).slice().sort((a,b)=>b.ym.localeCompare(a.ym)); if(!rows.length) return `<p class="hint">No months yet.</p>`;
   const paidIn=ym=>S.payments.filter(p=>p.tenantId===t.id&&p.month===ym).reduce((s,p)=>s+(+p.amount||0)-chargePart(p),0);
-  return `<div class="box"><div class="tscroll"><table class="table ledger"><thead><tr><th>Month</th><th class="num">Rent</th><th class="num ecol">⚡ Electricity</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead><tbody>
+  return `<div class="box"><div class="tscroll"><table class="table ledger"><thead><tr><th>Month</th><th class="num">Rent</th><th class="num ecol">Electricity</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead><tbody>
   ${rows.slice(0,d&&d.allMonths?rows.length:3).map(r=>{ const pd=paidIn(r.ym), cu=unitById(r.unitId), nd=cu&&cu.id===u.id&&notDueYet(u,r.ym), bal=Math.max(0,Math.round((r.due||0)-pd));
-    const balHTML = nd?`<span class="muted">Not due yet</span>`:bal>0?`<b style="color:var(--over)">${money(bal)}</b>`:`<span style="color:var(--paid);font-weight:600">Paid</span>`;
+    const early = cu&&cu.id===u.id&&bal>0&&todayISO()<=dueDateOf(u,r.ym);
+    const balHTML = nd?`<span class="muted">Not due yet</span>`:early?`<b>${money(bal)}</b><div class="small muted" style="font-family:var(--font);font-weight:500">due ${esc(shortDate(dueDateOf(u,r.ym)))}</div>`:bal>0?`<b style="color:var(--over)">${money(bal)}</b>`:`<span style="color:var(--paid);font-weight:600">Paid</span>`;
     return `<tr><td><b>${esc(monthLabel(r.ym))}</b>${cu&&cu.id!==u.id?`<div class="small muted">${esc(r.room||"")}</div>`:""}</td><td class="num">${money(r.rent||0)}</td><td class="num ecol">${r.elec?money(r.elec):`<span class="muted">—</span>`}</td><td class="num">${pd?money(pd):`<span class="muted">—</span>`}</td><td class="num">${balHTML}</td></tr>`; }).join("")}
   </tbody></table></div></div>${rows.length>3?`<button class="linkbtn" type="button" data-action="ledger-all" style="margin-top:8px">${d&&d.allMonths?"Show fewer months":"Show all months ("+rows.length+")"}</button>`:""}`;
 }
@@ -1357,7 +1422,7 @@ function dUnit(d){
     <div class="box">
       <div class="kv"><span>${esc(monthLabel(ui.month,true))}</span><div style="text-align:right">${statusPills(u,ui.month)}</div></div>
       <div class="kv"><span>Rent</span><b>${rentHTML(u,ui.month)}, due ${u.payAfter?"at month end":ordinal(dueDayOf(u))}</b></div>
-      ${selfElec(u,ui.month)?`<div class="kv kv-elec"><span>⚡ Electricity</span><b class="muted">Tenant pays the bill directly</b></div><div style="margin:-2px 0 8px;padding:0 14px">${selfTick(u,ui.month)}</div>`:`<div class="kv kv-elec"><span>⚡ Electricity (${esc(elecShort(u.b,ui.month))})</span><b style="display:flex;align-items:center;gap:10px">${bijliFor(u,ui.month)?money(bijliFor(u,ui.month)):`<span class="muted">Not added</span>`} <button class="btn sm ghost" type="button" data-action="bijli" data-b="${u.b}">${bijliFor(u,ui.month)?"Edit":"Add"}</button></b></div>`}
+      ${selfElec(u,ui.month)?`<div class="kv kv-elec"><span>Electricity</span><b class="muted">Tenant pays the bill directly</b></div><div style="margin:-2px 0 8px;padding:0 14px">${selfTick(u,ui.month)}</div>`:`<div class="kv kv-elec"><span>Electricity (${esc(elecShort(u.b,ui.month))})</span><b style="display:flex;align-items:center;gap:10px">${bijliFor(u,ui.month)?money(bijliFor(u,ui.month)):`<span class="muted">Not added</span>`} <button class="btn sm ghost" type="button" data-action="bijli" data-b="${u.b}">${bijliFor(u,ui.month)?"Edit":"Add"}</button></b></div>`}
       <div class="kv"><span>Paid this month</span><b>${money(paid)}</b></div>
     </div>
     <div><div class="sec-head"><h2>Monthly statement</h2></div>${ledgerHTML(u,t,d)}
@@ -1371,7 +1436,7 @@ function dUnit(d){
     <div class="box">
       <div class="kv"><span>Rent now</span><b>${rentHTML(u,CUR)}</b></div>
       <div class="kv"><span>Pays rent</span><b>${u.payAfter?"After the month, due at month end":"In advance, due "+ordinal(dueDayOf(u))+" of month"}</b></div>
-      <div class="kv kv-elec"><span>⚡ Electricity</span><b style="text-align:right">${({sub:"Sub-meter share, added to rent bill",direct:"Own meter, pays the company",fixed:"Fixed "+money(u.elecFixed)+" a month, added to rent bill",manual:"Amount entered monthly, added to rent bill"})[elecTypeOf(u)]}${elecTypeOf(u)==="direct"&&bpOf(u)?`<div class="small muted" style="font-weight:500">${esc(bpLine(u))}</div>`:""}</b></div>
+      <div class="kv kv-elec"><span>Electricity</span><b style="text-align:right">${({sub:"Sub-meter share, added to rent bill",direct:"Own meter, pays the company",fixed:"Fixed "+money(u.elecFixed)+" a month, added to rent bill",manual:"Amount entered monthly, added to rent bill"})[elecTypeOf(u)]}${elecTypeOf(u)==="direct"&&bpOf(u)?`<div class="small muted" style="font-weight:500">${esc(bpLine(u))}</div>`:""}</b></div>
       <div class="kv"><span>Deposit held</span><b>${depLabel(u)}</b></div>
       ${+t.depositDue>0?`<div class="kv"><span>Extra deposit to collect</span><b style="color:var(--over)">${money(t.depositDue)}</b></div>`:""}
     </div>
@@ -1409,14 +1474,14 @@ function dUnit(d){
       <button type="button" class="li" data-action="bill-open" data-id="${u.id}"><div class="main"><div class="t">Bill</div><div class="s">Make the bill picture to send</div></div></button>
       <button type="button" class="li" data-action="charge" data-id="${u.id}"><div class="main"><div class="t">Add a charge</div><div class="s">Repair, late fee or anything else on top of rent</div></div></button>
       <button type="button" class="li" data-action="edit-unit" data-id="${u.id}"><div class="main"><div class="t">Edit rent and dates</div><div class="s">Rent, due day, deposit, move-in date</div></div></button>
-      <button type="button" class="li li-elec" data-action="room-elec" data-id="${u.id}"><div class="main"><div class="t">⚡ Electricity setting</div><div class="s">${esc(elecSummary(u))}</div></div></button>
+      <button type="button" class="li li-elec" data-action="room-elec" data-id="${u.id}"><div class="main"><div class="t">Electricity setting</div><div class="s">${esc(elecSummary(u))}</div></div></button>
       <button type="button" class="li" data-room="${u.id}"><div class="main"><div class="t">Room details</div><div class="s">${esc(u.name)}: fixed rent and room info</div></div></button>
       <button type="button" class="li" data-action="tform" data-id="${t.id}" data-l="en"><div class="main"><div class="t">Print tenant form</div><div class="s">English</div></div></button>
       <button type="button" class="li" data-action="tform" data-id="${t.id}" data-l="hi"><div class="main"><div class="t">Print tenant form</div><div class="s">Hindi</div></div></button>
       <button type="button" class="li" data-action="transfer" data-id="${u.id}"><div class="main"><div class="t">Shift to another room</div><div class="s">Keeps all payments with the tenant</div></div></button>
       <button type="button" class="li" data-action="moveout" data-id="${u.id}"><div class="main"><div class="t" style="color:var(--over)">Tenant moving out</div><div class="s">Settle the deposit and free the room</div></div></button>
     </div>
-    ${isAdmin()?loginBox(t,u,d):""}
+    ${isAdmin()?loginBox(t,u,d)+`<div style="margin-top:-6px">${(t.accountId||(u&&u.accountId))?(d.rmLogin?`<div class="confirm"><span>Remove this login? The tenant won't be able to sign in. Their rent records stay.</span><div class="actions"><button class="btn sm danger" type="button" data-action="tlogin-rm" data-id="${t.id}">Remove login</button><button class="btn sm" type="button" data-action="tlogin-keep">Keep</button></div></div>`:`<div><button class="linkbtn" type="button" data-action="tlogin-ask-rm" style="color:var(--over)">Remove app login</button></div>`):""}</div>`:""}
     ${!u.vacant&&(u.discount||stdRentLatest(u)===null)?`<div><div class="sec-head"><h2>Rent increases</h2>${d.addChange?"":`<button class="btn sm" type="button" data-action="add-change">+ Add rent increase</button>`}</div>
       ${(u.rentChanges||[]).length?`<div class="list">${(u.rentChanges||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)).map(c=>`<div class="li"><div class="main"><div class="t">${money(c.rent)} per month</div><div class="s">from ${esc(monthLabel(c.from,true))}</div></div><button class="btn sm ghost" type="button" data-action="del-change" data-id="${c.id}" aria-label="Delete">✕</button></div>`).join("")}</div>`:(d.addChange?"":`<p class="hint">Starting rent ${money(u.rent)}. Add an increase when the rent goes up.</p>`)}
       ${d.addChange?`<form data-form="rentchange" data-id="${u.id}" style="margin-top:10px"><div class="two">
@@ -1426,19 +1491,19 @@ function dUnit(d){
         <div class="actions"><button class="btn primary" type="submit">Save increase</button><button class="btn" type="button" data-action="cancel-change">Cancel</button></div></form>`:""}
     </div>`:""}
     ${past.length?`<div><div class="sec-head"><h2>Past tenants</h2></div><div class="list">${past.map(x=>`<div class="li" style="cursor:pointer" data-settle="${x.id}"><div class="main"><div class="t">${esc(x.tenant)}</div><div class="s">${dateLabel(x.moveIn)} – ${dateLabel(x.moveOut)}</div></div><span class="small">Returned ${money(x.refund)}</span></div>`).join("")}</div></div>`:""}
-    ${isAdmin()?`<details class="adv danger" ${d.purge||d.rmLogin?"open":""}><summary>Advanced settings</summary><div class="advin">
-      ${(t.accountId||(u&&u.accountId))?(d.rmLogin?`<div class="confirm"><span>Remove this login? The tenant won't be able to sign in. Their rent records stay.</span><div class="actions"><button class="btn sm danger" type="button" data-action="tlogin-rm" data-id="${t.id}">Remove login</button><button class="btn sm" type="button" data-action="tlogin-keep">Keep</button></div></div>`:`<div><button class="linkbtn" type="button" data-action="tlogin-ask-rm" style="color:var(--over)">Remove app login</button></div>`):""}
+    ${isAdmin()?`<div class="dzone"><div class="sec-head" style="margin:0"><h2 style="color:var(--over)">Delete tenant</h2></div>
       ${d.purge?`<form data-form="purge" data-id="${t.id}" class="box" style="padding:14px 16px;display:grid;gap:10px;border-color:var(--over)">
       <b style="color:var(--over)">Delete ${esc(t.name)} permanently</b>
       <span class="small">This removes everything about this tenant: profile, all payments and screenshots, electricity entries for their months, Aadhaar and other documents, move-out settlement and their app login. The room stays and becomes vacant. This can't be undone.</span>
       <div class="field"><label for="pg-name">Type the tenant's name to confirm: <b>${esc(t.name)}</b></label><input id="pg-name" name="name" autocomplete="off" required></div>
       <div class="actions"><button class="btn danger" type="submit">Delete permanently</button><button class="btn" type="button" data-action="purge-cancel">Cancel</button></div>
-    </form>`:`<div><button class="linkbtn" type="button" data-action="purge-ask" style="color:var(--over)">Delete this tenant permanently</button></div>`}
-    </div></details>`:""}`;
+    </form>`:`<div><button class="btn danger" type="button" data-action="purge-ask">Delete this tenant permanently</button></div>`}
+    </div>`:""}`;
   return `${head(esc(t.name), esc(u.name)+", "+esc(bname(u.b)))}
   <div class="stack">
     <div class="tsum">
-      <div><div class="tsum-k">${out>0?"Pending":"Balance"}</div><div class="tsum-v${out>0?" due":""}">${out>0?money(out):out<0?"Advance "+money(-out):"All paid"}</div>${out>0?`<div class="small muted">${esc(pendParts(u,t))}</div>`:""}</div>
+      ${(()=>{ let late=0; if(u.startMonth&&u.startMonth<=CUR) monthsBetween(u.startMonth,CUR).forEach(m=>{ if(!movedInBy(u,m)||notDueYet(u,m)||todayISO()<=dueDateOf(u,m)) return; late+=rentDue(u,m)+elecDue(u,m); }); chs.forEach(c=>late+=chargeBal(c)); d._late=late; return ""; })()}
+      <div><div class="tsum-k">${out>0?(d._late>0?"Pending":"Due "+esc(shortDate(dueDateOf(u,CUR)))):"Balance"}</div><div class="tsum-v${out>0?(d._late>0?" due":" soft"):""}">${out>0?money(out):out<0?"Advance "+money(-out):"All paid"}</div>${out>0?`<div class="small muted">${esc(pendParts(u,t))}</div>`:""}</div>
       <div class="actions"><button class="btn primary" type="button" data-action="pay" data-id="${u.id}">Record payment</button>${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp reminder</a>`:""}</div>
     </div>
     ${miss.length&&tab!=="details"&&tab!=="docs"?`<button type="button" class="alertbar" data-dtab="${miss.every(x=>x==="Agreement"||x==="Aadhaar")?"docs":"details"}"><span>Missing: ${esc(miss.map(x=>({Aadhaar:"Aadhaar card",Agreement:"rent agreement",Email:"email",Deposit:"deposit","Permanent address":"permanent address",Phone:"phone","Moved in date":"move-in date"})[x]||x).join(", "))}</span><span class="small" style="white-space:nowrap">Fill in</span></button>`:""}
@@ -1532,20 +1597,17 @@ function dBldg(d){
   const k=d.id, b=k?BUILDINGS[k]:null; if(k&&!b) return null;
   const used = k ? S.units.some(u=>u.b===k)||S.expenses.some(e=>e.b===k)||S.settlements.some(x=>x.b===k) : true;
   const cur = b ? b.color : BCOLORS[BKEYS.length%BCOLORS.length];
-  return `${head(b?"Edit building":"Add building")}
+  return `${head(b?"Building settings":"Add building", b?esc(b.name):"")}
   <form data-form="bldg" data-id="${esc(k||"")}">
     <div class="field"><label for="bl-name">Building name</label><input id="bl-name" name="name" required maxlength="40" value="${esc(b?b.name:"")}" placeholder="e.g. Shanti Nagar House"></div>
     <div class="field"><label for="bl-place">Area / city</label><input id="bl-place" name="place" maxlength="40" value="${esc(b?b.place:"")}" placeholder="e.g. Raipur"></div>
-    <details class="adv"><summary>Advanced settings</summary><div class="advin">
-    <label class="sw" for="bl-sub"><input type="checkbox" role="switch" id="bl-sub" name="subMeter" ${b&&b.subMeter?"checked":""}><span class="sw-t" aria-hidden="true"></span><span>New rooms use sub-meter billing</span></label>
-    <span class="hint" style="margin-top:-6px">Each room's electricity is set in that room's settings (Rooms page). This switch only picks the starting choice for new rooms.</span>
     <div class="field" style="max-width:260px"><label for="bl-cyc">Electricity bill cycle starts on day</label><input id="bl-cyc" name="cycleDay" type="number" min="1" max="28" value="${esc(b?(b.cycleDay||15):15)}"><span class="hint">15 means the bill runs from the 15th to the 15th. The bill for 15 Sep – 15 Oct is added to October's rent.</span></div>
-    </div></details>
     <div class="field"><span class="lbl">Colour</span><div class="chips">${BCOLORS.map((c,i)=>`<label><input type="radio" name="color" id="bl-c${i}" value="${c}" ${cur===c?"checked":""}><span aria-label="Colour ${i+1}"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${c};vertical-align:-2px"></span></span></label>`).join("")}</div></div>
     <button class="btn primary block" type="submit">${b?"Save":"Add building"}</button>
     ${b&&!used?(d.confirmDel?`<div class="confirm"><span>Delete ${esc(b.name)}?</span><div class="actions"><button class="btn sm danger" type="button" data-action="bldg-del" data-id="${esc(k)}">Delete</button><button class="btn sm" type="button" data-action="bldg-keep">Keep</button></div></div>`:`<button class="btn danger block" type="button" data-action="bldg-ask-del">Delete building</button>`):""}
     ${b&&used?`<p class="hint">This building has flats or records, so it can't be deleted. You can rename it.</p>`:""}
-  </form>`;
+  </form>
+  ${b&&isAdmin()?closeMonthsHTML(k):""}`;
 }
 function dUnitForm(d){
   const u = d.id ? (unitById(d.id)||{}) : { b:d.b||BKEYS[0], vacant:false, dueDay:5 };
@@ -1590,7 +1652,7 @@ function duesList(u){
   const start=u.startMonth&&u.startMonth<=CUR?u.startMonth:CUR, from=start<shiftMonth(CUR,-24)?shiftMonth(CUR,-24):start;
   monthsBetween(from,CUR).forEach(m=>{ if(!movedInBy(u,m)) return;
     const rd=rentDue(u,m); if(rd>0) items.push({ k:"r_"+m, kind:"rent", ym:m, label:"Rent · "+monthLabel(m), due:rd });
-    const ed=elecDue(u,m); if(ed>0) items.push({ k:"e_"+m, kind:"elec", ym:m, label:"⚡ Electricity · "+elecShort(u.b,m), due:ed }); });
+    const ed=elecDue(u,m); if(ed>0) items.push({ k:"e_"+m, kind:"elec", ym:m, label:"Electricity · "+elecShort(u.b,m), due:ed }); });
   chargesOf(u,tenantById(u.tenantId)).forEach(c=>{ const b=chargeBal(c); if(b>0) items.push({ k:"c_"+c.id, kind:"charge", id:c.id, ym:CUR, label:c.name+(c.date?" · "+shortDate(c.date):""), due:b }); });
   const nx=shiftMonth(CUR,1);
   { const a=rentFor(u,nx)-rentPaidFor(u,nx); if(a>0) items.push({ k:"r_"+nx, kind:"rent", ym:nx, label:"Rent · "+monthLabel(nx)+" (advance)", due:a, adv:true }); }
@@ -1680,12 +1742,6 @@ function dPay(d){
   const sh=d.shot;
   return `${head("Record payment", u?esc(u.tenant)+" · "+esc(u.name):"")}
   <form data-form="pay">
-    <div class="drop ${d.over?"over":""}" id="drop">
-      ${sh&&sh.preview?`<img src="${sh.preview}" alt="Payment screenshot">`:`<div class="ic">${I.shot}</div>`}
-      <div style="min-width:0"><b>${sh?"Screenshot added":"Add UPI screenshot (optional)"}</b>
-      <span class="small ${sh&&sh.state==="done"?"ocr-ok":sh&&sh.state==="error"?"ocr-err":"muted"}" id="ocr-msg">${sh?(sh.msg||""):(isDesktop()?"Drag it here, tap to choose, or press ⌘V. Amount, transaction ID, date and time fill in automatically.":"Tap to choose a screenshot from your gallery. Amount, transaction ID, date and time fill in automatically.")}</span></div>
-      <input type="file" accept="image/*" id="shot-input" aria-label="Choose screenshot">
-    </div>
     <div class="field"><label for="p-unit">Flat</label><select id="p-unit" name="unitId" required><option value="">Choose flat…</option>${unitOptions(u&&u.id,u?"":d.b)}</select></div>
     <div class="field"><label for="p-amount">Amount received (₹)</label><input id="p-amount" type="number" min="1" inputmode="numeric" value=""><span class="hint">Type what the tenant paid. If it matches the dues exactly, they are ticked for you. Otherwise tick what it is for: the first tick is paid in full first.</span></div>
     <div class="field"><span class="lbl">What it is for</span><div id="p-dues">${duesHTML(u)}</div></div>
@@ -1696,6 +1752,12 @@ function dPay(d){
     <div class="field"><span class="lbl">Paid by</span><div class="chips">${MODES.map((m,i)=>`<label><input type="radio" name="mode" id="p-mode-${i}" value="${m}" ${i===0?"checked":""}><span>${m}</span></label>`).join("")}</div></div>
     <div class="field"><label for="p-txn">UPI transaction ID / UTR</label><input id="p-txn" name="txnId" placeholder="12-digit number" style="font-family:ui-monospace,Menlo,monospace"></div>
     <div class="field"><label for="p-note">Note (optional)</label><input id="p-note" name="note"></div>
+    <div class="drop ${sh?"":"drop-sm"} ${d.over?"over":""}" id="drop">
+      ${sh&&sh.preview?`<img src="${sh.preview}" alt="Payment screenshot">`:`<div class="ic">${I.shot}</div>`}
+      <div style="min-width:0"><b>${sh?"Screenshot added":"+ Add UPI screenshot"}</b>
+      <span class="small ${sh&&sh.state==="done"?"ocr-ok":sh&&sh.state==="error"?"ocr-err":"muted"}" id="ocr-msg">${sh?(sh.msg||""):"Optional. Fills in the amount, ID, date and time."}</span></div>
+      <input type="file" accept="image/*" id="shot-input" aria-label="Choose screenshot">
+    </div>
     <button class="btn primary block" type="submit" ${sh&&sh.state==="reading"?"disabled":""}>Save payment</button>
   </form>`;
 }
@@ -1713,7 +1775,7 @@ function saveManualElec(fd,k){ let n=0; S.units.filter(u=>u.b===k&&!vacantIn(u,u
 function dBijliSub(d){
   const ym=ui.month, us=S.units.filter(u=>u.b===d.b&&elecTypeOf(u)==="sub").sort(byName);
   const bill=((S.meta.elecBill||{})[d.b]||{})[ym]||"";
-  return `${head("⚡ Electricity · "+esc(elecPeriod(d.b,ym)), esc(bname(d.b))+" · added to "+esc(monthLabel(ym,true))+" rent")}
+  return `${head("Electricity · "+esc(elecPeriod(d.b,ym)), esc(bname(d.b))+" · added to "+esc(monthLabel(ym,true))+" rent")}
   <form data-form="bijli" data-b="${d.b}" data-sub="1">
     <div class="sec-head"><h2>Sub-meter rooms</h2></div><div class="field"><label for="mb-total">Common bill for the sub-meter rooms (₹)</label><input id="mb-total" name="total" type="number" min="0" step="1" inputmode="numeric" value="${esc(bill)}" placeholder="e.g. 5400"></div>
     <div class="list">${us.map(u=>{ const vac=vacantIn(u,ym), own=!vac&&selfElec(u,ym), prev=meterPrev(u,ym), cur=(u.meter||{})[ym], ov=(u.unitsOv||{})[ym];
@@ -1755,7 +1817,7 @@ function updateMeterCalc(){
 function dBijli(d){
   if(isSub(d.b)) return dBijliSub(d);
   const us=S.units.filter(u=>u.b===d.b&&!vacantIn(u,ui.month)).sort(byName);
-  return `${head("⚡ Electricity · "+esc(elecPeriod(d.b,ui.month)), esc(bname(d.b))+" · added to "+esc(monthLabel(ui.month,true))+" rent")}
+  return `${head("Electricity · "+esc(elecPeriod(d.b,ui.month)), esc(bname(d.b))+" · added to "+esc(monthLabel(ui.month,true))+" rent")}
   <form data-form="bijli" data-b="${d.b}">
     ${elecOtherRows(d.b,ui.month,false)||`<p class="hint">No occupied flats.</p>`}
     <p class="hint">This gets added to the rent due for ${esc(monthLabel(ui.month,true))}. When the tenant pays it, record it in Record payment. Leave the amount blank for flats with no electricity charge. Use the month arrows at the top to fill another month.</p>
@@ -1785,7 +1847,7 @@ function dRoomElec(d){
   const rad=(v,s)=>`<label class="eopt"><input type="radio" name="elecType" value="${v}" ${et===v?"checked":""}><span><b>${ELEC_TYPES[v]}</b><small>${s}</small></span></label>`;
   const bpField=(id,t)=>`<div class="field"><label for="${id}">BP number</label><input id="${id}" name="bp_${t}" list="bp-list" inputmode="numeric" value="${esc(bpOf(u))}" placeholder="e.g. 1000456789" data-uid="${u.id}" data-et="${t}"></div>`;
   const hasReadings=Object.keys(u.meter||{}).length;
-  return `${head("⚡ Electricity", esc(u.name)+", "+esc(bname(k))).replace('<div class="d-head">','<div class="d-head">'+(d.back?'<button class="back" type="button" data-action="drawer-back">‹ Back</button>':''))}
+  return `${head("Electricity", esc(u.name)+", "+esc(bname(k))).replace('<div class="d-head">','<div class="d-head">'+(d.back?'<button class="back" type="button" data-action="drawer-back">‹ Back</button>':''))}
   <form data-form="roomelec" data-id="${u.id}">
     <datalist id="bp-list">${[...new Set(S.units.map(bpOf).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
     <fieldset class="efs"><legend>How is electricity billed?</legend>
@@ -1798,6 +1860,11 @@ function dRoomElec(d){
       <div class="two">${bpField("e-bp-sub","sub")}
       ${hasReadings?`<div class="field"><span class="lbl">Last reading</span><div style="padding:8px 0"><b>${esc(u.meter[Object.keys(u.meter).sort().pop()])}</b></div></div>`:`<div class="field"><label for="e-mst">Starting reading</label><input id="e-mst" name="meterStart" type="number" min="0" step="any" value="${esc(u.meterStart??"")}"></div>`}</div>
       <div class="bpnote" id="e-bp-sub-note">${et==="sub"?bpNote(u,bpOf(u),"sub"):""}</div>
+      <details class="more" ${u.meterChange?"open":""}><summary>Meter changed</summary><div style="margin-top:8px"><div class="box" style="display:grid;gap:10px;padding:12px 14px"><div class="lbl" style="font-weight:700">Meter changed</div>
+          <div class="field" style="max-width:220px"><label for="mc-date">Date of change</label><input id="mc-date" name="mcDate" type="date" value="${esc((u.meterChange||{}).date||"")}"></div>
+          <div class="two"><div class="field"><label for="mc-old">Old meter's last reading</label><input id="mc-old" name="mcOld" type="number" min="0" step="any" value="${esc((u.meterChange||{}).oldLast??"")}"></div>
+          <div class="field"><label for="mc-new">New meter starts at</label><input id="mc-new" name="mcNew" type="number" min="0" step="any" value="${esc((u.meterChange||{}).newStart??0)}"></div></div>
+          <span class="hint">That bill counts the old meter's units and the new meter's units together. From the next bill the old reading comes from the new meter. Clear the date to remove.</span></div></div></details>
       <p class="hint">Use the building's BP number from the common bill. Every month, enter the common bill once, then each room's reading on the building's Electricity page. The app works out this room's share and adds it to the rent bill.</p></div>
     <div class="ef ef-direct"><div class="etag">Own meter</div>
       ${bpField("e-bp-direct","direct")}
@@ -1824,7 +1891,7 @@ function dRoom(d){
     ${u&&sr!==null?"":`<div class="two"><div class="field"><label for="r-rent">Fixed rent (₹ / month)</label><input id="r-rent" name="stdRent" type="number" min="0" step="50" value="${sr!==null?sr:""}"></div><div></div></div>`}
     <div class="field"><label for="r-dep">Fixed deposit (₹)</label><input id="r-dep" name="stdDeposit" type="number" min="0" step="100" value="${esc(r.stdDeposit||"")}"></div>
     <div class="field"><label for="r-notes">Room details</label><textarea id="r-notes" name="roomNotes" placeholder="Furnished, kitchen, parking, meter number">${esc(r.roomNotes||"")}</textarea></div>
-    ${u?`<button type="button" class="elec-row" data-action="room-elec" data-id="${u.id}"><span class="ezap" aria-hidden="true">⚡</span><span style="flex:1"><b>Electricity</b><small>${esc(elecSummary(u))}</small></span><span aria-hidden="true">›</span></button>`:`<p class="hint">After saving, open the room again to set its electricity.</p>`}
+    ${u?`<button type="button" class="elec-row" data-action="room-elec" data-id="${u.id}"><span style="flex:1"><b>Electricity</b><small>${esc(elecSummary(u))}</small></span><span aria-hidden="true">›</span></button>`:`<p class="hint">After saving, open the room again to set its electricity.</p>`}
     ${u&&sr!==null?`<div class="rentbox">
       <div class="rb-now"><span>Fixed rent now</span><b>${money(stdRentFor(u,CUR)??sr)} / month</b></div>${(()=>{ const up=(u.stdRentHist||[]).filter(c=>c.from>CUR).sort((a,b)=>a.from.localeCompare(b.from)); return up.map(c=>`<div class="rb-now"><span>From ${esc(monthLabel(c.from,true))}</span><b>${money(c.rent)} / month</b></div>`).join(""); })()}
       <label class="chk" for="r-newon"><input type="checkbox" id="r-newon" name="newRentOn"> Apply a new rent</label>
@@ -1931,17 +1998,12 @@ function dTenant(d){
           <label class="chk" for="u-miunk"><input type="checkbox" id="u-miunk" name="miUnknown" ${u.moveIn?"":"checked"}> Date not known</label></div>
       </div>`:""}
       <div class="field"><label for="te-notes">Notes</label><textarea id="te-notes" name="notes">${esc(t.notes||"")}</textarea></div>
-      ${u?`<details class="adv"><summary>Advanced settings</summary><div class="advin">
+      ${u?`<div class="box" style="display:grid;gap:12px;padding:14px 16px"><div class="lbl" style="font-weight:700">Rent and stay</div>
         <label class="chk" for="te-payadv"><input type="checkbox" id="te-payadv" name="payAdv" ${!u.payAfter?"checked":""}> Pays rent in advance</label>
         <div class="field" style="max-width:260px"><label for="u-start">Count rent from (month)</label><input id="u-start" name="startMonth" type="month" value="${esc(u.startMonth||CUR)}"><span class="hint">The first month the app adds rent for this tenant.</span></div>
         <div class="two"><div class="field"><label for="u-as">Agreement start</label><input id="u-as" name="agreementStart" type="date" value="${esc(u.agreementStart||"")}"></div>
         <div class="field"><label for="u-ae-on" style="display:flex;justify-content:flex-start;align-items:center;gap:7px;cursor:pointer;line-height:1.2"><input type="checkbox" id="u-ae-on" name="aeOn" style="width:15px;height:15px;margin:0;padding:0;accent-color:var(--accent);flex:none" ${u.agreementEnd?"checked":""}><span>Agreement end date</span></label><input id="u-ae" name="agreementEnd" type="date" value="${esc(u.agreementEnd||"")}" ${u.agreementEnd?"":"disabled"}></div></div>
-        ${elecTypeOf(u)==="sub"?`<div class="box" style="display:grid;gap:10px;padding:12px 14px"><div class="lbl" style="font-weight:700">Meter changed</div>
-          <div class="field" style="max-width:220px"><label for="mc-date">Date of change</label><input id="mc-date" name="mcDate" type="date" value="${esc((u.meterChange||{}).date||"")}"></div>
-          <div class="two"><div class="field"><label for="mc-old">Old meter's last reading</label><input id="mc-old" name="mcOld" type="number" min="0" step="any" value="${esc((u.meterChange||{}).oldLast??"")}"></div>
-          <div class="field"><label for="mc-new">New meter starts at</label><input id="mc-new" name="mcNew" type="number" min="0" step="any" value="${esc((u.meterChange||{}).newStart??0)}"></div></div>
-          <span class="hint">That bill counts the old meter's units and the new meter's units together. From the next bill the old reading comes from the new meter. Clear the date to remove.</span></div>`:""}
-      </div></details>`:""}
+      </div>`:""}
       <div class="actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-action="cancel-tenant-edit">Cancel</button></div>
     </form>`;
   const stayRent=s=>{ if(!s.to&&u&&s.unitId===u.id) return rentHTML(u,CUR); const v=Object.values(s.months||{}).map(m=>m.rent).filter(x=>x>0); if(!v.length) return ""; const lo=Math.min(...v), hi=Math.max(...v); return lo===hi?money(lo):money(lo)+" – "+money(hi); };
@@ -1990,7 +2052,7 @@ function dTenant(d){
     <div><div class="sec-head"><h2>Payments</h2><span class="small muted">${pays.length?"latest "+pays.length:""}</span></div>
       ${pays.length?`<div style="display:grid;gap:12px">${payHistory(S.payments.filter(p=>p.tenantId===t.id))}</div><details class="more" style="margin-top:10px"><summary>All payment entries &amp; receipts</summary><div class="list" style="margin-top:8px">${pays.map(p=>{ const pu=unitById(p.unitId)||{}; return `<div class="li"><div class="main"><div class="t">${esc(monthLabel(p.month))} · ${money(p.amount)}</div><div class="s">${hasParts(p)?esc(partsText(p))+" · ":""}${pDate(p,1)} · ${esc(p.mode)}${pu.name?" · "+esc(pu.name):""}${p.by?" · by "+esc(p.by):""}</div></div><button class="btn sm ghost" type="button" data-receipt="${p.id}">Receipt</button></div>`; }).join("")}</div></details>`:`<p class="hint">No payments recorded.</p>`}
     </div>
-    ${isAdmin()?`<details class="adv danger" ${d.purge||d.rmLogin?"open":""}><summary>Advanced settings</summary><div class="advin">
+    ${isAdmin()?`<div class="dzone">
       ${(t.accountId||(u&&u.accountId))?(d.rmLogin?`<div class="confirm"><span>Remove this login? The tenant won't be able to sign in. Their rent records stay.</span><div class="actions"><button class="btn sm danger" type="button" data-action="tlogin-rm" data-id="${t.id}">Remove login</button><button class="btn sm" type="button" data-action="tlogin-keep">Keep</button></div></div>`:`<div><button class="linkbtn" type="button" data-action="tlogin-ask-rm" style="color:var(--over)">Remove app login</button></div>`):""}
       ${d.purge?`<form data-form="purge" data-id="${t.id}" class="box" style="padding:14px 16px;display:grid;gap:10px;border-color:var(--over)">
       <b style="color:var(--over)">Delete ${esc(t.name)} permanently</b>
@@ -1998,7 +2060,7 @@ function dTenant(d){
       <div class="field"><label for="pg-name">Type the tenant's name to confirm: <b>${esc(t.name)}</b></label><input id="pg-name" name="name" autocomplete="off" required></div>
       <div class="actions"><button class="btn danger" type="submit">Delete permanently</button><button class="btn" type="button" data-action="purge-cancel">Cancel</button></div>
     </form>`:`<div><button class="linkbtn" type="button" data-action="purge-ask" style="color:var(--over)">Delete this tenant permanently</button></div>`}
-    </div></details>`:""}
+    </div>`:""}
   </div>`;
 }
 
@@ -2123,7 +2185,8 @@ async function viewFile(id){
   $("viewer-root").innerHTML=`<div class="viewer" data-action="close-viewer"><div class="small" style="color:#fff">Loading…</div><button class="close" type="button" data-action="close-viewer" aria-label="Close">×</button></div>`;
   try{ const f=await getFile(id); if(!$("viewer-root").innerHTML) return;
     $("viewer-root").innerHTML=`<div class="viewer" data-action="close-viewer"><img src="${f.data}" alt=""><a class="btn sm" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%)" href="${driveLink(id)}" target="_blank" rel="noopener">Open in Google Drive</a><button class="close" type="button" data-action="close-viewer" aria-label="Close">×</button></div>`;
-  }catch(_){ $("viewer-root").innerHTML=""; toast("Couldn't open the file. Check your internet."); }
+  }catch(e){ const m=errMsg(e), gone=/not ?found|no item|deleted|trash|invalid argument|file id/i.test(m), net=/internet|network|reach the server|busy/i.test(m);
+    $("viewer-root").innerHTML=`<div class="viewer" data-action="close-viewer"><div class="card" style="padding:22px;display:grid;gap:12px;max-width:360px;text-align:center"><b>Couldn't open this file</b><span class="small muted">${gone?"This file is no longer in Google Drive. It may have been deleted. Upload it again.":net?"The app couldn't reach Google Drive just now. Check your internet and try again.":"Google Drive said: "+esc(m||"unknown error")}</span><a class="btn primary" href="${driveLink(id)}" target="_blank" rel="noopener">Open in Google Drive</a><button class="btn" type="button" data-action="close-viewer">Close</button></div></div>`; }
 }
 
 /* ================= screenshot reading ================= */
@@ -2603,6 +2666,7 @@ async function loadAll(){
 document.addEventListener("input",e=>{
   if(e.target.id==="su-members") renderSignupPeople();
   if(e.target.id==="nt-text") noteSuggest();
+  if(e.target.closest&&e.target.closest(".cmbox")) cmSummary();
   if(e.target.id==="e-bp-sub"||e.target.id==="e-bp-direct"){ const u=unitById(e.target.dataset.uid), box=$(e.target.id+"-note"); if(u&&box) box.innerHTML=bpNote(u,e.target.value.trim(),e.target.dataset.et); }
   if(e.target.id==="r-bp"){ const v=e.target.value.trim(), me=e.target.dataset.uid, m=v?S.units.filter(x=>x.id!==me&&bpOf(x)===v):[], box=$("r-bp-note"); if(box) box.innerHTML=m.length?`<span class="pill p-upcoming">Meter shared</span> <span class="small">Same BP number as ${esc(m.map(x=>x.name+(x.tenant&&!x.vacant?" ("+x.tenant+")":"")).join(", "))}</span>`:""; }
   if(e.target.id==="p-amount") spreadAmount(e.target.value);
@@ -2633,7 +2697,7 @@ document.addEventListener("click",async ev=>{
   const tn=ev.target.closest("[data-tenant]"); if(tn && !innerAct(tn)){ openDrawer({type:"tenant",id:tn.dataset.tenant}); return; }
   const rm=ev.target.closest("[data-room]"); if(rm){ openDrawer({type:"room",id:rm.dataset.room}); return; }
   const dtb=ev.target.closest("[data-dtab]"); if(dtb&&ui.drawer){ ui.drawer.tab=dtb.dataset.dtab; ui.drawer.naPop=null; renderDrawer(); const dr=document.querySelector(".drawer"); if(dr) dr.scrollTop=0; return; }
-  const op=ev.target.closest("[data-open]"); if(op){ openDrawer({type:"unit",id:op.dataset.open}); return; }
+  const op=ev.target.closest("[data-open]"); if(op && !innerAct(op)){ openDrawer({type:"unit",id:op.dataset.open}); return; }
   const rc=ev.target.closest("[data-receipt]"); if(rc && !innerAct(rc)){ openDrawer({type:"receipt",pid:rc.dataset.receipt}); return; }
   const ex=ev.target.closest("[data-expense]"); if(ex){ openDrawer({type:"expense",id:ex.dataset.expense}); return; }
   const stl=ev.target.closest("[data-settle]"); if(stl){ openDrawer({type:"settle",sid:stl.dataset.settle}); return; }
@@ -2662,15 +2726,15 @@ document.addEventListener("click",async ev=>{
       const w=window.open(url,"rt-whatsapp"); toast(w||window.RTAndroid?(isDesktop()?"WhatsApp Web opened. Press Enter to send.":"WhatsApp opened. Tap Send."):"Popup blocked. Allow pop-ups for this site and try again."); break; }
     case "versions": openDrawer({type:"versions"}); break;
     case "more-menu": openDrawer({type:"more"}); break;
-    case "close-months": { const k=el.dataset.b, from=($("cm-from")||{}).value||"", to=($("cm-to")||{}).value||"", rent=!!($("cm-rent")||{}).checked, elec=!!($("cm-elec")||{}).checked, all=!!($("cm-all")||{}).checked;
+    case "close-months": { const k=el.dataset.b, from=(v=>v==="*"?"":v)(($("cm-from")||{}).value||""), fromSet=!!(($("cm-from")||{}).value), to=($("cm-to")||{}).value||"", rent=!!($("cm-rent")||{}).checked, elec=!!($("cm-elec")||{}).checked, all=!!($("cm-all")||{}).checked;
       const ids=Array.from(document.querySelectorAll("input[data-cmu]")).filter(x=>x.checked).map(x=>x.dataset.cmu);
-      if(!to){ toast("Choose the last month to close."); break; }
+      if(!fromSet||!to){ toast("Choose the From and To months."); break; }
       if(from&&from>to){ toast("The From month must be on or before the To month."); break; }
       if(!rent&&!elec){ toast("Tick Rent, Electricity or both."); break; }
       if(!all&&!ids.length){ toast("Choose at least one flat."); break; }
       S.closed=S.closed||[]; S.closed.push({ id:uid(), b:k, from, to, rent, elec, units:all?null:ids, created:Date.now(), by:ME?ME.name:"" });
-      ui.cmOpen=k; commit("Closed: "+closedPeriodText({from,to})); break; }
-    case "reopen-closed": { S.closed=(S.closed||[]).filter(c=>c.id!==id); ui.cmOpen=el.dataset.b||ui.cmOpen; commit("Period reopened"); break; }
+      commit("Marked settled: "+closedPeriodText({from,to})); break; }
+    case "reopen-closed": { S.closed=(S.closed||[]).filter(c=>c.id!==id); commit("Undone"); break; }
     case "terms-lang": { const l=el.dataset.l==="hi"?"hi":"en"; const ol=$("su-terms"); if(ol) ol.innerHTML=termsHTML(l); const h=$("su-lang"); if(h) h.value=l;
       document.querySelectorAll('[data-action="terms-lang"]').forEach(b=>b.classList.toggle("on",b.dataset.l===l));
       const at=$("su-agree-t"); if(at) at.textContent=l==="hi"?"मैंने नियम और शर्तें पढ़ ली हैं और मैं सहमत हूँ।":"I have read and agree to the terms and conditions."; break; }
@@ -2693,6 +2757,9 @@ document.addEventListener("click",async ev=>{
       try{ await emailBill(u,(d&&d.ym)||ui.month); commit("Bill emailed to "+tenantEmailOf(u)); }catch(e){ toast(errMsg(e).includes("NO_EMAIL")?"No email saved for this tenant.":"Couldn't send. "+errMsg(e)); el.disabled=false; el.textContent="Email bill"; } break; }
     case "bills-email-all": { if(!d) break; d.ask=null; d.busy=true; redraw(); const n=await emailBills(el.dataset.b); d.busy=false; commit(n?("Bills emailed to "+n+" tenant"+(n===1?"":"s")):"No bills sent"); break; }
     case "receipt-email": { if(d) d.ask=null; el.disabled=true; el.textContent="Sending…"; try{ for(let k=0;k<20&&(dirty||saving);k++){ await flush(); await new Promise(r=>setTimeout(r,300)); } await call("sendReceiptEmail",id); toast("Receipt emailed"); el.textContent="Emailed ✓"; }catch(e){ toast(errMsg(e).includes("NO_EMAIL")?"No email saved for this tenant.":errMsg(e).includes("NOT_FOUND")?"Saving… try again in a moment.":"Couldn't send. "+errMsg(e)); el.disabled=false; el.textContent="Email receipt"; } break; }
+    case "set-tab": ui.setTab=el.dataset.k; render(); document.querySelector(".content").scrollTop=0; break;
+    case "pw-open": ui.pwOpen=true; render(); break;
+    case "pw-close": ui.pwOpen=false; render(); break;
     case "bldg-new": openDrawer({type:"bldg"}); break;
     case "bldg-edit": openDrawer({type:"bldg",id}); break;
     case "bldg-ask-del": d.confirmDel=true; redraw(); break;
@@ -2717,7 +2784,9 @@ document.addEventListener("click",async ev=>{
     case "cancel-charge": d.confirmCharge=null; redraw(); break;
     case "del-charge": { const c=chargeById(id); if(c&&chargePaid(c)>0){ toast("A payment is recorded for this charge. Delete that payment first."); break; } S.charges=S.charges.filter(c=>c.id!==id); d.confirmCharge=null; commit("Charge removed"); break; }
     case "charge": openDrawer({type:"charge",id}); break;
-    case "notes": if(ev.target.matches&&ev.target.matches("input")) break; openDrawer({type:"notes",b:el.dataset.b,ym:el.dataset.ym||ui.month}); break;
+    case "notes": if(ev.target.matches&&ev.target.matches("input")) break; openDrawer({type:"notes",b:el.dataset.b,ym:el.dataset.ym||ui.month,focus:el.dataset.focus||null}); break;
+    case "note-edit": { const n=(S.notes||[]).find(x=>x.id===el.dataset.id); if(n) openDrawer({type:"notes",b:n.b,ym:n.ym,editNote:n.id}); break; }
+    case "note-edit-cancel": if(d){ d.editNote=null; redraw(); } break;
     case "note-at": { const ta=$("nt-text"); if(ta){ const p=ta.selectionStart; ta.value=ta.value.slice(0,p)+(p&&!/\s$/.test(ta.value.slice(0,p))?" @":"@")+ta.value.slice(p); ta.focus(); const np=ta.value.slice(0,p).length+(p&&!/\s$/.test(ta.value.slice(0,p))?2:1); ta.setSelectionRange(np,np); noteSuggest(); } break; }
     case "note-pick": { const ta=$("nt-text"); if(ta){ const p=ta.selectionStart, before=ta.value.slice(0,p).replace(/@([^@\n]{0,30})$/,"@"+el.dataset.name+" "); ta.value=before+ta.value.slice(p); ta.focus(); ta.setSelectionRange(before.length,before.length); } const bx=$("nt-sug"); if(bx) bx.hidden=true; break; }
     case "del-note": { S.notes=S.notes.filter(n=>n.id!==id); commit("Note deleted"); break; }
@@ -2939,6 +3008,11 @@ document.addEventListener("submit",async ev=>{
     commit(ex?(mi?"Tenant added":"Saved"):"Flat added"); return;
   }
 
+  if(kind==="note-edit"){
+    const n=(S.notes||[]).find(x=>x.id===f.dataset.id); if(!n) return; const text=(fd.text||"").trim(); if(!text){ toast("Write the note first."); return; }
+    n.text=text; n.date=fd.date||""; n.tenantIds=Array.from(new Set(buildingTenants(n.b).filter(t=>text.includes("@"+t.name)).map(t=>t.id))); n.edited=Date.now();
+    if(ui.drawer) ui.drawer.editNote=null; commit("Note saved"); return;
+  }
   if(kind==="note"){
     const text=(fd.text||"").trim(); if(!text){ toast("Write the note first."); return; }
     const k=f.dataset.b, ids=buildingTenants(k).filter(t=>text.includes("@"+t.name)).map(t=>t.id);
@@ -2990,9 +3064,9 @@ document.addEventListener("submit",async ev=>{
     const name=(fd.name||"").trim(); if(!name){ toast("Enter the building name."); return; }
     const id=f.dataset.id, list=S.meta.buildings;
     if(list.some(b=>b.k!==id&&b.name.toLowerCase()===name.toLowerCase())){ toast("A building with this name already exists."); return; }
-    if(id){ const b=list.find(x=>x.k===id); if(!b) return; Object.assign(b,{ name, place:(fd.place||"").trim(), color:fd.color||b.color, subMeter:!!fd.subMeter, cycleDay:Math.min(28,Math.max(1,parseInt(fd.cycleDay)||15)) }); }
+    if(id){ const b=list.find(x=>x.k===id); if(!b) return; Object.assign(b,{ name, place:(fd.place||"").trim(), color:fd.color||b.color, subMeter:fd.subMeter!==undefined?!!fd.subMeter:!!b.subMeter, cycleDay:Math.min(28,Math.max(1,parseInt(fd.cycleDay)||15)) }); }
     else list.push({ k:"b"+uid(), name, place:(fd.place||"").trim(), color:fd.color||BCOLORS[list.length%BCOLORS.length], subMeter:!!fd.subMeter, cycleDay:Math.min(28,Math.max(1,parseInt(fd.cycleDay)||15)) });
-    applyBuildings(list); closeDrawer(); commit(id?"Saved":"Building added"); return;
+    applyBuildings(list); if(id) commit("Saved"); else { closeDrawer(); commit("Building added"); } return;
   }
   if(kind==="info1"){
     const t=tenantById(f.dataset.id); if(!t) return; const u=unitOfTenant(t), k=f.dataset.k, v=String(fd.v??"").trim();
@@ -3009,7 +3083,8 @@ document.addEventListener("submit",async ev=>{
     const u=unitById(f.dataset.id); if(!u) return; const et=fd.elecType||"manual";
     if(et==="fixed"&&!(+fd.elecFixed>0)){ toast("Enter the fixed electricity amount."); return; }
     u.elecType=et;
-    if(et==="sub"){ u.bpNo=(fd.bp_sub||"").trim(); if(fd.meterStart!==undefined&&fd.meterStart!==""&&!Object.keys(u.meter||{}).length){ u.meterStart=+fd.meterStart; u.meterStartYm=CUR; } }
+    if(et==="sub"){ if(fd.mcDate!==undefined){ if(fd.mcDate&&fd.mcOld!==""){ u.meterChange={ date:fd.mcDate, oldLast:+fd.mcOld||0, newStart:fd.mcNew===""?0:(+fd.mcNew||0) }; } else delete u.meterChange; }
+      u.bpNo=(fd.bp_sub||"").trim(); if(fd.meterStart!==undefined&&fd.meterStart!==""&&!Object.keys(u.meter||{}).length){ u.meterStart=+fd.meterStart; u.meterStartYm=CUR; } }
     if(et==="direct"){ const fr=readFrom(fd,"df",u.b)||{kind:"month",val:CUR,ym:CUR}; u.bpNo=(fd.bp_direct||"").trim(); u.selfElecFrom=fr.ym; u.selfFromKind=fr.kind; u.selfFromVal=fr.val; } else delete u.selfElecFrom;
     if(et==="fixed"){ const fr=readFrom(fd,"ff",u.b)||{kind:"month",val:CUR,ym:CUR}; u.elecFixed=+fd.elecFixed; u.elecFrom=fr.ym; u.elecFromKind=fr.kind; u.elecFromVal=fr.val; u.bijli=u.bijli||{}; if(!u.vacant&&fr.ym<=CUR) monthsBetween(fr.ym,CUR).forEach(m=>{ if(movedInBy(u,m)) u.bijli[m]=u.elecFixed; }); }
     if(et==="manual") delete u.bpNo;
