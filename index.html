@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#7E1F2A">
+<meta name="theme-color" content="#2E4BC6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rent Tracker">
@@ -16,7 +16,7 @@
 <style>
 /* Layout: desktop app shell. Left sidebar (buildings + sections), top bar with month, content area, right-side drawer for details and forms. */
 :root{
-  --bg:#F6F7F4; --surface:#FFFFFF; --sunk:#EEF0EB; --side:#7E1F2A; --side-ink:#F8ECE8; --side-mute:#E2B9B4; --gold:#C9A24A; --ink:#1C2230; --muted:#59606E; --faint:#7D8390; --line:#DFE2DA;
+  --bg:#F6F7F4; --surface:#FFFFFF; --sunk:#EEF0EB; --side:#2E4BC6; --side-ink:#FFFFFF; --side-mute:#D3DCFA; --gold:#FFD166; --brand:#2E4BC6; --ink:#1C2230; --muted:#59606E; --faint:#7D8390; --line:#DFE2DA;
   --accent:#24345C; --accent-ink:#FFFFFF; --accent-soft:#E6EAF3;
   --lp:#2448C6; --osb:#0B7A63;
   --paid:#11734B; --paid-bg:#E1F4EA; --part:#9A5B00; --part-bg:#FCEFD6;
@@ -27,7 +27,7 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#11141A; --surface:#191D25; --sunk:#20252F; --side:#3B1218; --side-ink:#F3E4E0; --side-mute:#C39A95; --gold:#D9B865; --ink:#E9EDF4; --muted:#A1AABB; --faint:#7B8597; --line:#2A3140;
+  --bg:#11141A; --surface:#191D25; --sunk:#20252F; --side:#16224F; --side-ink:#EEF2FF; --side-mute:#AEBBE6; --gold:#FFD166; --brand:#8FA6F0; --ink:#E9EDF4; --muted:#A1AABB; --faint:#7B8597; --line:#2A3140;
   --accent:#A9B9E6; --accent-ink:#141B2E; --accent-soft:#252E45;
   --lp:#7E9BFF; --osb:#3CC7A2;
   --paid:#4ED19A; --paid-bg:#143326; --part:#F0B65A; --part-bg:#352812;
@@ -404,7 +404,7 @@ form{display:grid;gap:14px}
 button.alertbar{width:100%;border:0;font:inherit;text-align:left}
 .dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:-4px}
 .dtab{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:9px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.dtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--side)}
+.dtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
 .dtab:hover{color:var(--ink)}
 .ledger td{padding:9px 12px}.ledger th{padding:9px 12px}
 .moreacts .li{width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -416,21 +416,21 @@ button.alertbar{width:100%;border:0;font:inherit;text-align:left}
 .efs{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;margin:0;display:grid;gap:8px;min-width:0}
 .efs legend{font-family:var(--display);font-weight:700;font-size:15px;padding:0 6px}
 .eopt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
-.eopt input{margin-top:3px;accent-color:var(--side);flex:none}
+.eopt input{margin-top:3px;accent-color:var(--brand);flex:none}
 .eopt b{display:block;font-weight:600;font-size:14px}
 .eopt small{display:block;color:var(--muted);font-size:12.5px}
-.eopt:has(input:checked){border-color:var(--side);box-shadow:inset 0 0 0 1px var(--side)}
+.eopt:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .ef{display:none;gap:8px;padding:4px 2px 0}
 .efs:has(input[value="sub"]:checked) .ef-sub,.efs:has(input[value="direct"]:checked) .ef-direct,.efs:has(input[value="fixed"]:checked) .ef-fixed,.efs:has(input[value="manual"]:checked) .ef-manual{display:grid}
 .ef .two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 @media (max-width:640px){.ef .two{grid-template-columns:1fr}}
 
 .elec-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
-.elec-row:hover{border-color:var(--side)}
+.elec-row:hover{border-color:var(--brand)}
 .elec-row b{display:block;font-family:var(--display);font-size:15px}
 .elec-row small{display:block;color:var(--muted);font-size:13px}
 .elec-row > span:last-child{font-size:22px;color:var(--muted)}
-.etag{font-family:var(--display);font-weight:700;font-size:15px;color:var(--side);border-bottom:1px solid var(--line);padding-bottom:6px}
+.etag{font-family:var(--display);font-weight:700;font-size:15px;color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:6px}
 .fromp .chips{margin-bottom:6px}
 .fromp .fp-month,.fromp .fp-date,.fromp .fp-period{display:none}
 .fromp:has(input[value="month"]:checked) .fp-month,.fromp:has(input[value="date"]:checked) .fp-date,.fromp:has(input[value="period"]:checked) .fp-period{display:block}
@@ -473,13 +473,13 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .drop.drop-sm #ocr-msg{display:block;font-size:12px}
 /* notes */
 .ntag{border:1px solid var(--line);background:var(--surface);border-radius:99px;font:inherit;font-size:12px;font-weight:600;padding:1px 8px;margin-left:6px;cursor:pointer;color:var(--ink);vertical-align:1px}
-.ntag:hover{border-color:var(--side)}
+.ntag:hover{border-color:var(--brand)}
 .li.hl{background:var(--part-bg)}
 .nedit{display:grid;gap:8px;flex:1}
 /* settings tabs */
 .stabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:16px;max-width:620px}
 .stab{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:9px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
-.stab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--side)}
+.stab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
 .stab .n{background:var(--over);color:#fff;border-radius:99px;font-size:11.5px;padding:0 6px;margin-left:4px}
 /* settled months */
 .cmbox{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
@@ -506,13 +506,13 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .sh-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--surface);border-bottom:1px solid var(--line)}
 .sh-scroll{flex:1;overflow:auto;padding:20px 12px;-webkit-overflow-scrolling:touch}
 .sheet{background:#fff;color:#1C2230;max-width:794px;margin:0 auto;padding:34px 38px;font-family:var(--font);font-size:13.5px;line-height:1.45;border-radius:4px}
-.sheet h3{font-family:var(--display);font-size:15px;margin:18px 0 6px;color:#7E1F2A;border-bottom:1px solid #E3D6D2;padding-bottom:4px}
+.sheet h3{font-family:var(--display);font-size:15px;margin:18px 0 6px;color:#2E4BC6;border-bottom:1px solid #D6DDF3;padding-bottom:4px}
 .sheet table{width:100%;border-collapse:collapse}
 .sheet th{width:38%;text-align:left;font-weight:500;color:#59606E;padding:5px 8px 5px 0;vertical-align:top}
 .sheet td{padding:5px 0;vertical-align:top}
 .sheet tr+tr th,.sheet tr+tr td{border-top:1px solid #EEF0EB}
-.sh-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #7E1F2A;padding-bottom:10px}
-.sh-title{font-family:var(--display);font-size:22px;font-weight:700;color:#7E1F2A}
+.sh-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #2E4BC6;padding-bottom:10px}
+.sh-title{font-family:var(--display);font-size:22px;font-weight:700;color:#2E4BC6}
 .sh-sub{color:#59606E}
 .sh-meta{text-align:right;font-size:13px}
 .sh-terms{margin:0;padding-left:20px;display:grid;gap:3px;font-size:12.5px}
@@ -536,6 +536,24 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .ibtn.on,.ibtn:hover{border-color:var(--accent);color:var(--accent)}
 .info-box{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5}
 .info-box ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
+
+/* v68 */
+.side-foot #sync{color:var(--side-ink)!important}
+.side-foot #sync[data-st="saved"] i{color:#86EFAC}
+.side-foot #sync[data-st="error"] i{color:#FFB4A8}
+.su-top{display:flex;justify-content:flex-end;margin:-14px -10px -6px 0}
+.su-kind{display:flex;flex-wrap:wrap}
+.uck{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:0}
+.uck:empty{display:none}
+.uck-ok{color:var(--paid);font-weight:600}
+.uck-bad{color:var(--over);font-weight:600}
+.uck-try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted)}
+.uck-idea{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;color:var(--accent);font-weight:600;cursor:pointer}
+.list{min-width:0}
+.dbody form>*,.dbody>*,.card>*,.view section>*{min-width:0}
+@media (max-width:640px){ .li.wrapm{flex-wrap:wrap} .li.wrapm .main{flex:1 1 100%} }
+@media (max-width:760px){ .stabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px} .stabs::-webkit-scrollbar{display:none} }
+@media (pointer:coarse){ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px} }
 </style>
 </head>
 <body>
@@ -632,11 +650,11 @@ const ordinal = n => { const s=["th","st","nd","rd"], v=n%100; return n+(s[(v-20
 const daysInMonth = ym => { const [y,m]=ym.split("-").map(Number); return new Date(y,m,0).getDate(); };
 
 /* ================= Google Drive sync ================= */
-const LOGO_SVG = "<svg viewBox=\"0 0 160 160\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><rect width=\"160\" height=\"160\" rx=\"36\" fill=\"#7E1F2A\"/><rect x=\"38\" y=\"32\" width=\"64\" height=\"104\" rx=\"6\" fill=\"#fff\"/><g fill=\"#7E1F2A\"><rect x=\"48\" y=\"44\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"44\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"48\" y=\"66\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"66\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"48\" y=\"88\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"88\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"62\" y=\"112\" width=\"16\" height=\"24\" rx=\"2\"/></g><circle cx=\"114\" cy=\"112\" r=\"26\" fill=\"#F5B82E\" stroke=\"#7E1F2A\" stroke-width=\"5\"/><text x=\"114\" y=\"122\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#7E1F2A\">&#8377;</text></svg>";
+const LOGO_SVG = "<svg viewBox=\"0 0 160 160\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><rect width=\"160\" height=\"160\" rx=\"36\" fill=\"#2E4BC6\"/><rect x=\"38\" y=\"32\" width=\"64\" height=\"104\" rx=\"6\" fill=\"#fff\"/><g fill=\"#2E4BC6\"><rect x=\"48\" y=\"44\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"44\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"48\" y=\"66\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"66\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"48\" y=\"88\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"78\" y=\"88\" width=\"14\" height=\"12\" rx=\"2\"/><rect x=\"62\" y=\"112\" width=\"16\" height=\"24\" rx=\"2\"/></g><circle cx=\"114\" cy=\"112\" r=\"26\" fill=\"#F5B82E\" stroke=\"#2E4BC6\" stroke-width=\"5\"/><text x=\"114\" y=\"122\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#2E4BC6\">&#8377;</text></svg>";
 const HAS_GAS = !!(window.google && google.script && google.script.run);
 let TOKEN=null, ME=null;
 try{ TOKEN=localStorage.getItem("rt_token"); }catch(_){}
-const OPEN_FNS=["login","signup","publicFlats"];
+const OPEN_FNS=["login","signup","publicFlats","checkUsername"];
 function call(fn,...args){ return new Promise((res,rej)=>{
   const a=OPEN_FNS.includes(fn)?args:[TOKEN,...args];
   if(!HAS_GAS){
@@ -650,8 +668,8 @@ function call(fn,...args){ return new Promise((res,rej)=>{
 const errMsg = e => String(e&&e.message||e||"");
 function userErr(e){ const m=errMsg(e); if(m.includes("BAD_EMAIL")) return "Check the email address."; return m.includes("WRONG_PASSWORD")?"Current password is wrong.":m.includes("SHORT_PASSWORD")?"Password must be at least 8 characters.":m.includes("BAD_USER_ID")?"User ID: 3 to 30 letters or numbers, no spaces.":m.includes("KEEP_ONE_ADMIN")?"You can't remove or demote your own admin account.":m.includes("NOT_ALLOWED")?"Only an admin can do that.":"Couldn't save. Check your internet and try again."; }
 let S = null, rev = 0, saving = false, dirty = false, syncState = "saved", folderUrl = "", readableUrl = "";
-const APP_VERSION = 67;
-const VERSIONS = [[1, "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], [2, "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], [3, "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], [4, "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], [5, "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], [6, "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], [7, "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], [8, "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], [9, "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], [10, "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], [11, "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], [12, "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], [13, "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], [14, "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], [15, "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], [16, "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], [17, "16 Oct 2026", "Remove a tenant's app login."], [18, "16 Oct 2026", "Delete a sign-up registration; safer saving."], [19, "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], [20, "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], [21, "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], [22, "17 Oct 2026", "Move-in date in the flat form."], [23, "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], [24, "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], [25, "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], [26, "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], [27, "18 Oct 2026", "Smoother popups that close with a swipe."], [28, "18 Oct 2026", "Meter fix: old reading editable for each month."], [29, "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], [30, "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], [31, "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], [32, "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], [33, "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], [34, "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], [35, "25 Oct 2026", "Electricity labels show the 15th–15th period."], [36, "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], [37, "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], [38, "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], [39, "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], [40, "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], [41, "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], [42, "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], [43, "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], [44, "4 Nov 2026", "Tenants listed by building, then flat number."], [45, "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], [46, "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], [47, "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], [48, "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], [49, "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], [50, "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], [51, "5 Nov 2026", "\"Not entered · Add\" stays on one line."], [52, "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], [53, "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], [54, "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], [55, "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], [56, "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], [57, "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], [58, "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], [59, "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], [60, "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], [61, "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], [62, "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."], [63, "10 Dec 2026", "Notes can be edited; a note that tags a tenant shows a small note mark next to their name on the building page. Building settings button on each building page, with Mark old months as settled (nothing pre-ticked, shows what will change, Undo). Advanced settings removed: Rent and stay is shown plainly, Meter changed is in the room's Electricity box, Delete tenant is at the bottom of More. Settings page with tabs: My account, Team, Tenant logins, Messages, Data & backup; + Add building in the menu. Electricity to do on the Dashboard after the bill date. Rent not yet due shows in plain colour. Small UPI screenshot button. Date and time boxes fit on phones. Boxes spring back at the ends. Files that won't open say why, with Open in Google Drive. Left menu stays still on iPad and computer, Sign out pinned. No yellow electricity colour or lightning icons."], [64, "10 Dec 2026", "Fix: pages scroll again on iPad and computer. While the app opens, grey shimmering shapes show instead of the Opening Rent Tracker text, and the same for other places that load. Settings has an Appearance tab for Light, Dark or Same as device."], [65, "10 Dec 2026", "Move-out: rent is counted only for months whose due date has come by the move-out date, so a tenant who pays in advance and leaves before the next due date is not charged that month; the amount updates when the date changes. Aadhaar numbers show as 1234 5678 9012 while typing."], [66, "10 Dec 2026", "Move-out: Electricity till move-out from the last reading, the reading on the move-out day and the last bill's rate; it is added as a charge and shown on the settlement. Adding a tenant to a sub-meter or fixed room asks for the starting meter reading, filled from the last reading. Move-in sheet in English or Hindi to print and sign, offered right after adding a tenant and under More. Full first names in the Dashboard room blocks. The left menu and phone tabs shimmer while the app opens."], [67, "10 Dec 2026", "Delete permanently is now a small link at the bottom right; Delete works only after typing the tenant's name. Moving out on the rent due date no longer counts that month. No month box on Settings. Record payment explains itself under a small (i). Sounds for payments, rent fully paid, new tenant, move-out, saving, notes done and mistakes, with an on/off switch in Settings → Appearance."]];
+const APP_VERSION = 68;
+const VERSIONS = [[1, "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], [2, "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], [3, "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], [4, "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], [5, "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], [6, "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], [7, "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], [8, "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], [9, "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], [10, "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], [11, "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], [12, "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], [13, "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], [14, "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], [15, "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], [16, "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], [17, "16 Oct 2026", "Remove a tenant's app login."], [18, "16 Oct 2026", "Delete a sign-up registration; safer saving."], [19, "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], [20, "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], [21, "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], [22, "17 Oct 2026", "Move-in date in the flat form."], [23, "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], [24, "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], [25, "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], [26, "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], [27, "18 Oct 2026", "Smoother popups that close with a swipe."], [28, "18 Oct 2026", "Meter fix: old reading editable for each month."], [29, "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], [30, "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], [31, "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], [32, "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], [33, "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], [34, "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], [35, "25 Oct 2026", "Electricity labels show the 15th–15th period."], [36, "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], [37, "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], [38, "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], [39, "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], [40, "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], [41, "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], [42, "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], [43, "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], [44, "4 Nov 2026", "Tenants listed by building, then flat number."], [45, "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], [46, "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], [47, "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], [48, "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], [49, "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], [50, "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], [51, "5 Nov 2026", "\"Not entered · Add\" stays on one line."], [52, "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], [53, "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], [54, "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], [55, "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], [56, "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], [57, "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], [58, "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], [59, "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], [60, "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], [61, "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], [62, "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."], [63, "10 Dec 2026", "Notes can be edited; a note that tags a tenant shows a small note mark next to their name on the building page. Building settings button on each building page, with Mark old months as settled (nothing pre-ticked, shows what will change, Undo). Advanced settings removed: Rent and stay is shown plainly, Meter changed is in the room's Electricity box, Delete tenant is at the bottom of More. Settings page with tabs: My account, Team, Tenant logins, Messages, Data & backup; + Add building in the menu. Electricity to do on the Dashboard after the bill date. Rent not yet due shows in plain colour. Small UPI screenshot button. Date and time boxes fit on phones. Boxes spring back at the ends. Files that won't open say why, with Open in Google Drive. Left menu stays still on iPad and computer, Sign out pinned. No yellow electricity colour or lightning icons."], [64, "10 Dec 2026", "Fix: pages scroll again on iPad and computer. While the app opens, grey shimmering shapes show instead of the Opening Rent Tracker text, and the same for other places that load. Settings has an Appearance tab for Light, Dark or Same as device."], [65, "10 Dec 2026", "Move-out: rent is counted only for months whose due date has come by the move-out date, so a tenant who pays in advance and leaves before the next due date is not charged that month; the amount updates when the date changes. Aadhaar numbers show as 1234 5678 9012 while typing."], [66, "10 Dec 2026", "Move-out: Electricity till move-out from the last reading, the reading on the move-out day and the last bill's rate; it is added as a charge and shown on the settlement. Adding a tenant to a sub-meter or fixed room asks for the starting meter reading, filled from the last reading. Move-in sheet in English or Hindi to print and sign, offered right after adding a tenant and under More. Full first names in the Dashboard room blocks. The left menu and phone tabs shimmer while the app opens."], [67, "10 Dec 2026", "Delete permanently is now a small link at the bottom right; Delete works only after typing the tenant's name. Moving out on the rent due date no longer counts that month. No month box on Settings. Record payment explains itself under a small (i). Sounds for payments, rent fully paid, new tenant, move-out, saving, notes done and mistakes, with an on/off switch in Settings → Appearance."], [68, "11 Dec 2026", "Blue look to match the app icon. Sign-in page reads Tenant and owner management. Tenant sign-up: English or Hindi, new tenants see only free flats, people already living here must match their name and saved mobile number, flats show room type and floor, instant username check with free ideas, no (optional) labels. Spam guard on sign-ups and no lock-out for Admin. Security headers. Phone fixes for Tenant logins and the Electricity box, month box only where it matters, larger text in typing boxes so iPhone and iPad don't zoom. Daily Rebuild kit in Drive."]];
 const fileCache = {};
 function emptyState(){ return { version:1, units:[], payments:[], expenses:[], settlements:[], docs:[], meta:{ pinHash:null, created:Date.now() } }; }
 function fillFixedElec(st){ (st.units||[]).forEach(u=>{ if(u.vacant||u.selfElecFrom||u.elecType!=="fixed"||!(+u.elecFixed>0)) return; const from=[u.elecFrom||CUR,u.startMonth||CUR].sort().pop(); if(from>CUR) return; u.bijli=u.bijli||{}; monthsBetween(from,CUR).forEach(m=>{ if(u.bijli[m]==null||u.bijli[m]==="") u.bijli[m]=+u.elecFixed; }); }); }
@@ -666,7 +684,7 @@ function migrateElecTicks(st){
     delete ep[ym]; n++; }); });
   st.meta.elecTicksMoved=Date.now(); st.__mig=true;
 }
-function syncHTML(){ const m={saved:["Saved to Google Drive","var(--paid)"],pending:["Saving…","var(--muted)"],saving:["Saving…","var(--muted)"],error:["Not saved yet. Retrying…","var(--over)"]}[syncState]; return `<span id="sync" style="color:${m[1]};font-weight:600">● ${m[0]}</span>`; }
+function syncHTML(){ const m={saved:["Saved to Google Drive","var(--paid)"],pending:["Saving…","var(--muted)"],saving:["Saving…","var(--muted)"],error:["Not saved yet. Retrying…","var(--over)"]}[syncState]; return `<span id="sync" data-st="${syncState}" style="color:${m[1]};font-weight:600"><i style="font-style:normal">●</i> ${m[0]}</span>`; }
 function setSync(st){ syncState=st; const el=$("sync"); if(el) el.outerHTML=syncHTML(); }
 let saveTimer=null;
 function save(){ dirty=true; setSync("pending"); clearTimeout(saveTimer); saveTimer=setTimeout(flush,600); }
@@ -1048,7 +1066,9 @@ function render(){
   if(v==="tenants") filterTenantRows();
   if(v==="payments") filterPayRows();
   fitNames();
-  const mb=document.querySelector(".topbar .month"); if(mb) mb.style.display = v==="settings" ? "none" : "";
+  const mb=document.querySelector(".topbar .month"); if(mb) mb.style.display = ["settings","rooms","tenants","moveouts"].includes(v) ? "none" : "";
+  const bc=$("bchips"); if(bc) bc.style.display = v==="settings" ? "none" : "";
+  if(v==="settings"){ const st=document.querySelector('.stab[aria-selected="true"]'); if(st&&st.parentElement&&st.parentElement.scrollWidth>st.parentElement.clientWidth) st.scrollIntoView({block:"nearest",inline:"center"}); }
 }
 // Room blocks: shrink a long first name until it fits, so it is never cut.
 function fitNames(){ document.querySelectorAll(".room i").forEach(e=>{ e.style.fontSize=""; let s=12; while(e.scrollWidth>e.clientWidth+1&&s>8.5){ s-=0.5; e.style.fontSize=s+"px"; } }); }
@@ -1359,8 +1379,8 @@ function vSettings(){
     </form>`:`<div><button class="btn" type="button" data-action="bulk-open">Create logins for current tenants</button></div>`):""}
     ${ui.bulkMade?`<div class="box" style="padding:12px 14px"><b>${ui.bulkMade.length?ui.bulkMade.length+" logins created":"Everyone already has a login"}</b>${ui.bulkMade.map(m=>`<div class="kv"><span>${esc(m.flat)}</span><b>${esc(m.username||"—")}${m.mobile?" · "+esc(m.mobile):""}</b></div>`).join("")}</div>`:""}
     ${!T?skLines(3):`
-    ${T.pending.length?`<div><div class="eyebrow" style="margin-bottom:6px">Waiting for approval</div><div class="list">${T.pending.map(r=>`<div class="li"><div class="main"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.flat)} · ${esc(r.mobile)}${r.username?" · "+esc(r.username):""}${r.members?" · "+esc(r.members)+" people":""}</div>${r.address?`<div class="s">${esc(r.address)}</div>`:""}${r.livesThere?`<div class="s" style="color:var(--over)">⚠ ${esc(r.livesThere)} lives in this flat. Move them out first, or reject. If it is the same person, reject and use “Set up login” on their profile.</div>`:""}</div><button class="btn sm ghost" type="button" data-action="view-aadhaar" data-id="${esc(r.reqId)}">Aadhaar</button>${r.livesThere?"":`<button class="btn sm primary" type="button" data-action="approve-req" data-id="${esc(r.reqId)}">Approve</button>`}<button class="btn sm ghost danger" type="button" data-action="reject-req" data-id="${esc(r.reqId)}">Reject</button></div>`).join("")}</div></div>`:""}
-    ${T.tenants.length?`<div class="list">${T.tenants.slice().sort((a,b)=>(b.active-a.active)||String(a.name).localeCompare(b.name)).map(t=>`<div class="li ${tenantByAccount(t.id)?"click":""}" ${tenantByAccount(t.id)?`data-tenant="${tenantByAccount(t.id).id}"`:""}><div class="main"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.flat)} · login ${esc(t.mobile)}${t.username?" or "+esc(t.username):""}</div></div><span class="pill ${t.active?"p-paid":"p-vacant"}">${t.active?"Active":"Moved out"}</span><button class="btn sm ghost" type="button" data-action="acc-ask-del" data-id="${esc(t.id)}" style="color:var(--over)">Delete</button></div>${ui.accDel===t.id?`<div class="li"><div class="confirm" style="flex:1"><span>Delete ${esc(t.name)}'s registration? They won't be able to sign in. Rent records stay, and they can sign up again.</span><div class="actions"><button class="btn sm danger" type="button" data-action="acc-del" data-id="${esc(t.id)}">Delete</button><button class="btn sm" type="button" data-action="acc-keep">Keep</button></div></div></div>`:""}`).join("")}</div>`
+    ${T.pending.length?`<div><div class="eyebrow" style="margin-bottom:6px">Waiting for approval</div><div class="list">${T.pending.map(r=>`<div class="li wrapm"><div class="main"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.flat)} · ${esc(r.mobile)}${r.username?" · "+esc(r.username):""}${r.members?" · "+esc(r.members)+" people":""}</div>${r.address?`<div class="s">${esc(r.address)}</div>`:""}${r.livesThere?`<div class="s" style="color:var(--over)">⚠ ${esc(r.livesThere)} lives in this flat. Move them out first, or reject. If it is the same person, reject and use “Set up login” on their profile.</div>`:""}</div><button class="btn sm ghost" type="button" data-action="view-aadhaar" data-id="${esc(r.reqId)}">Aadhaar</button>${r.livesThere?"":`<button class="btn sm primary" type="button" data-action="approve-req" data-id="${esc(r.reqId)}">Approve</button>`}<button class="btn sm ghost danger" type="button" data-action="reject-req" data-id="${esc(r.reqId)}">Reject</button></div>`).join("")}</div></div>`:""}
+    ${T.tenants.length?`<div class="list">${T.tenants.slice().sort((a,b)=>(b.active-a.active)||String(a.name).localeCompare(b.name)).map(t=>`<div class="li wrapm ${tenantByAccount(t.id)?"click":""}" ${tenantByAccount(t.id)?`data-tenant="${tenantByAccount(t.id).id}"`:""}><div class="main"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.flat)} · login ${esc(t.mobile)}${t.username?" or "+esc(t.username):""}</div></div><span class="pill ${t.active?"p-paid":"p-vacant"}">${t.active?"Active":"Moved out"}</span><button class="btn sm ghost" type="button" data-action="acc-ask-del" data-id="${esc(t.id)}" style="color:var(--over)">Delete</button></div>${ui.accDel===t.id?`<div class="li"><div class="confirm" style="flex:1"><span>Delete ${esc(t.name)}'s registration? They won't be able to sign in. Rent records stay, and they can sign up again.</span><div class="actions"><button class="btn sm danger" type="button" data-action="acc-del" data-id="${esc(t.id)}">Delete</button><button class="btn sm" type="button" data-action="acc-keep">Keep</button></div></div></div>`:""}`).join("")}</div>`
       :(T.pending.length?"":`<p class="hint">No tenant accounts yet.</p>`)}`}
   </section>`:""}`;
   if(ui.setTab==="messages") return tabs+`
@@ -1381,7 +1401,7 @@ function vSettings(){
   if(ui.setTab==="appearance") return tabs+`<section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px"><h2>Appearance</h2><div class="field"><span class="lbl">Theme on this device</span><div class="tabs" role="group" aria-label="Appearance">${[["light","Light"],["dark","Dark"],["auto","Same as device"]].map(([k,l])=>`<button type="button" data-action="theme" data-k="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</div></div><p class="hint" style="margin:0">Each phone, iPad or computer keeps its own choice. "Same as device" follows the device's light or dark setting.</p>
     <div class="field"><span class="lbl">Sounds on this device</span><div class="tabs" role="group" aria-label="Sounds">${[["on","On"],["off","Off"]].map(([k,l])=>`<button type="button" data-action="sound-pref" data-k="${k}" aria-pressed="${soundOn()===(k==="on")}">${l}</button>`).join("")}</div></div>
     <p class="hint" style="margin:0">Short sounds when a payment is saved, rent is fully paid, a tenant is added, a move-out is saved, data is saved, a note is done, or something is missing. On an iPhone, the silent switch may mute them.</p></section>`;
-  if(ui.setTab==="data") return tabs+`<div style="display:grid;gap:16px;max-width:620px">${vBackup()}<p class="muted small" style="margin:0;max-width:620px">Everything is saved in your Google Drive, in the Rent Management folder${folderUrl?` (<a href="${esc(folderUrl)}" target="_blank" rel="noopener">open</a>)`:""}. Only people with a user ID and password can open the app. Each device stays signed in for 30 days; use Sign out on a shared phone or computer.</p></div>`;
+  if(ui.setTab==="data") return tabs+`<div style="display:grid;gap:16px;max-width:620px">${vBackup()}${isAdmin()?kitCard():""}<p class="muted small" style="margin:0;max-width:620px">Everything is saved in your Google Drive, in the Rent Management folder${folderUrl?` (<a href="${esc(folderUrl)}" target="_blank" rel="noopener">open</a>)`:""}. Only people with a user ID and password can open the app. Each device stays signed in for 30 days; use Sign out on a shared phone or computer.</p></div>`;
   return tabs+`
   <section class="card" style="padding:20px 22px;display:grid;gap:14px;max-width:620px">
     <h2>Your account</h2>
@@ -2239,6 +2259,14 @@ function sheetHTML(u,lang){ const L=MIS[lang==="hi"?"hi":"en"], t=tenantById(u.t
 function openSheet(id,lang){ const u=unitById(id); if(!u) return; let r=$("print-root"); if(!r){ r=document.createElement("div"); r.id="print-root"; document.body.appendChild(r); }
   r.innerHTML=`<div class="sh-bar"><div class="seg" role="group" aria-label="Language"><button type="button" class="seg-b ${lang!=="hi"?"on":""}" data-action="mi-lang" data-id="${id}" data-l="en">English</button><button type="button" class="seg-b ${lang==="hi"?"on":""}" data-action="mi-lang" data-id="${id}" data-l="hi">हिंदी</button></div><button type="button" class="btn primary sm" data-action="mi-print">Print or save PDF</button><button type="button" class="btn sm" data-action="mi-close">Close</button></div><div class="sh-scroll">${sheetHTML(u,lang)}</div>`;
   r.hidden=false; }
+// Settings → Data & backup: the daily Rebuild kit (one zip in Drive with code, data, logins, change log and guide).
+function kitCard(){ const k=ui.kit, i=k&&k.info;
+  return `<section class="card" style="padding:20px 22px;display:grid;gap:10px"><h2>Rebuild kit</h2>
+    <p class="muted small" style="margin:0">Every morning one zip file in Drive ("Rent Management/7. Rebuild kit") is replaced with a full copy: the app's code, the Google Script code, all data, all logins, every update and a step-by-step guide. If everything is lost, give this zip to Claude to build the app again. Drive keeps older copies: right-click the file → Manage versions.</p>
+    ${i?`<div class="kv"><span>Last made</span><b>${esc(new Date(i.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))} · ${i.files} files · ${Math.round(i.bytes/1024)} KB</b></div>`:`<p class="small muted" style="margin:0">Not made yet.</p>`}
+    ${i&&i.notes&&i.notes.length?`<p class="small" style="margin:0;color:var(--over)">${i.notes.map(esc).join("<br>")}</p>`:""}
+    ${k&&k.error?`<p class="small" style="margin:0;color:var(--over)">Last try failed: ${esc(k.error)}</p>`:""}
+    <div><button class="btn" type="button" data-action="kit-now">${ui.kitBusy?"Making the kit…":"Make the kit now"}</button></div></section>`; }
 function moveOutDues(u,moveOut){ let d=outstanding(u); moveOutSkip(u,moveOut).forEach(m=>{ d-=rentDue(u,m); if(ym7(moveOut)<m) d-=elecDue(u,m); }); return Math.max(0,Math.round(d)); }
 function moveOutPart(u,moveOut){ const sk=moveOutSkip(u,moveOut).filter(m=>rentFor(u,m)>0&&rentPaidFor(u,m)<rentFor(u,m)); return sk.length?`Not counted: rent for ${sk.map(m=>monthLabel(m)).join(", ")}, because its due date (${sk.map(m=>shortDate(dueDateOf(u,m))).join(", ")}) is on or after the move-out date.`:""; }
 function dMoveout(d){
@@ -2446,7 +2474,7 @@ async function applyRestore(){
 /* ================= sign in ================= */
 function showLogin(msg){
   ui.locked=true; closeDrawer();
-  $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card"><div class="logo">${LOGO_SVG}</div><h2>Sign in to Rent Tracker</h2>
+  $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card"><div class="logo">${LOGO_SVG}</div><h2>Tenant and owner management</h2>
     ${msg?`<p class="small" style="margin:0;color:var(--muted)">${esc(msg)}</p>`:""}
     <form data-form="login" style="text-align:left">
       <div class="field"><label for="li-user">User ID</label><input id="li-user" name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
@@ -2459,55 +2487,131 @@ function showLogin(msg){
   setTimeout(()=>{ const e=$("li-user"); if(e) e.focus(); },50);
 }
 let FLATS=null;
+// Sign-up page in English or Hindi. Labels carry data-su (text) or data-sup (placeholder) so the language switches in place.
+let SU_LANG="en";
+const SUT={
+  title:["Create tenant account","किरायेदार खाता बनाएँ"],
+  intro:["The owner will check and approve your account. Then you can sign in with your mobile number.","मालिक आपका खाता जाँचकर मंज़ूर करेंगे। फिर आप अपने मोबाइल नंबर से साइन इन कर सकेंगे।"],
+  name:["Your full name","आपका पूरा नाम"], mobile:["Mobile number","मोबाइल नंबर"], mobile_ph:["10-digit number","10 अंकों का नंबर"],
+  email:["Email","ईमेल"], email_h:["To get the app link.","ऐप का लिंक पाने के लिए।"],
+  uname:["Username","यूज़रनेम"], uname_ph:["e.g. ramesh.kumar","जैसे ramesh.kumar"], uname_h:["You can sign in with this or your mobile number.","आप इससे या अपने मोबाइल नंबर से साइन इन कर सकते हैं।"],
+  avail:["Available","उपलब्ध है"], taken:["Already taken","यह नाम पहले से लिया हुआ है"], try_:["Try one of these:","इनमें से कोई चुनें:"],
+  uname_bad:["Use at least 3 letters, starting with a letter.","कम से कम 3 अक्षर लिखें, और शुरुआत अंग्रेज़ी अक्षर से करें।"],
+  kind:["You are","आप"], k_new:["Moving in","नए आ रहे हैं"], k_live:["Already live here","पहले से यहाँ रहते हैं"],
+  k_live_h:["Use the same name and mobile number the owner has for you.","वही नाम और मोबाइल नंबर डालें जो मालिक के पास आपके नाम से दर्ज है।"],
+  bld:["Building","बिल्डिंग"], bld_sel:["Select building","बिल्डिंग चुनें"], flat:["Flat","फ्लैट"], flat_sel:["Select flat","फ्लैट चुनें"],
+  flat_first:["Choose the building first","पहले बिल्डिंग चुनें"], none_free:["No flat is free in this building right now","इस बिल्डिंग में अभी कोई फ्लैट खाली नहीं है"],
+  none_live:["No one lives in this building yet","इस बिल्डिंग में अभी कोई नहीं रहता"], flat_word:["Flat","फ्लैट"],
+  people:["People in the house","घर में कितने लोग रहेंगे"], people_h:["Including you.","आपको मिलाकर।"],
+  aadno:["Your Aadhaar number","आपका आधार नंबर"], aadph:["Your Aadhaar card photos","आपके आधार कार्ड की फोटो"],
+  front:["Front side","आगे की तरफ़"], back:["Back side","पीछे की तरफ़"], tap:["Tap to add photo","फोटो जोड़ने के लिए टैप करें"],
+  owner_only:["Only the owner can see these photos.","ये फोटो सिर्फ़ मालिक देख सकते हैं।"],
+  addr:["Permanent address","स्थायी पता"], addr_ph:["House, village or city, district, state","मकान, गाँव या शहर, ज़िला, राज्य"],
+  terms:["Terms and conditions","नियम और शर्तें"], agree:["I have read and agree to the terms and conditions.","मैंने नियम और शर्तें पढ़ ली हैं और मैं सहमत हूँ।"],
+  pw:["Choose a password (8+ characters)","पासवर्ड चुनें (8 या ज़्यादा अक्षर)"], pw2:["Repeat password","पासवर्ड दोबारा लिखें"],
+  send:["Send request","अनुरोध भेजें"], sending:["Sending…","भेजा जा रहा है…"], back_login:["Back to sign in","साइन इन पर वापस जाएँ"],
+  p_name:["Person {n} name","व्यक्ति {n} का नाम"], p_name_ph:["Full name","पूरा नाम"], p_aad:["Aadhaar number","आधार नंबर"], p_aad_ph:["1234 5678 9012 (optional)","1234 5678 9012 (बाद में भी दे सकते हैं)"],
+  p_front:["Aadhaar front","आधार आगे"], p_back:["Aadhaar back","आधार पीछे"], p_later:["I'll upload it later","मैं बाद में अपलोड करूँगा"],
+  sent_t:["Request sent","अनुरोध भेज दिया गया"], sent_p:["The owner will approve your account. After that, sign in here with your mobile number (or username) and password.","मालिक आपका खाता मंज़ूर करेंगे। उसके बाद यहाँ अपने मोबाइल नंबर (या यूज़रनेम) और पासवर्ड से साइन इन करें।"],
+  e_pw:["The two passwords don't match.","दोनों पासवर्ड एक जैसे नहीं हैं।"], e_flat:["Select your building and flat.","अपनी बिल्डिंग और फ्लैट चुनें।"],
+  e_aadno:["Enter your 12-digit Aadhaar number.","अपना 12 अंकों का आधार नंबर लिखें।"], e_aadph:["Add photos of both sides of the Aadhaar card.","आधार कार्ड के दोनों तरफ़ की फोटो जोड़ें।"],
+  e_pname:["Enter the name of person {n}.","व्यक्ति {n} का नाम लिखें।"], e_paad:["Check the Aadhaar number of {x} (12 digits).","{x} का आधार नंबर जाँचें (12 अंक)।"],
+  e_pph:["Add both Aadhaar photos for {x}, or tick \"I'll upload it later\".","{x} के आधार की दोनों फोटो जोड़ें, या \"मैं बाद में अपलोड करूँगा\" पर ✓ लगाएँ।"],
+  e_terms:["Read the terms and tick \"I agree\".","नियम और शर्तें पढ़कर ✓ लगाएँ।"],
+  NO_MATCH:["Your name or mobile number doesn't match our records for this flat. Please contact the owner.","इस फ्लैट के लिए आपका नाम या मोबाइल नंबर हमारे रिकॉर्ड से नहीं मिलता। कृपया मालिक से संपर्क करें।"],
+  FLAT_NOT_FREE:["This flat is not free. Choose a free flat, or pick \"Already live here\".","यह फ्लैट खाली नहीं है। खाली फ्लैट चुनें, या \"पहले से यहाँ रहते हैं\" चुनें।"],
+  FLAT_IS_FREE:["No one lives in this flat yet. Pick \"Moving in\".","इस फ्लैट में अभी कोई नहीं रहता। \"नए आ रहे हैं\" चुनें।"],
+  ONE_A_DAY:["A request from this mobile number was already sent today. Please wait for the owner, or try again tomorrow.","इस मोबाइल नंबर से आज अनुरोध भेजा जा चुका है। मालिक का इंतज़ार करें, या कल फिर कोशिश करें।"],
+  BUSY_TRY_LATER:["Too many requests right now. Please try again in an hour.","अभी बहुत सारे अनुरोध आए हैं। एक घंटे बाद फिर कोशिश करें।"],
+  USERNAME_TAKEN:["This username is already taken. Try another.","यह यूज़रनेम पहले से लिया हुआ है। कोई और चुनें।"],
+  BAD_USERNAME:["Use at least 3 letters, starting with a letter.","कम से कम 3 अक्षर लिखें, और शुरुआत अंग्रेज़ी अक्षर से करें।"],
+  BAD_MEMBERS:["Enter how many people live in the house.","घर में कितने लोग रहेंगे, यह लिखें।"], BAD_ADDRESS:["Enter your full permanent address.","अपना पूरा स्थायी पता लिखें।"],
+  FILE_TOO_BIG:["The photo is too large. Take a new photo and try again.","फोटो बहुत बड़ी है। नई फोटो लेकर फिर कोशिश करें।"],
+  BAD_MOBILE:["Enter a valid 10-digit mobile number.","सही 10 अंकों का मोबाइल नंबर लिखें।"], BAD_NAME:["Enter your full name.","अपना पूरा नाम लिखें।"],
+  BAD_EMAIL:["Check the email address.","ईमेल पता जाँचें।"], SHORT_PASSWORD:["Password must be at least 8 characters.","पासवर्ड कम से कम 8 अक्षर का होना चाहिए।"],
+  ALREADY_EXISTS:["An account with this mobile number already exists. Sign in instead.","इस मोबाइल नंबर से खाता पहले से है। साइन इन करें।"],
+  TOO_MANY:["Too many requests right now. Please try again tomorrow.","अभी बहुत सारे अनुरोध हैं। कल फिर कोशिश करें।"],
+  e_net:["Couldn't send the request. Check your internet and try again.","अनुरोध नहीं भेजा जा सका। इंटरनेट जाँचकर फिर कोशिश करें।"]
+};
+const su=(k,v)=>{ const r=(SUT[k]||[k,k])[SU_LANG==="hi"?1:0]; return v?r.replace(/\{(\w)\}/g,(_,x)=>v[x]??""):r; };
+const flatFree=f=>f.vacant!==false;
+const hasVacInfo=()=>(FLATS||[]).some(f=>"vacant" in f);
+function flatLabel(f){ const fl=String(f.floor||"").trim(), parts=[f.roomType, fl&&!/floor/i.test(fl)?fl+" floor":fl].filter(x=>String(x||"").trim());
+  const nm=/^(flat|room|shop)\b/i.test(f.name)?f.name:su("flat_word")+" "+f.name; return parts.length?parts.join(", ")+" ("+nm+")":nm; }
+function suFlatOpts(){ const fl=$("su-flat"), b=($("su-b")||{}).value, kind=($("su-kind")||{}).value||"new"; if(!fl) return;
+  if(!b){ fl.innerHTML=`<option value="" selected disabled>${esc(su("flat_first"))}</option>`; return; }
+  let list=(FLATS||[]).filter(x=>x.b===b); if(hasVacInfo()) list=list.filter(x=>kind==="live"?!flatFree(x):flatFree(x));
+  fl.innerHTML=list.length?`<option value="" selected disabled>${esc(su("flat_sel"))}</option>`+list.map(x=>`<option value="${esc(x.id)}">${esc(flatLabel(x))}</option>`).join("")
+    :`<option value="" selected disabled>${esc(su(kind==="live"?"none_live":"none_free"))}</option>`; }
+function suApplyLang(l){ SU_LANG=l==="hi"?"hi":"en"; const root=$("lock-root"); if(!root) return;
+  root.querySelectorAll("[data-su]").forEach(e=>e.textContent=su(e.dataset.su)); root.querySelectorAll("[data-sup]").forEach(e=>e.placeholder=su(e.dataset.sup));
+  root.querySelectorAll('[data-action="su-lang"]').forEach(b=>b.classList.toggle("on",b.dataset.l===SU_LANG));
+  const ol=$("su-terms"); if(ol) ol.innerHTML=termsHTML(SU_LANG); const hl=$("su-lang"); if(hl) hl.value=SU_LANG;
+  document.documentElement.lang=SU_LANG==="hi"?"hi":"en"; const sel=($("su-flat")||{}).value; suFlatOpts(); if(sel&&$("su-flat")) $("su-flat").value=sel; renderSignupPeople(); suCheckName(true); }
+let suUT=0, suULast="";
+function suCheckName(now){ const i=$("su-uname"), box=$("su-uck"); if(!i||!box) return; const v=i.value.trim(); clearTimeout(suUT);
+  if(!v){ box.innerHTML=""; suULast=""; return; }
+  suUT=setTimeout(async()=>{ const key=v+"|"+SU_LANG; if(key===suULast&&!now) return; suULast=key;
+    if(!/^[a-z]/i.test(v)||v.replace(/[^a-z0-9]/gi,"").length<3){ box.innerHTML=`<span class="uck-bad">✗ ${esc(su("uname_bad"))}</span>`; return; }
+    try{ const r=await call("checkUsername",v,($("su-name")||{}).value||""); if(i.value.trim()!==v) return;
+      box.innerHTML=r&&r.ok?`<span class="uck-ok">✓ ${esc(su("avail"))}</span>`:`<span class="uck-bad">✗ ${esc(su(r&&r.reason==="bad"?"uname_bad":"taken"))}</span>${r&&r.ideas&&r.ideas.length?`<span class="uck-try">${esc(su("try_"))} ${r.ideas.map(x=>`<button type="button" class="uck-idea" data-action="su-idea" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</span>`:""}`;
+    }catch(_){ box.innerHTML=""; }
+  }, now?10:650); }
 async function showSignup(){
   ui.locked=true;
-  $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card" style="width:min(440px,100%)"><div class="logo">${LOGO_SVG}</div><h2>Create tenant account</h2><p class="small muted" style="margin:0">Loading flats…</p></div></div>`;
+  $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card" style="width:min(440px,100%)"><div class="logo">${LOGO_SVG}</div><h2>${esc(su("title"))}</h2><p class="small muted" style="margin:0">Loading flats…</p></div></div>`;
   try{ if(!FLATS) FLATS=await call("publicFlats"); }catch(_){ FLATS=[]; }
   const SB=[]; FLATS.forEach(f=>{ if(!SB.some(x=>x[0]===f.b)) SB.push([f.b, f.bn||bname(f.b)||f.b]); });
-  const opts=k=>FLATS.filter(f=>f.b===k).map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
-  $("lock-root").innerHTML=`<div class="lock" style="overflow-y:auto"><div class="card lock-card" style="width:min(440px,100%);text-align:left"><div class="logo">${LOGO_SVG}</div><h2 style="text-align:center">Create tenant account</h2>
-    <p class="small muted" style="margin:0;text-align:center">The owner will check and approve your account. Then you can sign in with your mobile number.</p>
+  const T=(k,tag)=>`<${tag||"span"} data-su="${k}">${esc(su(k))}</${tag||"span"}>`;
+  $("lock-root").innerHTML=`<div class="lock" style="overflow-y:auto"><div class="card lock-card su-card" style="width:min(440px,100%);text-align:left">
+    <div class="su-top"><span class="seg" role="group" aria-label="Language"><button type="button" class="seg-b ${SU_LANG==="en"?"on":""}" data-action="su-lang" data-l="en">English</button><button type="button" class="seg-b ${SU_LANG==="hi"?"on":""}" data-action="su-lang" data-l="hi">हिंदी</button></span></div>
+    <div class="logo">${LOGO_SVG}</div><h2 style="text-align:center" data-su="title">${esc(su("title"))}</h2>
+    <p class="small muted" style="margin:0;text-align:center" data-su="intro">${esc(su("intro"))}</p>
     <form data-form="signup">
-      <div class="field"><label for="su-name">Your full name</label><input id="su-name" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="su-mobile">Mobile number</label><input id="su-mobile" name="mobile" type="tel" inputmode="numeric" required placeholder="10-digit number" autocomplete="tel"></div>
-      <div class="field"><label for="su-email">Email (optional, to get the app link)</label><input id="su-email" name="email" type="email" autocomplete="email"></div>
-      <div class="field"><label for="su-uname">Username (optional)</label><input id="su-uname" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" placeholder="e.g. ramesh.kumar"><span class="hint">You can sign in with this or your mobile number. Your full name works well.</span></div>
-      <div class="two"><div class="field"><label for="su-b">Building</label><select id="su-b" name="b" required><option value="" selected disabled>Select building</option>${SB.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("")}</select></div>
-      <div class="field"><label for="su-flat">Flat</label><select id="su-flat" name="unitId" required><option value="" selected disabled>Select flat</option></select></div></div>
-      <div class="two"><div class="field"><label for="su-members">People in the house (including you)</label><input id="su-members" name="members" type="number" inputmode="numeric" min="1" max="20" required></div><div></div></div>
-      <div class="field"><label for="su-aadno">Your Aadhaar number</label><input id="su-aadno" name="aadhaarNo" inputmode="numeric" maxlength="14" required placeholder="1234 5678 9012" autocomplete="off"></div>
-      <div class="field"><span class="lbl">Your Aadhaar card photos</span>
+      <div class="field"><label for="su-name" data-su="name">${esc(su("name"))}</label><input id="su-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="su-mobile" data-su="mobile">${esc(su("mobile"))}</label><input id="su-mobile" name="mobile" type="tel" inputmode="numeric" required placeholder="${esc(su("mobile_ph"))}" data-sup="mobile_ph" autocomplete="tel"></div>
+      <div class="field"><label for="su-email" data-su="email">${esc(su("email"))}</label><input id="su-email" name="email" type="email" autocomplete="email"><span class="hint" data-su="email_h">${esc(su("email_h"))}</span></div>
+      <div class="field"><label for="su-uname" data-su="uname">${esc(su("uname"))}</label><input id="su-uname" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" placeholder="${esc(su("uname_ph"))}" data-sup="uname_ph"><div id="su-uck" class="uck" aria-live="polite"></div><span class="hint" data-su="uname_h">${esc(su("uname_h"))}</span></div>
+      ${hasVacInfo()?`<div class="field"><span class="lbl" data-su="kind">${esc(su("kind"))}</span><input type="hidden" id="su-kind" name="kind" value="new">
+        <div class="tabs su-kind" role="group"><button type="button" data-action="su-kind" data-k="new" aria-pressed="true" data-su="k_new">${esc(su("k_new"))}</button><button type="button" data-action="su-kind" data-k="live" aria-pressed="false" data-su="k_live">${esc(su("k_live"))}</button></div>
+        <span class="hint" id="su-kind-h" data-su="k_live_h" hidden>${esc(su("k_live_h"))}</span></div>`:""}
+      <div class="field"><label for="su-b" data-su="bld">${esc(su("bld"))}</label><select id="su-b" name="b" required><option value="" selected disabled data-su="bld_sel">${esc(su("bld_sel"))}</option>${SB.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("")}</select></div>
+      <div class="field"><label for="su-flat" data-su="flat">${esc(su("flat"))}</label><select id="su-flat" name="unitId" required><option value="" selected disabled>${esc(su("flat_first"))}</option></select></div>
+      <div class="field"><label for="su-members" data-su="people">${esc(su("people"))}</label><input id="su-members" name="members" type="number" inputmode="numeric" min="1" max="20" required><span class="hint" data-su="people_h">${esc(su("people_h"))}</span></div>
+      <div class="field"><label for="su-aadno" data-su="aadno">${esc(su("aadno"))}</label><input id="su-aadno" name="aadhaarNo" inputmode="numeric" maxlength="14" required placeholder="1234 5678 9012" autocomplete="off"></div>
+      <div class="field"><span class="lbl" data-su="aadph">${esc(su("aadph"))}</span>
         <div class="two">
-          <label class="aad" for="su-af"><input id="su-af" type="file" accept="image/*" data-aad="front"><span class="aad-ph" id="aad-front">Front side<br><small>Tap to add photo</small></span></label>
-          <label class="aad" for="su-ab"><input id="su-ab" type="file" accept="image/*" data-aad="back"><span class="aad-ph" id="aad-back">Back side<br><small>Tap to add photo</small></span></label>
+          <label class="aad" for="su-af"><input id="su-af" type="file" accept="image/*" data-aad="front"><span class="aad-ph" id="aad-front">${T("front")}<br><small data-su="tap">${esc(su("tap"))}</small></span></label>
+          <label class="aad" for="su-ab"><input id="su-ab" type="file" accept="image/*" data-aad="back"><span class="aad-ph" id="aad-back">${T("back")}<br><small data-su="tap">${esc(su("tap"))}</small></span></label>
         </div>
-        <span class="hint">Only the owner can see these photos.</span></div>
+        <span class="hint" data-su="owner_only">${esc(su("owner_only"))}</span></div>
       <div id="su-people" style="display:grid;gap:14px"></div>
-      <div class="field"><label for="su-addr">Permanent address</label><textarea id="su-addr" name="address" required placeholder="House, village or city, district, state" style="min-height:70px"></textarea></div>
-      <div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="lbl" style="margin:0">Terms and conditions</span><span class="seg" role="group" aria-label="Language"><button type="button" class="seg-b on" data-action="terms-lang" data-l="en">English</button><button type="button" class="seg-b" data-action="terms-lang" data-l="hi">हिंदी</button></span></div>
-        <input type="hidden" name="lang" id="su-lang" value="en">
-        <ol id="su-terms" class="terms">${termsHTML("en")}</ol>
-        <label class="chk" for="su-agree"><input type="checkbox" id="su-agree" name="agreed"> <span id="su-agree-t">I have read and agree to the terms and conditions.</span></label></div>
-      <div class="field"><label for="su-pw">Choose a password (8+ characters)</label><input id="su-pw" name="pw" type="password" minlength="8" required autocomplete="new-password"></div>
-      <div class="field"><label for="su-pw2">Repeat password</label><input id="su-pw2" name="pw2" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="field"><label for="su-addr" data-su="addr">${esc(su("addr"))}</label><textarea id="su-addr" name="address" required placeholder="${esc(su("addr_ph"))}" data-sup="addr_ph" style="min-height:70px"></textarea></div>
+      <div class="field"><span class="lbl" data-su="terms">${esc(su("terms"))}</span>
+        <input type="hidden" name="lang" id="su-lang" value="${SU_LANG}">
+        <ol id="su-terms" class="terms">${termsHTML(SU_LANG)}</ol>
+        <label class="chk" for="su-agree"><input type="checkbox" id="su-agree" name="agreed"> <span id="su-agree-t" data-su="agree">${esc(su("agree"))}</span></label></div>
+      <div class="field"><label for="su-pw" data-su="pw">${esc(su("pw"))}</label><input id="su-pw" name="pw" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="field"><label for="su-pw2" data-su="pw2">${esc(su("pw2"))}</label><input id="su-pw2" name="pw2" type="password" minlength="8" required autocomplete="new-password"></div>
       <span class="small ocr-err" id="su-err"></span>
-      <button class="btn primary block" type="submit">Send request</button>
+      <button class="btn primary block" type="submit" data-su="send">${esc(su("send"))}</button>
     </form>
-    <div style="text-align:center"><button class="linkbtn" type="button" data-action="show-login">Back to sign in</button></div></div></div>`;
+    <div style="text-align:center"><button class="linkbtn" type="button" data-action="show-login" data-su="back_login">${esc(su("back_login"))}</button></div></div></div>`;
+  document.documentElement.lang=SU_LANG==="hi"?"hi":"en";
 }
 const AAD={front:null,back:null}; const AADP={};
 const AAD_OPEN={};
 function personBlock(px,i,p,doneF,doneB){
   const done=doneF&&doneB, open=!done||AAD_OPEN[px+":"+i];
   return `<div class="box" style="padding:12px 14px;display:grid;gap:10px" data-person="${i}">
-    <div class="two"><div class="field"><label for="${px}-pn-${i}">Person ${i+1} name</label><input id="${px}-pn-${i}" name="pn_${i}" value="${esc(p.name||"")}" placeholder="Full name"></div>
-    <div class="field"><label for="${px}-pa-${i}">Aadhaar number</label><input id="${px}-pa-${i}" name="pa_${i}" value="${esc(aadFmt(p.aadhaarNo||""))}" inputmode="numeric" maxlength="14" placeholder="1234 5678 9012 (optional)" autocomplete="off"></div></div>
+    <div class="two"><div class="field"><label for="${px}-pn-${i}">${px==="su"?esc(su("p_name",{n:i+1})):`Person ${i+1} name`}</label><input id="${px}-pn-${i}" name="pn_${i}" value="${esc(p.name||"")}" placeholder="${px==="su"?esc(su("p_name_ph")):"Full name"}"></div>
+    <div class="field"><label for="${px}-pa-${i}">${px==="su"?esc(su("p_aad")):"Aadhaar number"}</label><input id="${px}-pa-${i}" name="pa_${i}" value="${esc(aadFmt(p.aadhaarNo||""))}" inputmode="numeric" maxlength="14" placeholder="${px==="su"?esc(su("p_aad_ph")):"1234 5678 9012 (optional)"}" autocomplete="off"></div></div>
     ${done?`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="pill p-paid">Aadhaar uploaded</span>${open?"":`<button class="btn sm" type="button" data-action="aad-change" data-k="${px}:${i}">Change Aadhaar</button>`}</div>`:""}
     ${open?`${done?`<span class="hint" style="margin:0">Add the new photos. They replace the old ones when you save.</span>`:""}<div class="two">
-      <label class="aad" for="${px}-pf-${i}"><input id="${px}-pf-${i}" type="file" accept="image/*" data-paad="${px}:${i}:front"><span class="aad-ph" id="${px}-pfph-${i}">${doneF?`✓ Front uploaded<br><small>${esc(p.name||"")}</small>`:`Aadhaar front<br><small>${esc(p.name||"Tap to add photo")}</small>`}</span></label>
-      <label class="aad" for="${px}-pb-${i}"><input id="${px}-pb-${i}" type="file" accept="image/*" data-paad="${px}:${i}:back"><span class="aad-ph" id="${px}-pbph-${i}">${doneB?`✓ Back uploaded<br><small>${esc(p.name||"")}</small>`:`Aadhaar back<br><small>${esc(p.name||"Tap to add photo")}</small>`}</span></label>
+      <label class="aad" for="${px}-pf-${i}"><input id="${px}-pf-${i}" type="file" accept="image/*" data-paad="${px}:${i}:front"><span class="aad-ph" id="${px}-pfph-${i}">${doneF?`✓ Front uploaded<br><small>${esc(p.name||"")}</small>`:`${px==="su"?esc(su("p_front")):"Aadhaar front"}<br><small>${esc(p.name||(px==="su"?su("tap"):"Tap to add photo"))}</small>`}</span></label>
+      <label class="aad" for="${px}-pb-${i}"><input id="${px}-pb-${i}" type="file" accept="image/*" data-paad="${px}:${i}:back"><span class="aad-ph" id="${px}-pbph-${i}">${doneB?`✓ Back uploaded<br><small>${esc(p.name||"")}</small>`:`${px==="su"?esc(su("p_back")):"Aadhaar back"}<br><small>${esc(p.name||(px==="su"?su("tap"):"Tap to add photo"))}</small>`}</span></label>
     </div>
-    ${doneF&&doneB?"":`<label class="chk" for="${px}-pl-${i}"><input type="checkbox" id="${px}-pl-${i}" name="pl_${i}" ${p.later?"checked":""}> I'll upload it later</label>`}`:""}
+    ${doneF&&doneB?"":`<label class="chk" for="${px}-pl-${i}"><input type="checkbox" id="${px}-pl-${i}" name="pl_${i}" ${p.later?"checked":""}> ${px==="su"?esc(su("p_later")):"I'll upload it later"}</label>`}`:""}
   </div>`;
 }
 function renderSignupPeople(){
@@ -2533,7 +2637,8 @@ async function pickAadhaar(input){
 
 }
 function loginErr(m){ return m.includes("BAD_USERNAME")?"Username needs at least 3 letters and must start with a letter.":m.includes("USERNAME_TAKEN")?"This username is already taken. Try another.":""; }
-function signupErr(e){ const m=errMsg(e); if(loginErr(m)) return loginErr(m); if(m.includes("NEED_AADHAAR")) return "Add photos of both sides of the Aadhaar card."; if(m.includes("BAD_AADHAAR_NO")) return "Enter your 12-digit Aadhaar number."; if(m.includes("NEED_TERMS")) return "Read the terms and tick \"I agree\"."; if(m.includes("BAD_FLAT")) return "Select your building and flat."; if(m.includes("BAD_MEMBERS")) return "Enter how many people live in the house."; if(m.includes("BAD_ADDRESS")) return "Enter your full permanent address."; if(m.includes("FILE_TOO_BIG")) return "The photo is too large. Take a new photo and try again."; return m.includes("BAD_MOBILE")?"Enter a valid 10-digit mobile number.":m.includes("BAD_NAME")?"Enter your full name.":m.includes("BAD_EMAIL")?"Check the email address.":m.includes("SHORT_PASSWORD")?"Password must be at least 8 characters.":m.includes("BAD_FLAT")?"Choose your flat.":m.includes("ALREADY_EXISTS")?"An account with this mobile number already exists. Sign in instead.":m.includes("TOO_MANY")?"Too many requests right now. Please try again tomorrow.":"Couldn't send the request. Check your internet and try again."; }
+function signupErr(e){ const m=errMsg(e); const k=["NO_MATCH","FLAT_NOT_FREE","FLAT_IS_FREE","ONE_A_DAY","BUSY_TRY_LATER","USERNAME_TAKEN","BAD_USERNAME","NEED_AADHAAR","BAD_AADHAAR_NO","NEED_TERMS","BAD_FLAT","BAD_MEMBERS","BAD_ADDRESS","FILE_TOO_BIG","BAD_MOBILE","BAD_NAME","BAD_EMAIL","SHORT_PASSWORD","ALREADY_EXISTS","TOO_MANY"].find(x=>m.includes(x));
+  const alias={NEED_AADHAAR:"e_aadph",BAD_AADHAAR_NO:"e_aadno",NEED_TERMS:"e_terms",BAD_FLAT:"e_flat"}; return k?su(alias[k]||k):su("e_net"); }
 
 const TERMS = {"en": ["Rent must be paid in advance, on or before the due date every month.", "The security deposit fixed for the flat must be paid at the start. No interest is paid on the deposit.", "The flat must be returned in the same condition it was given. Any damage to lights, fans, paint, doors, taps or fittings will be repaired at the tenant's cost and cut from the deposit. Any amount above the deposit must be paid separately.", "The electricity bill, as per the meter reading, must be paid every month along with the rent.", "At least 30 days' notice must be given before moving out. Otherwise one month's rent will be cut from the deposit.", "At move-out, the deposit is returned after cutting pending rent, electricity and damage charges.", "The flat cannot be sublet, and no new person can live in it, without the owner's permission. Guests may visit and stay for a short, reasonable time. A guest staying longer than 7 days needs the owner's permission.", "Aadhaar card of every person living in the flat must be submitted.", "No changes or breaking work (holes in walls, painting, etc.) without the owner's permission.", "No illegal activity in the flat or building, and no noise that disturbs neighbours.", "The owner may inspect the flat after informing the tenant.", "If rent is not paid by the due date, a late fee of ₹50 per day will be charged until it is paid."], "hi": ["किराया हर महीने एडवांस में, नियत तारीख तक देना होगा।", "फ्लैट के लिए तय सिक्योरिटी डिपॉज़िट शुरुआत में देना होगा। डिपॉज़िट पर कोई ब्याज नहीं मिलेगा।", "फ्लैट जिस हालत में दिया गया था, उसी हालत में वापस देना होगा। लाइट, पंखा, पेंट, दरवाज़े, नल या किसी भी सामान में नुकसान होने पर मरम्मत का खर्च डिपॉज़िट से कटेगा। डिपॉज़िट से ज़्यादा खर्च अलग से देना होगा।", "बिजली का बिल मीटर रीडिंग के हिसाब से हर महीने किराए के साथ देना होगा।", "फ्लैट छोड़ने से कम से कम 30 दिन पहले सूचना देनी होगी, वरना एक महीने का किराया डिपॉज़िट से कटेगा।", "फ्लैट छोड़ते समय बकाया किराया, बिजली और नुकसान का खर्च काटकर बाकी डिपॉज़िट वापस मिलेगा।", "मालिक की अनुमति के बिना फ्लैट किसी और को किराए पर नहीं दे सकते, और न ही कोई नया व्यक्ति रह सकता है। मेहमान आ सकते हैं और कम, उचित समय के लिए रुक सकते हैं। 7 दिन से ज़्यादा रुकने के लिए मालिक की अनुमति ज़रूरी है।", "फ्लैट में रहने वाले सभी लोगों का आधार कार्ड जमा करना ज़रूरी है।", "मालिक की अनुमति के बिना कोई बदलाव या तोड़-फोड़ (दीवार में छेद, पेंटिंग आदि) नहीं।", "फ्लैट या बिल्डिंग में कोई गैर-कानूनी काम नहीं, और पड़ोसियों को परेशान करने वाला शोर नहीं।", "मालिक सूचना देकर फ्लैट देख सकते हैं।", "नियत तारीख तक किराया न देने पर, भुगतान होने तक ₹50 प्रतिदिन लेट फीस लगेगी।"]};
 const aadFmt = n => { const d=String(n||"").replace(/\D/g,""); return d.length===12?d.replace(/(\d{4})(\d{4})(\d{4})/,"$1 $2 $3"):d; };
@@ -2783,13 +2888,14 @@ async function loadAll(){
     const ch=$("bchips"); if(ch) ch.innerHTML=["44px","110px","150px","120px"].map(w=>`<span class="sk" style="width:${w};height:34px;border-radius:99px;flex:none"></span>`).join("");
     const tb=$("tabbar"); if(tb) tb.innerHTML=Array.from({length:5},()=>`<span style="display:grid;justify-items:center;gap:5px;padding:4px 0"><span class="sk" style="width:22px;height:22px;border-radius:6px"></span><span class="sk" style="width:40px;height:10px"></span></span>`).join(""); }
   const r=await call("loadState");
-  folderUrl=r.folderUrl||""; readableUrl=r.readableUrl||""; ui.readableAt=r.readableAt||0; ME=r.me||null;
+  folderUrl=r.folderUrl||""; readableUrl=r.readableUrl||""; ui.kit=r.kit||null; ui.readableAt=r.readableAt||0; ME=r.me||null;
   S=normalize(r.json?JSON.parse(r.json):null); rev=r.rev||0;
   ui.users=null; hideLogin(); render();
   if(S.__mig){ delete S.__mig; save(); }
 }
 document.addEventListener("input",e=>{
   if(e.target.id==="su-members") renderSignupPeople();
+  if(e.target.id==="su-uname") suCheckName();
   if(e.target.id==="nt-text") noteSuggest();
   if(e.target.id==="su-aadno"||(e.target.name&&/^pa_\d+$/.test(e.target.name))){ const el=e.target, pos=el.selectionStart||0, before=el.value.slice(0,pos).replace(/\D/g,"").length;
     const dg=el.value.replace(/\D/g,"").slice(0,12), f=dg.replace(/(\d{4})(?=\d)/g,"$1 "); if(f!==el.value){ el.value=f; let c=0,n=0; while(c<f.length&&n<before){ if(/\d/.test(f[c])) n++; c++; } try{ el.setSelectionRange(c,c); }catch(_){} } }
@@ -2888,6 +2994,10 @@ document.addEventListener("click",async ev=>{
       S.closed=S.closed||[]; S.closed.push({ id:uid(), b:k, from, to, rent, elec, units:all?null:ids, created:Date.now(), by:ME?ME.name:"" });
       commit("Marked settled: "+closedPeriodText({from,to})); break; }
     case "reopen-closed": { S.closed=(S.closed||[]).filter(c=>c.id!==id); commit("Undone"); break; }
+    case "su-lang": suApplyLang(el.dataset.l); break;
+    case "kit-now": { if(ui.kitBusy) break; ui.kitBusy=true; render(); try{ const r=await call("rebuildKitNow"); ui.kit={ info:r, error:"" }; toast("Rebuild kit saved in Drive"); }catch(e){ const m=errMsg(e); toast(m.includes("Unknown action")?"Update the Google Script first (Code.gs), then try again.":"Couldn't make the kit. "+m); } ui.kitBusy=false; render(); break; }
+    case "su-kind": { const k=el.dataset.k==="live"?"live":"new"; $("su-kind").value=k; document.querySelectorAll('[data-action="su-kind"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k))); const hh=$("su-kind-h"); if(hh) hh.hidden=k!=="live"; suFlatOpts(); break; }
+    case "su-idea": { const i=$("su-uname"); if(i){ i.value=el.dataset.v; suCheckName(true); } break; }
     case "terms-lang": { const l=el.dataset.l==="hi"?"hi":"en"; const ol=$("su-terms"); if(ol) ol.innerHTML=termsHTML(l); const h=$("su-lang"); if(h) h.value=l;
       document.querySelectorAll('[data-action="terms-lang"]').forEach(b=>b.classList.toggle("on",b.dataset.l===l));
       const at=$("su-agree-t"); if(at) at.textContent=l==="hi"?"मैंने नियम और शर्तें पढ़ ली हैं और मैं सहमत हूँ।":"I have read and agree to the terms and conditions."; break; }
@@ -3038,7 +3148,7 @@ document.addEventListener("change",async e=>{
   if(t.id==="tr-disc"){ const r=$("tr-rent"); if(r){ r.disabled=!t.checked; if(t.checked) r.focus(); } }
   if(t.id==="tr-to"||t.id==="tr-date"){ ui.drawer.to=$("tr-to").value; ui.drawer.date=$("tr-date").value; renderDrawer(); }
   if(t.id==="u-ret"){ const p=tenantById(t.value); if(p){ const n=$("u-tenant"), ph=$("u-phone"), m=$("u-members"), a=$("u-paddr"); if(n) n.value=p.name||""; if(ph) ph.value=p.phone||""; if(m) m.value=p.members||""; if(a) a.value=p.permAddress||""; } }
-  if(t.id==="su-b"){ const fl=$("su-flat"); if(fl&&FLATS) fl.innerHTML=`<option value="" selected disabled>Select flat</option>`+FLATS.filter(x=>x.b===t.value).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(""); }
+  if(t.id==="su-b") suFlatOpts();
   if(t.id==="u-ae-on"){ const d=$("u-ae"); if(d){ d.disabled=!t.checked; if(t.checked) d.focus(); else d.value=""; } }
   if(t.name==="occ"){ const fs=$("u-tf"); if(fs) fs.hidden=t.value==="no"; }
   if(t.id==="m-use") updateMoveCalc();
@@ -3092,31 +3202,31 @@ document.addEventListener("submit",async ev=>{
       const r=await call("login",(fd.user||"").trim().toLowerCase(),fd.pass||"");
       TOKEN=r.token; ME=r.me; try{ localStorage.setItem("rt_token",TOKEN); }catch(_){}
       if(ME&&ME.role==="tenant") await loadTenant(); else await loadAll(); toast("Welcome, "+(ME?ME.name:""));
-    }catch(e){ const m=errMsg(e); if($("li-err")) $("li-err").textContent = m.includes("LOCKED")?"Too many wrong tries. Try again in 15 minutes.":m.includes("BAD_LOGIN")?"Wrong user ID or password.":m.includes("ACCOUNT_CLOSED")?"This account is closed because the flat was vacated. Contact the owner.":"Couldn't sign in. Check your internet and try again."; btn.disabled=false; btn.textContent="Sign in"; }
+    }catch(e){ const m=errMsg(e); if($("li-err")) $("li-err").textContent = m.includes("LOCKED")?"Too many wrong tries. Try again in 15 minutes.":m.includes("SLOW_DOWN")?"Too many wrong tries. Wait 30 seconds and try again.":m.includes("BAD_LOGIN")?"Wrong user ID or password.":m.includes("ACCOUNT_CLOSED")?"This account is closed because the flat was vacated. Contact the owner.":"Couldn't sign in. Check your internet and try again."; btn.disabled=false; btn.textContent="Sign in"; }
     return;
   }
   if(kind==="signup"){
     const er=$("su-err"); er.textContent="";
-    if((fd.pw||"")!==(fd.pw2||"")){ er.textContent="The two passwords don't match."; return; }
-    const btn=f.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent="Sending…";
+    if((fd.pw||"")!==(fd.pw2||"")){ er.textContent=su("e_pw"); sound("err"); return; }
+    const btn=f.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent=su("sending");
     try{
-      const stop=m=>{ er.textContent=m; btn.disabled=false; btn.textContent="Send request"; };
-      if(!fd.unitId) return stop("Select your building and flat.");
-      if(!aadOk(fd.aadhaarNo)) return stop("Enter your 12-digit Aadhaar number.");
-      if(!AAD.front||!AAD.back){ er.textContent="Add photos of both sides of the Aadhaar card."; btn.disabled=false; btn.textContent="Send request"; return; }
+      const stop=m=>{ er.textContent=m; btn.disabled=false; btn.textContent=su("send"); sound("err"); };
+      if(!fd.unitId) return stop(su("e_flat"));
+      if(!aadOk(fd.aadhaarNo)) return stop(su("e_aadno"));
+      if(!AAD.front||!AAD.back) return stop(su("e_aadph"));
       const pack=d=>({ type:"image/jpeg", b64:d.split(",")[1] });
       const others=[]; const nPeople=Math.min(20,Math.max(1,parseInt(fd.members)||1));
       for(let i=1;i<nPeople;i++){ const a=AADP["su:"+i]||{}, nm=(fd["pn_"+i]||"").trim();
-        if(!nm){ er.textContent="Enter the name of person "+(i+1)+"."; btn.disabled=false; btn.textContent="Send request"; return; }
+        if(!nm) return stop(su("e_pname",{n:i+1}));
         const pa=String(fd["pa_"+i]||"").replace(/\D/g,"");
-        if(pa&&!aadOk(pa)){ er.textContent="Check the Aadhaar number of "+nm+" (12 digits)."; btn.disabled=false; btn.textContent="Send request"; return; }
-        if((!a.front||!a.back)&&!fd["pl_"+i]){ er.textContent="Add both Aadhaar photos for "+nm+", or tick \"I'll upload it later\"."; btn.disabled=false; btn.textContent="Send request"; return; }
+        if(pa&&!aadOk(pa)) return stop(su("e_paad",{x:nm}));
+        if((!a.front||!a.back)&&!fd["pl_"+i]) return stop(su("e_pph",{x:nm}));
         others.push({ name:nm, aadhaarNo:pa, later:!!fd["pl_"+i]&&!(a.front&&a.back), front:a.front?pack(a.front):null, back:a.back?pack(a.back):null }); }
-      if(!fd.agreed){ er.textContent=fd.lang==="hi"?"नियम और शर्तें पढ़कर ✓ लगाएँ।":"Read the terms and tick \"I agree\"."; btn.disabled=false; btn.textContent="Send request"; return; }
-      await call("signup",{ aadhaarNo:String(fd.aadhaarNo||"").replace(/\D/g,""), lang:fd.lang==="hi"?"hi":"en", agreed:true, name:fd.name, mobile:fd.mobile, email:fd.email, username:fd.username, unitId:fd.unitId, password:fd.pw, members:fd.members, address:fd.address, aadhaarFront:pack(AAD.front), aadhaarBack:pack(AAD.back), others });
+      if(!fd.agreed) return stop(su("e_terms"));
+      await call("signup",{ aadhaarNo:String(fd.aadhaarNo||"").replace(/\D/g,""), lang:fd.lang==="hi"?"hi":"en", agreed:true, name:fd.name, mobile:fd.mobile, email:fd.email, username:fd.username, unitId:fd.unitId, kind:hasVacInfo()?(fd.kind||"new"):undefined, password:fd.pw, members:fd.members, address:fd.address, aadhaarFront:pack(AAD.front), aadhaarBack:pack(AAD.back), others });
       AAD.front=null; AAD.back=null; Object.keys(AADP).forEach(k=>delete AADP[k]);
-      $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card"><div class="logo">${LOGO_SVG}</div><h2>Request sent</h2><p class="muted" style="margin:0">The owner will approve your account. After that, sign in here with your mobile number (or username) and password.</p><button class="btn primary block" type="button" data-action="show-login">Back to sign in</button></div></div>`;
-    }catch(e){ er.textContent=signupErr(e); btn.disabled=false; btn.textContent="Send request"; }
+      $("lock-root").innerHTML=`<div class="lock"><div class="card lock-card"><div class="logo">${LOGO_SVG}</div><h2>${esc(su("sent_t"))}</h2><p class="muted" style="margin:0">${esc(su("sent_p"))}</p><button class="btn primary block" type="button" data-action="show-login">${esc(su("back_login"))}</button></div></div>`;
+    }catch(e){ er.textContent=signupErr(e); sound("err"); btn.disabled=false; btn.textContent=su("send"); }
     return;
   }
   if(kind==="pw-change"){
