@@ -1,6 +1,6 @@
 // Rent Tracker offline helper: keeps the app itself on the device so it opens without internet.
 // Your data is never stored here; the app keeps its own copy and sends changes to Google Drive.
-const C = "rt-app-v84";
+const C = "rt-app-v85";
 const SHELL = ["/", "/fonts/FiraSans-Regular.woff", "/fonts/FiraSans-Medium.woff", "/fonts/FiraSans-SemiBold.woff", "/fonts/FiraSans-Bold.woff", "/fonts/Bitter.woff", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
