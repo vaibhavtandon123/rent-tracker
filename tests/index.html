@@ -85,6 +85,19 @@ test("A new Undo does not run an older waiting action", async E => {
   eq(await E(`window.__ran`), 1, "ran on time:");
 });
 
+test("Deleted payment goes to Recently Deleted and can be restored", async (E, w) => {
+  const r = await E(`(()=>{ const p=S.payments[0]; const n=S.payments.length; delUndo("payments",x=>x.id===p.id,"Payment deleted"); const inTrash=(S.trash||[]).some(t=>t.item.id===p.id); const t=S.trash.find(t=>t.item.id===p.id); return [n, S.payments.length, inTrash, t.tid, p.id]; })()`);
+  eq(r[1], r[0] - 1, "removed:"); eq(r[2], true, "in Recently Deleted:");
+  w.document.getElementById("toast-root").innerHTML = "";
+  const back = await E(`(()=>{ ui.view="settings"; ui.setTab="data"; render(); const b=document.querySelector('[data-action="trash-restore"][data-id="${r[3]}"]'); b.click(); return [S.payments.some(p=>p.id==="${r[4]}"), (S.trash||[]).some(t=>t.tid==="${r[3]}")]; })()`);
+  eq(back, [true, false], "restored and gone from the list:");
+  await E(`ui.view="dash"; render()`);
+});
+test("Items older than 30 days leave Recently Deleted", async E => {
+  const r = await E(`(()=>{ S.trash=S.trash||[]; S.trash.push({tid:"old1",key:"notes",item:{id:"zz"},at:Date.now()-31*86400000}); pruneTrash(); return S.trash.some(t=>t.tid==="old1"); })()`);
+  eq(r, false);
+});
+
 // ---------- shared meter ----------
 test("Shared meter split: equal, percent, empty room", async E => {
   const r = await E(`(()=>{ const a={id:"ma",tenantId:"x",startMonth:"2026-01",b:"lp"}, b={id:"mb",tenantId:"y",startMonth:"2026-01",b:"lp"};
