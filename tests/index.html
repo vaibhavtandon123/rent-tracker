@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rent Tracker tests</title>
+<style>
+  body{font:15px/1.5 system-ui,-apple-system,sans-serif;margin:0;padding:24px;color:#1C2230;background:#F6F7F4}
+  h1{font-size:22px;margin:0 0 4px}
+  p{margin:0 0 16px;color:#59606E;max-width:70ch}
+  button{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:0;background:#2E4BC6;color:#fff;cursor:pointer;min-height:44px}
+  #sum{font-weight:700;margin:16px 0 8px}
+  table{border-collapse:collapse;width:100%;max-width:900px;background:#fff;border-radius:10px;overflow:hidden}
+  td{padding:8px 12px;border-top:1px solid #DFE2DA;vertical-align:top}
+  .pass{color:#11734B;font-weight:700}.fail{color:#B3261E;font-weight:700}
+  iframe{width:1100px;height:800px;border:1px solid #DFE2DA;margin-top:16px;display:none}
+</style>
+</head>
+<body>
+<h1>Rent Tracker tests</h1>
+<p>Runs the real app with made-up test data and a fake server, in this page only. Nothing is saved to Google Drive, and no email, message or payment is sent.</p>
+<button id="run" type="button">Run all tests</button>
+<div id="sum" role="status"></div>
+<table id="out"></table>
+<iframe id="app" title="App under test"></iframe>
+<script>
+// Each test gets the app window (w) and E(code) to run code inside the app. Throw or return false to fail.
+const T = [];
+const test = (name, fn) => T.push({ name, fn });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function eq(a, b, msg){ if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((msg||"") + " expected " + JSON.stringify(b) + ", got " + JSON.stringify(a)); }
+function ok(v, msg){ if (!v) throw new Error(msg || "expected true"); }
+
+// ---------- money and dates ----------
+test("Money uses ₹ and Indian format", async E => { eq(await E(`money(100000)`), "₹1,00,000"); eq(await E(`money(2500.4)`), "₹2,500"); });
+test("Outstanding equals late rent + electricity", async E => {
+  const r = await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&outstanding(u)>0); let t=0; monthsBetween(u.startMonth,CUR).forEach(m=>{ if(movedInBy(u,m)&&!vacantIn(u,m)&&!notDueYet(u,m)) t+=rentDue(u,m)+elecDue(u,m); }); return [Math.round(outstanding(u)), Math.round(t)]; })()`);
+  ok(Math.abs(r[0]-r[1]) <= 1, "outstanding " + r[0] + " vs months " + r[1]);
+});
+test("Part payment lowers the rent due", async E => {
+  const r = await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&!vacantIn(u,CUR)); const before=rentDue(u,CUR)+elecDue(u,CUR); S.payments.push({id:"tp1",unitId:u.id,tenantId:u.tenantId,month:CUR,amount:1000,elec:0,date:todayISO(),mode:"Cash"}); const after=rentDue(u,CUR)+elecDue(u,CUR); S.payments=S.payments.filter(p=>p.id!=="tp1"); return [before,after]; })()`);
+  ok(r[0] - r[1] === 1000 || r[0] === 0, "before " + r[0] + " after " + r[1]);
+});
+
+// ---------- colour system ----------
+test("Old unpaid rent makes the box red (Late)", async E => {
+  eq(await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&rentOldDue(u,CUR)>0); return u?boxStatus(u,CUR):"overdue"; })()`), "overdue");
+});
+test("Late count matches red boxes", async E => {
+  const r = await E(`(()=>{ const occ=S.units.filter(u=>!vacantIn(u,CUR)); return [occ.filter(u=>rentLateDays(u)>0).length, occ.filter(u=>boxStatus(u,CUR)==="overdue").length]; })()`);
+  eq(r[0], r[1]);
+});
+
+// ---------- saving, editing, deleting ----------
+test("Record payment saves and Undo removes it", async (E, w) => {
+  const id = await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&outstanding(u)>0); openDrawer({type:"pay",id:u.id}); return u.id; })()`); await wait(700);
+  const n = await E(`S.payments.length`);
+  ok(+await E(`+$("p-amount").value`) > 0, "amount is prefilled");
+  eq(await E(`PAYMAN`), false, "prefill is not a hand tick:");
+  await E(`(()=>{ const b=$("pay-go"); b.dataset.held="1"; b.form.requestSubmit(b); })()`); await wait(1500);
+  eq(await E(`S.payments.length`), n + 1, "payment added:");
+  w.document.getElementById("undo-btn").click(); await wait(400);
+  eq(await E(`S.payments.length`), n, "undo removed it:");
+});
+test("Edit: a rent increase from this month changes this month's rent", async E => {
+  const r = await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&!vacantIn(u,CUR)&&!u.discount); const d1=rentFor(u,CUR); const h=JSON.stringify(u.stdRentHist||[]); u.stdRentHist=(u.stdRentHist||[]).concat([{from:CUR,rent:d1+500}]); const d2=rentFor(u,CUR), prev=rentFor(u,shiftMonth(CUR,-1)); u.stdRentHist=JSON.parse(h); return [d2-d1, prev===d1||prev!==d2]; })()`);
+  eq(r, [500, true]);
+});
+test("Delete note gives Undo for 5 seconds", async (E, w) => {
+  await E(`S.notes.push({id:"tn1",b:BKEYS[0],ym:CUR,text:"test",tenantIds:[],done:false,created:1}); commit()`);
+  await E(`delUndo("notes",n=>n.id==="tn1","Note deleted")`);
+  eq(await E(`S.notes.some(n=>n.id==="tn1")`), false, "deleted:");
+  w.document.getElementById("undo-btn").click(); await wait(300);
+  eq(await E(`S.notes.some(n=>n.id==="tn1")`), true, "restored:");
+  await E(`S.notes=S.notes.filter(n=>n.id!=="tn1"); commit()`);
+});
+test("Undo of a removed building brings it back", async E => {
+  const r = await E(`(()=>{ S.meta.buildings.push({k:"tb",name:"Test",color:"#999"}); applyBuildings(S.meta.buildings); const snap=JSON.stringify(S); S.meta.buildings=S.meta.buildings.filter(b=>b.k!=="tb"); applyBuildings(S.meta.buildings); const gone=!BKEYS.includes("tb"); S=JSON.parse(snap); applyBuildings(S.meta.buildings); const back=BKEYS.includes("tb"); S.meta.buildings=S.meta.buildings.filter(b=>b.k!=="tb"); applyBuildings(S.meta.buildings); return [gone,back]; })()`);
+  eq(r, [true, true]);
+});
+test("A new Undo does not run an older waiting action", async E => {
+  await E(`window.__ran=0; undoToast("A",()=>{},()=>{window.__ran=1},1500); undoToast("B",()=>{},null,300)`); await wait(600);
+  eq(await E(`window.__ran`), 0, "not early:"); await wait(1200);
+  eq(await E(`window.__ran`), 1, "ran on time:");
+});
+
+// ---------- shared meter ----------
+test("Shared meter split: equal, percent, empty room", async E => {
+  const r = await E(`(()=>{ const a={id:"ma",tenantId:"x",startMonth:"2026-01",b:"lp"}, b={id:"mb",tenantId:"y",startMonth:"2026-01",b:"lp"};
+    const eqS=splitBill([a,b],CUR,1001); a.mSplit=b.mSplit=[{from:"",how:"pct",pct:{ma:60,mb:40}}]; const pc=splitBill([a,b],CUR,1000); b.vacant=true; const vac=splitBill([a,b],CUR,1000); return [eqS.ma+eqS.mb, pc.ma, pc.mb, vac.ma, vac.mb]; })()`);
+  eq(r, [1001, 600, 400, 1000, 0]);
+});
+
+// ---------- permissions ----------
+test("View-only: hidden buttons and blocked saving", async (E, w) => {
+  const r = await E(`(()=>{ const was=ME.role; ME.role="viewer"; render(); const cls=document.body.classList.contains("role-viewer"); const s=document.createElement("button"); s.dataset.action="swap"; document.body.appendChild(s); const hid=getComputedStyle(s).display==="none"; s.remove(); ME.role=was; render(); return [cls,hid]; })()`);
+  eq(r, [true, true]);
+});
+test("Manager cannot see Swap or Split", async E => {
+  const r = await E(`(()=>{ const was=ME.role; ME.role="manager"; render(); const s=document.createElement("button"); s.dataset.action="msplit"; document.body.appendChild(s); const hid=getComputedStyle(s).display==="none"; s.remove(); ME.role=was; render(); return hid; })()`);
+  eq(r, true);
+});
+
+// ---------- tenant window, rating, text ----------
+test("Tenant window lists only that tenant's payments", async E => {
+  eq(await E(`(()=>{ const u=S.units.find(u=>u.tenantId); openDrawer({type:"unit",id:u.id,tab:"pay"}); const bad=S.payments.filter(p=>p.unitId===u.id&&p.tenantId&&p.tenantId!==u.tenantId).length; closeDrawer(); return bad; })()`), 0);
+});
+test("Rating counts from November 2026", async E => { eq(await E(`rateFrom()`), "2026-11"); });
+test("Title Case keeps small words and capitalises the last word", async E => {
+  eq(await E(`titleCase("username, mobile or email")`), "Username, Mobile or Email");
+  eq(await E(`titleCase("what it is for")`), "What It Is For");
+});
+test("Upload errors say what to do", async E => {
+  ok((await E(`uploadErr(new Error("FILE_TOO_BIG"),"a.pdf")`)).includes("under 10 MB"));
+  ok((await E(`uploadErr(new Error("FILE_TYPE"),"a.exe")`)).includes("JPG, PNG, WEBP or PDF"));
+});
+test("A broken page shows a Reload message, not a blank screen", async E => {
+  const t = await E(`(()=>{ const ov=vDash; vDash=()=>{ throw new Error("test") }; ui.view="dash"; render(); const txt=$("view").textContent; vDash=ov; render(); return txt; })()`);
+  ok(t.includes("Something went wrong"), t.slice(0, 60));
+});
+test("Messages to Hindi tenants are fully Hindi", async E => {
+  const t = await E(`(()=>{ const u=S.units.find(u=>u.tenantId&&outstanding(u)>0); const tn=tenantById(u.tenantId); const was=tn.termsLang; tn.termsLang="hi"; const m=reminderText(u); tn.termsLang=was; return m; })()`);
+  ok(/नमस्ते/.test(t) && !/\b(Hello|pending|Please)\b/.test(t), t.slice(0, 80));
+});
+
+// ---------- runner ----------
+async function load(){
+  const frame = document.getElementById("app");
+  ["__srv","rt_cache","rt_queue","rt_token"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(_){} });
+  const [app, mock] = await Promise.all([fetch("../index.html", {cache:"no-store"}).then(r=>r.text()), fetch("mock-server.js", {cache:"no-store"}).then(r=>r.text())]);
+  let h = app.replace("<script>", "<script>" + mock + "<\/script>\n<script>");
+  h = h.replace('try{ TOKEN=localStorage.getItem("rt_token"); }catch(_){}', 'try{ TOKEN=localStorage.getItem("rt_token"); }catch(_){} if(!TOKEN) TOKEN="preview";');
+  h = h.replace("function commit(msg){", "window.__ev=c=>eval(c);\nfunction commit(msg){");
+  h = h.replace(/navigator\.serviceWorker\.register/g, "(()=>Promise.resolve())");
+  h = h.replace("<head>", '<head><base href="' + new URL("../", location.href).href + '">');
+  frame.srcdoc = h;
+  await new Promise(r => frame.onload = r);
+  for (let i = 0; i < 60; i++){ try{ if (frame.contentWindow.__ev && frame.contentWindow.__ev("!!S")) break; }catch(_){} await wait(200); }
+  return frame.contentWindow;
+}
+async function runAll(){
+  const out = document.getElementById("out"), sum = document.getElementById("sum"); out.innerHTML = ""; sum.textContent = "Running…";
+  document.getElementById("run").disabled = true;
+  let w; try{ w = await load(); }catch(e){ sum.textContent = "Couldn't start the app: " + e.message; document.getElementById("run").disabled = false; return; }
+  const E = code => Promise.resolve(w.__ev(code));
+  let pass = 0, fail = 0; const results = [];
+  for (const t of T){
+    let res = "pass", why = "";
+    try{ const v = await t.fn(E, w); if (v === false) throw new Error("returned false"); }catch(e){ res = "fail"; why = e.message; }
+    res === "pass" ? pass++ : fail++; results.push({ name: t.name, res, why });
+    const tr = document.createElement("tr"); tr.innerHTML = `<td class="${res}">${res === "pass" ? "Passed" : "Failed"}</td><td>${t.name}${why ? "<br><small>" + why.replace(/</g,"&lt;") + "</small>" : ""}</td>`; out.appendChild(tr);
+  }
+  sum.textContent = `${pass} passed, ${fail} failed, 0 skipped (of ${T.length})`;
+  window.__results = { pass, fail, total: T.length, results };
+  document.getElementById("run").disabled = false;
+}
+document.getElementById("run").onclick = runAll;
+if (location.hash === "#auto") runAll();
+</script>
+</body>
+</html>
