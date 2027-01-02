@@ -10,6 +10,12 @@
 <link rel="preload" href="/fonts/FiraSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/FiraSans-SemiBold.woff" as="font" type="font/woff" crossorigin>
 <meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Private app to manage rooms, tenants, rent and electricity.">
+<meta property="og:title" content="Rent Tracker">
+<meta property="og:description" content="Private app to manage rooms, tenants, rent and electricity.">
+<meta property="og:image" content="https://rent-tracker-4uc.pages.dev/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rent Tracker">
@@ -17,6 +23,12 @@
 <script>try{ var _p=localStorage.getItem("rt_theme")||"light"; if(_p==="dark"||(_p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)){ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content","black-translucent"); document.querySelector('meta[name="theme-color"]').setAttribute("content","#191D25"); } }catch(e){}</script>
 
 <style>
+:root{ --success:var(--paid); --warning:var(--part); --error:var(--over); --border:var(--line); --text:var(--ink); --text-2:var(--muted); --focus:var(--brand);
+  --raised:var(--surface); --bolt:#F5B800; --due:#F08C1A; --ease:cubic-bezier(.32,.72,0,1);
+  --sh1:0 1px 2px rgba(20,34,79,.10); --sh2:0 4px 14px rgba(20,34,79,.14); --sh3:0 18px 48px rgba(20,34,79,.22);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --r1:6px; --r2:10px; --r3:14px; --r4:999px; }
+:root[data-theme="dark"]{ --raised:#232935; --sh1:0 1px 2px rgba(0,0,0,.4); --sh2:0 4px 14px rgba(0,0,0,.45); --sh3:0 18px 48px rgba(0,0,0,.6); }
+
 @font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-Medium.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
@@ -52,9 +64,9 @@ button{cursor:pointer}
 a{color:var(--accent)}
 
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);height:100%}
-.side{background:var(--side);color:var(--side-ink);border-right:0;padding:18px 12px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.side{background:var(--side);color:var(--side-ink);border-right:0;padding:18px 12px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
-.logo{width:34px;height:34px;border-radius:9px;overflow:hidden;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.logo{width:34px;height:34px;border-radius:10px;overflow:hidden;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em}
 .brand b{display:block;font-family:var(--display);font-size:16px;letter-spacing:-.01em}
 .brand span{font-size:12.5px;color:var(--muted)}
 .side .brand span,.side-foot{color:var(--side-mute)}
@@ -63,57 +75,50 @@ a{color:var(--accent)}
 .nav{display:grid;gap:2px}
 .nav-label{font-size:12.5px;font-weight:500;color:var(--side-mute);padding:0 10px 4px}
 .nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:6px;text-align:left;font-weight:500;color:var(--side-ink);position:relative}
-.nav button > span:not(.count):not(.bdot){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button > span:not(.count):not(.bdot){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (hover:hover){.nav button:hover{background:rgba(255,255,255,.08)}}
 .nav button[aria-current="page"]{background:rgba(255,255,255,.13);font-weight:600}
 .nav button[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
 .nav svg{width:18px;height:18px;flex:none;color:var(--side-mute)}
 .nav .bdot{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
-.nav .bdot{width:10px;height:10px;border-radius:3px;flex:none}
+.nav .bdot{width:10px;height:10px;border-radius:6px;flex:none}
 .nav .count{margin-left:auto;font-size:12px;color:var(--side-mute);font-weight:500;white-space:nowrap;flex:none}
 .nav .count.alert{color:#FFD27A;font-weight:600}
 .side-foot{margin-top:auto;padding:14px 10px 6px;display:grid;gap:12px;border-top:1px solid rgba(255,255,255,.16);font-family:var(--font)}
 .sf-user{display:flex;align-items:center;gap:10px;min-width:0}
-.sf-ava{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.sf-ava{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
 .sf-who{display:grid;min-width:0;line-height:1.3}
 .sf-who b{color:#fff!important;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sf-who span{color:rgba(255,255,255,.75);font-size:12.5px;font-weight:400}
 .sf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sf-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-family:var(--font);font-size:13px;font-weight:500;padding:8px 6px;border-radius:8px;cursor:pointer;white-space:nowrap}
-.sf-btn:hover{background:rgba(255,255,255,.16)}
+.sf-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-family:var(--font);font-size:13px;font-weight:500;padding:8px 6px;border-radius:10px;cursor:pointer;white-space:nowrap}@media (hover:hover){.sf-btn:hover{background:rgba(255,255,255,.16)}}
 .sf-btn svg{flex:none}
 .side-foot .sf-btns .sf-btn{justify-self:stretch}
 .sf-meta{display:grid;gap:4px;font-size:12.5px;justify-items:start}
 .side-foot .sf-meta .verbtn{color:rgba(255,255,255,.65);font-size:12px;font-weight:400;padding:0;margin:0}
-.more-foot .sf-meta .verbtn{padding:0;margin:0}
-.side-foot .sf-meta .verbtn:hover{color:#fff}
-.more-user{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.more-foot .sf-meta .verbtn{padding:0;margin:0}@media (hover:hover){.side-foot .sf-meta .verbtn:hover{color:#fff}}
+.more-user{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .more-user .sf-ava{background:#EEF2FF;color:#2E4BC6}
 .more-user .sf-who b{color:var(--ink)!important}
 .more-user .sf-who span{color:var(--muted)}
 .more-foot{display:grid;gap:12px;margin-top:16px}
-.more-foot .sf-btn{background:var(--surface);color:var(--ink);border-color:var(--line);padding:11px 6px;font-size:14px}
-.more-foot .sf-btn:hover{background:#EEF2FF}
+.more-foot .sf-btn{background:var(--surface);color:var(--ink);border-color:var(--line);padding:11px 6px;font-size:14px}@media (hover:hover){.more-foot .sf-btn:hover{background:#EEF2FF}}
 .more-foot .sf-meta{font-size:13px}
 .more-foot .verbtn{font-size:12.5px}
 .side-foot button{justify-self:start}
 .terms{margin:6px 0 4px;padding:10px 12px 10px 30px;max-height:220px;overflow-y:auto;background:var(--sunk);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.5;display:grid;gap:4px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg-b{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;color:var(--muted)}
-.seg-b.on{background:var(--accent);color:#fff}
-.verbtn{padding:0;font-size:12px;font-weight:600;color:var(--muted);text-align:left}
-.verbtn:hover{color:var(--accent)}
-.side .verbtn{color:var(--side-mute)} .side .verbtn:hover{color:var(--gold)}
-.side-foot .btn{background:transparent;color:var(--side-ink);border-color:rgba(255,255,255,.3)}
-.side-foot .btn:hover{background:rgba(255,255,255,.1)}
+.seg-b.on{background:var(--accent);color:var(--accent-ink)}
+.verbtn{padding:0;font-size:12px;font-weight:600;color:var(--muted);text-align:left}@media (hover:hover){.verbtn:hover{color:var(--accent)}}
+.side .verbtn{color:var(--side-mute)}@media (hover:hover){.side .verbtn:hover{color:var(--gold)}}
+.side-foot .btn{background:transparent;color:var(--side-ink);border-color:rgba(255,255,255,.3)}@media (hover:hover){.side-foot .btn:hover{background:rgba(255,255,255,.1)}}
 
 .main{display:flex;flex-direction:column;min-width:0;height:100%}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--surface)}
 .topbar h1{margin:0;font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em}
 .topbar .sub{font-size:12.5px;color:var(--muted)}
 .month{display:flex;align-items:center;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:3px}
-.month button{border:0;background:none;width:30px;height:30px;border-radius:7px;font-size:17px;color:var(--muted)}
-.month button:hover{background:var(--surface);color:var(--ink)}
+.month button{border:0;background:none;width:30px;height:30px;border-radius:6px;font-size:17px;color:var(--muted)}@media (hover:hover){.month button:hover{background:var(--surface);color:var(--ink)}}
 .month span{min-width:110px;text-align:center;font-weight:600}
 .content{flex:1;overflow-y:auto;padding:24px 28px 48px}
 .wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
@@ -125,34 +130,33 @@ h2{margin:0;font-family:var(--display);font-size:16px;font-weight:700;letter-spa
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--muted)}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .hero{padding:20px 22px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
 .hero .k{font-size:12px;color:var(--muted);font-weight:500}
 .hero .v{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
 .hero .v small{font-family:var(--font);font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
-.bar{height:6px;border-radius:9px;background:var(--sunk);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--paid);border-radius:9px}
+.bar{height:6px;border-radius:10px;background:var(--sunk);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--paid);border-radius:10px}
 /* Dashboard room wall: every room is a block coloured by this month's rent status. */
-.khata{display:grid;gap:18px}
+.khata{display:grid;gap:16px}
 .khata-sum p{margin:0;font-size:17px;line-height:1.5;max-width:62ch}
 .khata-sum .amt{font-family:var(--display);font-size:22px;font-weight:700}
 .khata-sum .amt.due,.wall-foot .due{color:var(--over)}
 .khata-sum .bar{height:4px;max-width:520px;background:var(--line)}
 .khata-sum .bar i{background:var(--gold)}
-.wall{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 12px;display:grid;gap:12px}
+.wall{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;display:grid;gap:12px}
 .wall-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wall-name{border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink);cursor:pointer}
-.wall-name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.wall-name .bdot{width:10px;height:10px;border-radius:2px}
+.wall-name{border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink);cursor:pointer}@media (hover:hover){.wall-name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+.wall-name .bdot{width:10px;height:10px;border-radius:6px}
 .wall-name small{font-family:var(--font);font-size:13px;font-weight:400;color:var(--muted)}
 .wall-amt{font-family:var(--display);font-weight:700;font-size:15px}
 .wall-amt small{font-family:var(--font);font-weight:400;color:var(--muted);font-size:13px}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
-.room{display:grid;gap:1px;text-align:left;padding:8px 9px 7px;border-radius:4px;border:1px solid transparent;cursor:pointer;min-height:54px;transition:transform .1s ease-out}
+.room{display:grid;gap:1px;text-align:left;padding:8px 9px 7px;border-radius:6px;border:1px solid transparent;cursor:pointer;min-height:54px;transition:transform .1s var(--ease)}
 .room:active{transform:scale(.96)}
 .room{position:relative}
 .legend .lg-bolt{display:inline-flex;align-items:center;gap:6px}.legend .lg-bolt::before{display:none}.legend .lg-bolt .r-bolt{position:static;width:14px;height:14px}
-.r-bolt{position:absolute;top:4px;right:4px;width:17px;height:17px;border-radius:50%;background:#F5B800;color:#3A2A00;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.r-bolt{position:absolute;top:4px;right:4px;width:17px;height:17px;border-radius:50%;background:var(--bolt);color:#3A2A00;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh1)}
 .room b{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.1}
 .room i{font-style:normal;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;letter-spacing:-.01em}
 .s-paid{background:var(--paid-bg);color:var(--paid)}
@@ -165,7 +169,7 @@ h2{margin:0;font-family:var(--display);font-size:16px;font-weight:700;letter-spa
 .wall-foot b{color:var(--ink);font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px;background:none!important;border:0!important;color:var(--muted)}
-.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--b,currentColor)}
+.legend span::before{content:"";width:12px;height:12px;border-radius:6px;background:var(--b,currentColor)}
 .legend .s-paid::before{background:var(--paid-bg);box-shadow:inset 0 0 0 1px var(--paid)}
 .legend .s-partial::before{background:var(--part-bg);box-shadow:inset 0 0 0 1px var(--part)}
 .legend .s-overdue::before{background:var(--over)}
@@ -174,8 +178,7 @@ h2{margin:0;font-family:var(--display);font-size:16px;font-weight:700;letter-spa
 @media (max-width:760px){ .khata-sum p{font-size:15.5px} .khata-sum .amt{font-size:19px} .rooms{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))} .wall{padding:12px} }
 
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.bcard{padding:16px 18px;display:grid;gap:10px;text-align:left;width:100%;font:inherit;color:inherit}
-button.bcard:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+.bcard{padding:16px 18px;display:grid;gap:10px;text-align:left;width:100%;font:inherit;color:inherit}@media (hover:hover){button.bcard:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}}
 .bcard h3{margin:0;font-family:var(--display);font-size:15px;display:flex;align-items:center;gap:8px}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .kv.kv-elec{align-items:center}.kv.kv-sh{align-items:center}.kv.kv-sh>b{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-align:right}.kv.kv-sh>span{flex:0 0 auto}.kv.kv-elec>b{display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}.kv.kv-elec .btn.sm{margin:0}
@@ -186,29 +189,28 @@ button.bcard:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--line
 .table th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
 .table td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
 .table tr:last-child td{border-bottom:0}
-.table tbody tr.click{cursor:pointer}
-.table tbody tr.click:hover td{background:var(--sunk)}
+.table tbody tr.click{cursor:pointer}@media (hover:hover){.table tbody tr.click:hover td{background:var(--sunk)}}
 .table .num{text-align:right;white-space:nowrap;font-family:var(--display);font-weight:600}
 .tscroll{overflow-x:auto}
-.flatno{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 7px;border-radius:4px;background:var(--sunk);font-family:var(--display);font-weight:700;font-size:13px}
+.flatno{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 7px;border-radius:6px;background:var(--sunk);font-family:var(--display);font-weight:700;font-size:13px}
 .tname{font-weight:600}
 .show-sm{display:none}
-.disc{display:inline-block;font-size:12px;font-weight:600;color:var(--part);background:var(--part-bg);padding:1px 7px;border-radius:99px;white-space:nowrap;vertical-align:middle;margin-left:4px}
+.disc{display:inline-block;font-size:12px;font-weight:600;color:var(--part);background:var(--part-bg);padding:1px 7px;border-radius:999px;white-space:nowrap;vertical-align:middle;margin-left:4px}
 .tsearch{min-width:min(260px,100%)}
 .sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);width:max-content;max-width:100%}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw-t{position:relative;width:36px;height:20px;border-radius:999px;background:var(--line);flex:none;transition:background .15s}
-.sw-t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.sw-t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:var(--sh1);transition:transform .15s}
 .sw input:checked+.sw-t{background:var(--accent)}
 .sw input:checked+.sw-t::after{transform:translateX(16px)}
 .sw input:focus-visible+.sw-t{outline:2px solid var(--accent);outline-offset:2px}
-.chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
-.chk,.field .chk{display:flex;justify-content:flex-start;align-items:center;gap:7px;width:max-content;max-width:100%}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.chk,.field .chk{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:max-content;max-width:100%}
 .chk input,.field .chk input{width:16px!important;height:16px;min-width:0;margin:0;padding:0!important;border:0;accent-color:var(--accent);flex:none}
 .tpage{min-height:100%;background:var(--bg)}
 .tbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));background:var(--surface);border-bottom:1px solid var(--line)}
 .tbar .brand{padding:0}
-.twrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:18px}
+.twrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:16px}
 .thero{padding:20px 22px;display:grid;gap:6px}
 .thero .v{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em}
 .twrap{grid-template-columns:minmax(0,1fr)} .twrap > *{min-width:0}
@@ -232,16 +234,16 @@ td .elec{display:flex;justify-content:flex-end;margin-top:3px}
 .elec:has(input:checked){color:var(--paid);font-weight:600}
 .vacant-t{color:var(--faint);font-style:italic}
 
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .stack>*{min-width:0}
 .li .main{min-width:0}
-.ptag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;margin:3px 0 0 4px;white-space:nowrap}
+.ptag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin:3px 0 0 4px;white-space:nowrap}
 /* Info is plain coloured text, not capsules. Actions stay buttons. */
-.pill,.ptag{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+.pill,.ptag{background:none!important;padding:0!important;border-radius:0!important;box-shadow:var(--sh1);border:0!important}
 .ptag{margin:3px 0 0 10px}
 /* Feel: quick press, short ease-out, shake on a mistake */
 .tabbar button:active,.bchip:active,.tchip:active,.sf-btn:active{transform:scale(.97)}
-.tabbar button,.bchip,.tchip,.sf-btn,.btn{transition:transform .12s ease-out,background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out}
+.tabbar button,.bchip,.tchip,.sf-btn,.btn{transition:transform .12s var(--ease),background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
 .toast{animation:toastin .25s ease-out}
 .toast.err{animation:toastin .25s ease-out,shake .4s ease-out .05s}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -253,7 +255,7 @@ td .elec{display:flex;justify-content:flex-end;margin-top:3px}
 .pt-elec{background:var(--part-bg);color:var(--part)}
 .pt-oth{background:rgba(124,77,214,.14);color:#7C4DD6}
 .spills{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
-details.adv{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+details.adv{border:1px solid var(--line);border-radius:10px;padding:0 16px}
 details.adv>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
 details.adv>summary::-webkit-details-marker{display:none}
 details.adv>summary::before{content:"▸ ";color:var(--muted)}
@@ -269,7 +271,7 @@ details.danger>summary{color:var(--over)}
 .ibtn{border:0;background:none;padding:0 2px;margin-left:4px;color:inherit;cursor:pointer;font:inherit;font-size:14px;line-height:1;vertical-align:middle;opacity:.9}
 .ibtn.sm{font-size:12px;opacity:.6}
 .napop{margin:0 14px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);font-size:13px;display:grid;gap:8px;max-width:320px}
-.alertbar{background:var(--over-bg);color:var(--over);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.alertbar{background:var(--over-bg);color:var(--over);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
 .rdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--over);margin-left:6px;vertical-align:middle;cursor:help}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .p-paid{background:var(--paid-bg);color:var(--paid)}
@@ -278,22 +280,19 @@ details.danger>summary{color:var(--over)}
 .p-upcoming{background:var(--up-bg);color:var(--up)}
 .p-vacant,.p-ns,.p-closed{background:var(--vac-bg);color:var(--vac)}
 
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.btn:hover{background:var(--sunk)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}@media (hover:hover){.btn:hover{background:var(--sunk)}}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}@media (hover:hover){.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}}
 .btn.danger{color:var(--over)}
-.btn.ghost{border-color:transparent;background:none}
-.btn.ghost:hover{background:var(--sunk)}
-.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:none}@media (hover:hover){.btn.ghost:hover{background:var(--sunk)}}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:10px}
 .btn.block{width:100%}
 .btn:disabled{opacity:.55;cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:3px;width:max-content;max-width:100%;overflow-x:auto}
-.tabs button{border:0;background:none;padding:7px 14px;border-radius:7px;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
-.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:6px;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh1)}
 
-.banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:10px;background:var(--part-bg);color:var(--ink);border:1px solid color-mix(in srgb, var(--part) 30%, transparent)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-radius:10px;background:var(--part-bg);color:var(--ink);border:1px solid color-mix(in srgb, var(--part) 30%, transparent)}
 .banner.info{background:var(--accent-soft);border-color:color-mix(in srgb, var(--accent) 25%, transparent)}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 
@@ -303,12 +302,12 @@ details.danger>summary{color:var(--over)}
 .scrim{position:fixed;inset:0;background:rgba(10,14,24,.42);z-index:20;display:flex;justify-content:center;align-items:center;padding:24px;transition:background-color .3s var(--spring)}
 .scrim.off{background:rgba(10,14,24,0)}
 .scrim.closing{pointer-events:none}
-.drawer{width:min(680px,100%);max-height:min(92vh,100%);background:var(--surface);border-radius:18px;box-shadow:0 24px 64px rgba(0,0,0,.28);overflow-y:auto;padding:22px 26px 32px;transition:transform .34s var(--spring),opacity .22s ease;will-change:transform;overscroll-behavior:contain}
+.drawer{width:min(680px,100%);max-height:min(92vh,100%);max-height:min(92svh,100%);background:var(--surface);border-radius:14px;box-shadow:var(--sh3);overflow-y:auto;padding:22px 26px 32px;transition:transform .34s var(--spring),opacity .22s ease;will-change:transform;overscroll-behavior:contain}
 .drawer.off{transform:translateY(18px) scale(.97);opacity:0}
-@media (max-width:640px){ .scrim{align-items:flex-end;padding:0} .drawer{width:100%;max-height:94vh;border-radius:18px 18px 0 0} .drawer.off{transform:translateY(100%);opacity:1} }
+@media (max-width:640px){ .scrim{align-items:flex-end;padding:0} .drawer{width:100%;max-height:94vh;max-height:94svh;border-radius:14px 14px 0 0} .drawer.off{transform:translateY(100%);opacity:1} }
 .drawer.dragging{transition:none}
 /* respond on press, not on release */
-.btn,.nav button,.tabs button,.chips label span,.linkbtn,.aad,.thumb{transition:transform .1s ease-out,background-color .15s ease}
+.btn,.nav button,.tabs button,.chips label span,.linkbtn,.aad,.thumb{transition:transform .1s var(--ease),background-color .15s ease}
 .btn:active:not(:disabled),.nav button:active,.tabs button:active,.chips label:active span,.linkbtn:active,.aad:active,.thumb:active{transform:scale(.97)}
 .table tbody tr.click:active td,.li.click:active,.list .li[data-open]:active{background:var(--sunk)}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -318,13 +317,13 @@ body:has(.app:not([hidden])){overflow:hidden;position:fixed;inset:0}
 .content,.drawer,.side-scroll,.lock{overscroll-behavior:none}
 .tscroll,.bchips{overscroll-behavior:none}
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--surface);z-index:45;pointer-events:none;transition:box-shadow .2s}
-.sbar.line{box-shadow:0 1px 0 var(--line)}
-.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:46;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--muted);box-shadow:0 4px 14px rgba(20,34,79,.18);opacity:0;transform:translate(-50%,-60px);pointer-events:none}
+.sbar.line{box-shadow:var(--sh1)}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:46;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--muted);box-shadow:var(--sh2);opacity:0;transform:translate(-50%,-60px);pointer-events:none}
 .ptr.ready{color:var(--accent)}
 .ptr.spin svg{animation:ptrspin .8s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 @media (hover:none) and (pointer:coarse){ .sf-btn[data-action="app-refresh"]{display:none} }
-.sbar::after{content:"";position:absolute;inset:0;background:rgba(10,14,24,.42);opacity:0;transition:opacity .25s ease-out}
+.sbar::after{content:"";position:absolute;inset:0;background:rgba(10,14,24,.42);opacity:0;transition:opacity .25s var(--ease)}
 body:has(.scrim:not(.off):not(.closing)) .sbar::after,body:has(.viewer) .sbar::after,body:has(#cf-root .cf-wrap) .sbar::after{opacity:1}
 @media (min-width:761px){ .sbar{background:linear-gradient(90deg,var(--side) 0 236px,var(--surface) 236px)} }
 .bchips,.tabbar,.fab{display:none}
@@ -334,25 +333,25 @@ body:has(.scrim:not(.off):not(.closing)) .sbar::after,body:has(.viewer) .sbar::a
   .bchips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;background:var(--surface);scrollbar-width:none}
   .bchips::-webkit-scrollbar{display:none}
   .bchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
-  .bchip[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bchip[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .bchip .bdot{width:8px;height:8px}
   .bchip .n{background:var(--over);color:#fff;border-radius:999px;font-size:12px;padding:1px 6px}
   .topbar{border-bottom:0}
   .content{padding:12px 14px calc(96px + env(safe-area-inset-bottom))!important}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;position:fixed;left:12px;right:12px;bottom:max(10px,calc(env(safe-area-inset-bottom) - 12px));z-index:15;height:62px;padding:5px;border-radius:31px;background:color-mix(in srgb,var(--surface) calc(100% - var(--glass,80) * 1%),transparent);-webkit-backdrop-filter:blur(calc((100 - var(--glass,80)) * .3px)) saturate(160%);backdrop-filter:blur(calc((100 - var(--glass,80)) * .3px)) saturate(160%);border:1px solid color-mix(in srgb,#fff calc(55% - var(--glass,80) * .55%),transparent);box-shadow:0 10px 30px rgba(20,34,79,.18),inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent)}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;position:fixed;left:12px;right:12px;bottom:max(10px,calc(env(safe-area-inset-bottom) - 12px));z-index:15;height:62px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--surface) calc(100% - var(--glass,80) * 1%),transparent);-webkit-backdrop-filter:blur(calc((100 - var(--glass,80)) * .3px)) saturate(160%);backdrop-filter:blur(calc((100 - var(--glass,80)) * .3px)) saturate(160%);border:1px solid color-mix(in srgb,#fff calc(55% - var(--glass,80) * .55%),transparent);box-shadow:0 10px 30px rgba(20,34,79,.18),inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent)}
   [data-theme="dark"] .tabbar{border-color:rgba(255,255,255,calc(.12 - var(--glass,80) * .0012));box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
-  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);padding:0;border-radius:26px;transition:background-color .25s ease-out,color .25s ease-out}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);padding:0;border-radius:999px;transition:background-color .25s var(--ease),color .25s var(--ease)}
   .tabbar button[aria-current]{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 50%,transparent)}
   .tabbar button svg{width:22px;height:22px;margin:2px 0}
   .tabbar button[aria-current]{color:var(--accent)}
   .fab{display:none!important}
   .tabbar .tplus{color:var(--accent)}
-  .tabbar .tplus .pc{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;line-height:1;box-shadow:0 3px 8px rgba(20,40,120,.28)}
+  .tabbar .tplus .pc{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;line-height:1;box-shadow:var(--sh2)}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   input,select,textarea{font-size:16px!important}
   .table.cards,.table.cards tbody{display:block}
   .table.cards thead{display:none}
-  .table.cards tr{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:3px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .table.cards tr{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;padding:12px 14px;border-bottom:1px solid var(--line)}
   .table.cards tr:last-child{border-bottom:0}
   .table.cards tr::before{content:"";order:2;flex-basis:100%;height:0}
   .table.cards td{padding:0;border:0;background:none!important}
@@ -387,8 +386,8 @@ body:has(.scrim:not(.off):not(.closing)) .sbar::after,body:has(.viewer) .sbar::a
 .drawer{overflow-x:hidden}
 .d-head h2{font-size:24px;letter-spacing:-.02em}
 .d-head .close{position:absolute;right:16px;top:0}
-.close{border:0;background:var(--sunk);width:32px;height:32px;border-radius:8px;font-size:18px;line-height:1;flex:none;color:var(--muted)}
-.stack{display:grid;gap:18px}
+.close{border:0;background:var(--sunk);width:32px;height:32px;border-radius:10px;font-size:18px;line-height:1;flex:none;color:var(--muted)}
+.stack{display:grid;gap:16px}
 .box{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .box .kv{padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .box .kv:first-child{border-top:0}
@@ -404,31 +403,31 @@ details.more[open] > summary::before{content:"▾ "}
 .li .main{flex:1;min-width:0}
 .li .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li .s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.thumb{width:42px;height:42px;flex:none;border-radius:8px;background:var(--sunk);object-fit:cover;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);overflow:hidden}
+.thumb{width:42px;height:42px;flex:none;border-radius:10px;background:var(--sunk);object-fit:cover;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);overflow:hidden}
 button.thumb{padding:0;cursor:pointer}
 .confirm{border:1px solid color-mix(in srgb, var(--over) 35%, var(--line));background:var(--over-bg);border-radius:10px;padding:12px 14px;display:grid;gap:10px;font-size:13.5px}
 .msgbox{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;user-select:text;-webkit-user-select:text}
 
-form{display:grid;gap:14px}
-.field{display:grid;gap:5px;min-width:0}
+form{display:grid;gap:16px}
+.field{display:grid;gap:4px;min-width:0}
 .field label,.field .lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;min-width:0}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-width:0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid color-mix(in srgb, var(--accent) 45%, transparent);border-color:var(--accent)}
 .field textarea{min-height:60px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chips span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:500;background:var(--bg)}
+.chips span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;background:var(--bg)}
 .chips input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 .hint{font-size:12px;color:var(--muted);margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 
-.drop{border:1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line));background:var(--accent-soft);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;position:relative}
+.drop{border:1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line));background:var(--accent-soft);border-radius:10px;padding:16px;display:flex;gap:16px;align-items:center;position:relative}
 .drop.over{background:color-mix(in srgb, var(--accent) 18%, var(--surface))}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop img{width:64px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
+.drop img{width:64px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
 .drop .ic{width:42px;height:42px;border-radius:10px;background:var(--surface);display:grid;place-items:center;flex:none;color:var(--accent)}
 .drop b{display:block}
 .ocr-ok{color:var(--paid);font-weight:600}
@@ -442,36 +441,36 @@ form{display:grid;gap:14px}
 .lock-card h2{font-size:20px}
 .pin{width:100%;font-size:28px;letter-spacing:.6em;text-align:center;padding:10px 0 10px .6em!important;font-weight:700}
 .field[hidden]{display:none!important}
-.pay-who{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sunk)}
+.pay-who{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
 .pay-who .pw-main{display:grid;gap:2px;min-width:0}.pay-who b{font-size:15px}.pay-who span{font-size:12.5px;color:var(--muted)}
 .pay-amt{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:8px 0 4px;border-bottom:2px solid var(--line)}
 .pay-amt:focus-within{border-bottom-color:var(--accent)}
 .pay-amt .pa-cur{font-size:30px;font-weight:600;color:var(--muted)}
-.pay-amt input{border:0!important;background:none!important;box-shadow:none!important;font-size:44px!important;font-weight:700;text-align:center;width:7ch;padding:0;font-variant-numeric:tabular-nums;color:var(--ink)}
-.pay-amt input:focus{outline:none}
+.pay-amt input{border:0!important;background:none!important;box-shadow:var(--sh1);font-size:44px!important;font-weight:700;text-align:center;width:7ch;padding:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pay-amt input:focus{outline:none}.pay-amt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
 .pay-when{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
 .pay-when .field{margin:0}
 .pmode{display:flex;column-gap:22px;flex-wrap:wrap}
-.pmode label{border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--muted)}
+.pmode label{border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:var(--sh1);display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--muted)}
 .pmode input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .pmode label:has(input:checked){color:var(--ink);font-weight:600}
-.swipe{position:relative;height:56px;border-radius:28px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.swipe{position:relative;height:56px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 .swipe.off{opacity:.5}
 .sw-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;font-weight:600;font-size:15px;color:var(--accent);pointer-events:none}
-.sw-fill{position:absolute;left:0;top:0;bottom:0;width:52px;background:var(--accent);border-radius:28px;pointer-events:none}
-.sw-knob{position:absolute;left:4px;top:3px;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--accent);font-size:28px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,34,79,.25);cursor:grab;touch-action:none}
+.sw-fill{position:absolute;left:0;top:0;bottom:0;width:52px;background:var(--accent);border-radius:999px;pointer-events:none}
+.sw-knob{position:absolute;left:4px;top:3px;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--accent);font-size:28px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh2);cursor:grab;touch-action:none}
 .sw-knob:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .sw-knob,.sw-fill{transition:none!important} }
 .holdbtn{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .holdbtn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .holdbtn.holding::after{transform:scaleX(1);transition:transform var(--hold,5s) linear}
-.utoast{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;overflow:hidden}
-.ubtn{border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;min-height:36px;cursor:pointer}
+.utoast{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 18px;overflow:hidden}
+.ubtn{border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;min-height:36px;cursor:pointer}
 .ubar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent2,#7FA0FF);transform-origin:left;animation:ubar linear forwards}
 @keyframes ubar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:60;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:60;box-shadow:var(--sh1);max-width:calc(100% - 32px);text-align:center}
 .viewer{position:fixed;inset:0;z-index:40;background:rgba(5,8,14,.85);display:grid;place-items:center;padding:30px}
-.viewer img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.viewer img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:var(--sh3)}
 .viewer .close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.15);color:#fff}
 
 @media (max-width:900px){.hero{grid-template-columns:1fr 1fr}}
@@ -497,7 +496,7 @@ form{display:grid;gap:14px}
 }
 
 /* One tenant box: summary, tabs */
-.tsum{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.tsum{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tsum-k{font-size:13px;color:var(--muted)}
 .tsum-v{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.15}
 .tsum-v.due{color:var(--over)}
@@ -505,16 +504,14 @@ button.alertbar{width:100%;border:0;font:inherit;text-align:left}
 .dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:-4px}
 .dtab{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:9px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 @media (max-width:480px){ .dtab{flex:1 1 auto;padding:9px 4px;font-size:13px;min-height:44px} }
-.dtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
-.dtab:hover{color:var(--ink)}
+.dtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}@media (hover:hover){.dtab:hover{color:var(--ink)}}
 .ledger td{padding:9px 12px}.ledger th{padding:9px 12px}
 .moreacts .li{width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.moreacts .li:first-child{border-top:0}
-.moreacts .li:hover{background:var(--sunk)}
+.moreacts .li:first-child{border-top:0}@media (hover:hover){.moreacts .li:hover{background:var(--sunk)}}
 @media (max-width:760px){ .ledger.table th:nth-child(4),.ledger.table td:nth-child(4){display:none} .tsum .actions{width:100%} .tsum .actions .btn{flex:1} }
 
 /* Room electricity choice */
-.efs{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;margin:0;display:grid;gap:8px;min-width:0}
+.efs{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:0;display:grid;gap:8px;min-width:0}
 .efs legend{font-family:var(--display);font-weight:700;font-size:15px;padding:0 6px}
 .eopt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
 .eopt input{margin-top:3px;accent-color:var(--brand);flex:none}
@@ -526,8 +523,7 @@ button.alertbar{width:100%;border:0;font:inherit;text-align:left}
 .ef .two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 @media (max-width:640px){.ef .two{grid-template-columns:1fr}}
 
-.elec-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
-.elec-row:hover{border-color:var(--brand)}
+.elec-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}@media (hover:hover){.elec-row:hover{border-color:var(--brand)}}
 .elec-row b{display:block;font-family:var(--display);font-size:15px}
 .elec-row small{display:block;color:var(--muted);font-size:13px}
 .elec-row > span:last-child{font-size:22px;color:var(--muted)}
@@ -536,19 +532,18 @@ button.alertbar{width:100%;border:0;font:inherit;text-align:left}
 .fromp .fp-month,.fromp .fp-date,.fromp .fp-period{display:none}
 .fromp:has(input[value="month"]:checked) .fp-month,.fromp:has(input[value="date"]:checked) .fp-date,.fromp:has(input[value="period"]:checked) .fp-period{display:block}
 form:has(.efs input[value="sub"]:checked) .ef-sub,form:has(.efs input[value="direct"]:checked) .ef-direct,form:has(.efs input[value="fixed"]:checked) .ef-fixed,form:has(.efs input[value="manual"]:checked) .ef-manual{display:grid}
-.d-head .back{position:absolute;left:16px;top:0;border:0;background:var(--sunk);height:32px;padding:0 12px;border-radius:8px;font:inherit;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer}
-.d-head .back:hover{background:var(--line)}
-.rentbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:10px}
+.d-head .back{position:absolute;left:16px;top:0;border:0;background:var(--sunk);height:32px;padding:0 12px;border-radius:10px;font:inherit;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer}@media (hover:hover){.d-head .back:hover{background:var(--line)}}
+.rentbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
 .rb-now{display:flex;justify-content:space-between;gap:10px}.rb-now span{color:var(--muted)}.rb-now b{font-family:var(--display)}
 .rentbox .nr{display:none}.rentbox:has(#r-newon:checked) .nr{display:grid}.rentbox:has(#r-newon:checked) p.nr{display:block}
 
 /* Required details and adding one in place */
-.req{display:inline-block;font-size:11.5px;font-weight:600;color:var(--over);border:1px solid currentColor;border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.req{display:inline-block;font-size:11.5px;font-weight:600;color:var(--over);border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:1px}
 .kv-add{display:grid!important;gap:8px;background:var(--sunk)}
 .kv-add .ia{display:grid;gap:8px}
-.kv-add input,.kv-add textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;font:inherit}
+.kv-add input,.kv-add textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;font:inherit}
 .inedit form{margin-top:4px}
-.pextra{display:grid;gap:8px;padding:10px 14px;background:var(--part-bg);border-radius:8px;margin:6px 0 10px}
+.pextra{display:grid;gap:8px;padding:10px 14px;background:var(--part-bg);border-radius:10px;margin:6px 0 10px}
 
 /* v63 */
 input[type="date"],input[type="time"],input[type="month"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:40px;text-align:left}
@@ -559,12 +554,11 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
   .app{height:100%;grid-template-rows:minmax(0,1fr)}
   .main{min-height:0;height:100%;overflow:hidden}
   .content{min-height:0}
-  .side{height:100vh;height:100dvh;overflow:hidden;padding-bottom:14px}
-  .side-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain;margin:0 -12px;padding:0 12px}
+  .side{height:100vh;height:100svh;height:100dvh;overflow:hidden;padding-bottom:14px}
+  .side-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain;margin:0 -12px;padding:0 12px}
   .side-foot{margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
 }
-.nav-add{border:0;background:none;color:var(--side-mute);font:inherit;font-size:13px;font-weight:600;text-align:left;padding:6px 10px;cursor:pointer;border-radius:6px}
-.nav-add:hover{color:var(--gold);background:rgba(255,255,255,.06)}
+.nav-add{border:0;background:none;color:var(--side-mute);font:inherit;font-size:13px;font-weight:600;text-align:left;padding:6px 10px;cursor:pointer;border-radius:6px}@media (hover:hover){.nav-add:hover{color:var(--gold);background:rgba(255,255,255,.06)}}
 .nav .count.pend{color:#FFD27A;font-weight:600}
 /* small UPI screenshot button */
 .drop.drop-sm{padding:8px 12px;gap:10px;border-width:1px;background:transparent;width:max-content;max-width:100%}
@@ -573,31 +567,30 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .drop.drop-sm b{font-size:13.5px}
 .drop.drop-sm #ocr-msg{display:block;font-size:12px}
 /* notes */
-.ntag{border:1px solid #C9D3F5;background:#EEF2FF;border-radius:99px;font:inherit;font-size:11px;font-weight:600;line-height:1.5;padding:0 8px;margin-left:6px;cursor:pointer;color:#2E4BC6;vertical-align:1px;white-space:nowrap}
-.ntag:hover{border-color:var(--brand)}
+.ntag{border:1px solid #C9D3F5;background:#EEF2FF;border-radius:999px;font:inherit;font-size:11px;font-weight:600;line-height:1.5;padding:0 8px;margin-left:6px;cursor:pointer;color:#2E4BC6;vertical-align:1px;white-space:nowrap}@media (hover:hover){.ntag:hover{border-color:var(--brand)}}
 .li.hl{background:var(--part-bg)}
 .nedit{display:grid;gap:8px;flex:1}
 /* settings tabs */
 .stabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;max-width:680px}
 .stab{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:9px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
 .stab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
-.stab .n{background:var(--over);color:#fff;border-radius:99px;font-size:11.5px;padding:0 6px;margin-left:4px}
+.stab .n{background:var(--over);color:#fff;border-radius:999px;font-size:11.5px;padding:0 6px;margin-left:4px}
 /* settled months */
 .cmbox{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
-.cm-sum{padding:10px 12px;border-radius:8px;background:var(--sunk);font-size:13.5px}
+.cm-sum{padding:10px 12px;border-radius:10px;background:var(--sunk);font-size:13.5px}
 .dzone{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 /* electricity to do */
 .etodo .li .main .t{font-weight:600}
 .tsum-v.soft{color:var(--ink)}
 
 /* loading skeleton */
-.sk{display:block;border-radius:6px;background:linear-gradient(90deg,var(--sunk) 25%,color-mix(in srgb,var(--sunk) 55%,var(--surface)) 50%,var(--sunk) 75%);background-size:200% 100%;animation:sk 1.3s ease-in-out infinite}
+.sk{display:block;border-radius:6px;background:linear-gradient(90deg,var(--sunk) 25%,color-mix(in srgb,var(--sunk) 55%,var(--surface)) 50%,var(--sunk) 75%);background-size:200% 100%;animation:sk 1.3s var(--ease) infinite}
 .sk-dark{background:linear-gradient(90deg,rgba(255,255,255,.08) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.08) 75%);background-size:200% 100%}
 @keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .sk-wrap{display:grid;gap:12px;width:100%;max-width:1080px;margin:0 auto;padding-top:8px}
-.sk-wall{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.sk-wall{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .sk-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
-.sk-room{height:54px;border-radius:4px}
+.sk-room{height:54px;border-radius:6px}
 @media (max-width:760px){ .sk-rooms{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))} }
 @media (prefers-reduced-motion:reduce){ .sk{animation:none} }
 
@@ -606,7 +599,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 #print-root[hidden]{display:none}
 .sh-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--surface);border-bottom:1px solid var(--line)}
 .sh-scroll{flex:1;overflow:auto;padding:20px 12px;-webkit-overflow-scrolling:touch}
-.sheet{background:#fff;color:#1C2230;max-width:794px;margin:0 auto;padding:34px 38px;font-family:var(--font);font-size:13.5px;line-height:1.45;border-radius:4px}
+.sheet{background:#fff;color:#1C2230;max-width:794px;margin:0 auto;padding:34px 38px;font-family:var(--font);font-size:13.5px;line-height:1.45;border-radius:6px}
 .sheet h3{font-family:var(--display);font-size:15px;margin:18px 0 6px;color:#2E4BC6;border-bottom:1px solid #D6DDF3;padding-bottom:4px}
 .sheet table{width:100%;border-collapse:collapse}
 .sheet th{width:38%;text-align:left;font-weight:500;color:#59606E;padding:5px 8px 5px 0;vertical-align:top}
@@ -616,7 +609,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .sh-title{font-family:var(--display);font-size:22px;font-weight:700;color:#2E4BC6}
 .sh-sub{color:#59606E}
 .sh-meta{text-align:right;font-size:13px}
-.sh-terms{margin:0;padding-left:20px;display:grid;gap:3px;font-size:12.5px}
+.sh-terms{margin:0;padding-left:20px;display:grid;gap:4px;font-size:12.5px}
 .sh-sign{display:flex;justify-content:space-between;gap:30px;margin-top:46px}
 .sh-sign div{flex:1;text-align:center;font-size:13px}
 .sh-sign span{display:block;border-top:1px solid #1C2230;margin-bottom:6px}
@@ -633,8 +626,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .del-link{display:flex;justify-content:flex-end}
 .del-link .linkbtn{color:var(--over);font-size:13px;font-weight:500;opacity:.85}
 .lbl-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ibtn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:600 12px/1 Georgia,serif;font-style:italic;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
-.ibtn.on,.ibtn:hover{border-color:var(--accent);color:var(--accent)}
+.ibtn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:600 12px/1 Georgia,serif;font-style:italic;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}@media (hover:hover){.ibtn.on,.ibtn:hover{border-color:var(--accent);color:var(--accent)}}
 .info-box{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5}
 .info-box ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
 
@@ -679,7 +671,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .rate-box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;gap:6px}
 .rate-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rate-head .muted{margin-left:auto}
-.rate-box ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.rate-box ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
 /* v71 */
 .cfm{border:1.5px solid var(--over);border-radius:10px;padding:10px 12px;background:var(--over-bg);display:grid;gap:6px}
@@ -694,7 +686,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .rate-btn{border:0;cursor:pointer;vertical-align:middle;margin-left:6px;font-family:var(--font)}
 .d-head h2 .rate-btn{font-size:14px}
 .sw-viz{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:6px}
-.sw-card{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:3px;background:var(--surface);text-align:center}
+.sw-card{border:1.5px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px;background:var(--surface);text-align:center}
 .sw-card.l{border-color:var(--brand)} .sw-card.r{border-color:var(--gold)}
 .sw-room{font-family:var(--display);font-weight:700;font-size:18px}
 .sw-name{font-weight:600;margin-top:4px}
@@ -718,9 +710,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .sw-elec{padding:10px 14px;display:grid;gap:6px}
 
 /* v73 due today */
-.s-duetoday{background:#F08C1A;color:#2B1600}
+.s-duetoday{background:var(--due);color:#2B1600}
 .p-duetoday{background:#FDEBD3;color:#A2560A}
-.legend .s-duetoday::before{background:#F08C1A}
+.legend .s-duetoday::before{background:var(--due)}
 [data-theme="dark"] .p-duetoday{background:#4A3112;color:#F5B76A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-duetoday{background:#4A3112;color:#F5B76A}}
 
@@ -760,7 +752,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 }
 .nw{white-space:nowrap}
 .tn1{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
-.callbtn{width:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:99px!important;text-decoration:none;color:var(--ink)}
+.callbtn{width:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:999px!important;text-decoration:none;color:var(--ink)}
 .tline{display:flex;align-items:center;min-width:0;max-width:100%}
 .tline .tn1{min-width:0;flex:0 1 auto;max-width:none;margin-right:8px}
 .tline .ddot{flex:none;margin:0 8px 0 -2px}
@@ -769,19 +761,18 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .arw-slot{display:inline-block;width:20px;margin-left:-20px;text-align:left;vertical-align:middle}
 .pwwrap{position:relative;display:block}
 .pwwrap>input{padding-right:46px!important;width:100%;box-sizing:border-box}
-.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px;cursor:pointer;padding:0}
-.pweye:hover{color:var(--ink);background:var(--sunk)}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:10px;cursor:pointer;padding:0}@media (hover:hover){.pweye:hover{color:var(--ink);background:var(--sunk)}}
 .fp-lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .fp-link{font-size:13px;padding:0}
 #view td>.spills{justify-content:flex-start}
 @media (min-width:900px){ #view td>.spills{flex-wrap:nowrap} }
 #view .arw-slot .arw{padding:0}
 @media (max-width:760px){ .tline{display:inline-flex} .tline .ntag{margin-left:0} }
-.upd-bar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:#16224F;color:#fff;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.upd-bar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:#16224F;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;box-shadow:var(--sh3);cursor:pointer}
 .upd-bar b{color:#FFD166}
 @media (min-width:761px){ .upd-bar{bottom:24px} }
 #cf-root .cf-wrap{position:fixed;inset:0;z-index:400;background:rgba(15,20,40,.45);display:grid;place-items:center;padding:16px}
-#cf-root .cf-card{background:var(--surface);color:var(--ink);border-radius:14px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:20px;display:grid;gap:12px}
+#cf-root .cf-card{background:var(--surface);color:var(--ink);border-radius:14px;max-width:620px;width:100%;max-height:86vh;max-height:86svh;overflow:auto;padding:20px;display:grid;gap:12px}
 #cf-root h2{margin:0;font-size:20px}
 #cf-root .cf-list{display:grid;gap:12px}
 #cf-root .cf-what{font-weight:600;margin-bottom:6px}
@@ -791,22 +782,41 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 
 .arw{font-size:16px;padding:0 4px 0 0;letter-spacing:0}
 .ava{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
-.su-card{width:min(440px,100%);text-align:left;gap:18px}
+.su-card{width:min(440px,100%);text-align:left;gap:16px}
 .su-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-12px -8px -4px}
 .su-back{font-weight:600;padding:6px 4px}
 .su-head{text-align:center;display:grid;gap:10px;justify-items:center}
 .su-sec{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .su-sec h3{margin:0;font-size:15px;font-family:var(--display)}
-.su-grid{display:grid;gap:14px}
+.su-grid{display:grid;gap:16px}
 .su-selfie{width:100%;border-style:dashed;text-align:center;font:inherit;color:var(--accent)}
-.su-selfie img{max-height:150px;border-radius:8px}
+.su-selfie img{max-height:150px;border-radius:10px}
 .su-send{margin-top:6px}
-@media (min-width:760px){ .su-card{width:min(940px,100%);padding:30px 40px} .su-grid{grid-template-columns:1fr 1fr;gap:14px 24px} .su-span{grid-column:1 / -1} .su-send{justify-self:center;width:min(360px,100%)} }
+@media (min-width:760px){ .su-card{width:min(940px,100%);padding:30px 40px} .su-grid{grid-template-columns:1fr 1fr;gap:16px 24px} .su-span{grid-column:1 / -1} .su-send{justify-self:center;width:min(360px,100%)} }
 .viewer.cam{align-items:center;justify-content:center;z-index:200}
 .cam-box{display:grid;gap:12px;justify-items:center;width:min(520px,92vw)}
-.cam-box video,.cam-box img{width:100%;max-height:70vh;object-fit:cover;border-radius:14px;background:#000}
+.cam-box video,.cam-box img{width:100%;max-height:70vh;max-height:70svh;object-fit:cover;border-radius:14px;background:#000}
 .cam-box video{transform:scaleX(-1)}
 .cam-bar{display:flex;gap:10px;justify-content:center}
+
+/* ===== 3.30.0 design rules ===== */
+body{font-variant-numeric:tabular-nums}
+h1,h2,h3,.d-head h2,#page-title,.sec-head h2{text-wrap:balance}
+p,.hint,.small,.empty,li{text-wrap:pretty}
+.idt,input[name="txnId"],input[name^="bp_"],input[id^="e-bp"],.bpv{font-variant-numeric:slashed-zero tabular-nums;font-feature-settings:"zero" 1,"tnum" 1}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.drawer,.sheet,.cf-box,.menu,.pop{background:var(--raised)}
+[data-theme="dark"] .room.s-overdue{background:#B3392F;color:#fff}
+[data-theme="dark"] .room.s-overdue i{color:rgba(255,255,255,.9)}
+[data-theme="dark"] .tabbar .tplus .pc{color:var(--accent-ink)}
+.tabbar button{font-size:12px;color:color-mix(in srgb,var(--ink) 78%,var(--muted))}
+.room i{font-size:12px}
+@media (pointer:coarse){
+  .bchip,.tchip,.wall-name,.cwa,.linkbtn,.rate-btn,.close,[data-action="prev-month"],[data-action="next-month"],label.chk{position:relative}
+  .bchip::after,.tchip::after,.wall-name::after,.cwa::after,.linkbtn::after,.rate-btn::after,.close::after,[data-action="prev-month"]::after,[data-action="next-month"]::after,label.chk::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  .btn{min-height:44px}
+}
+.scrim.closing .drawer,.scrim.closing{transition-duration:.2s!important}
 </style>
 </head>
 <body>
@@ -923,8 +933,8 @@ function call(fn,...args){ return new Promise((res,rej)=>{
 const errMsg = e => String(e&&e.message||e||"");
 function userErr(e){ const m=errMsg(e); if(m.includes("BAD_EMAIL")) return "Check the email address."; return m.includes("WRONG_PASSWORD")?"Current password is wrong.":m.includes("SHORT_PASSWORD")?"Password must be at least 8 characters.":m.includes("BAD_USER_ID")?"User ID: 3 to 30 letters or numbers, no spaces.":m.includes("KEEP_ONE_ADMIN")?"You can't remove or demote your own admin account.":m.includes("NOT_ALLOWED")?"Only an admin can do that.":"Couldn't save. Check your internet and try again."; }
 let S = null, rev = 0, saving = false, dirty = false, syncState = "saved", folderUrl = "", readableUrl = "";
-const APP_VERSION = "3.29.2";
-const VERSIONS = [["1.0.0", "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], ["2.0.0", "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], ["2.1.0", "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], ["2.2.0", "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], ["2.3.0", "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], ["2.4.0", "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], ["2.4.1", "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], ["2.5.0", "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], ["2.5.1", "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], ["2.6.0", "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], ["2.7.0", "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], ["2.8.0", "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], ["2.9.0", "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], ["2.9.1", "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], ["2.10.0", "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], ["2.11.0", "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], ["2.12.0", "16 Oct 2026", "Remove a tenant's app login."], ["2.13.0", "16 Oct 2026", "Delete a sign-up registration; safer saving."], ["2.14.0", "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], ["2.15.0", "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], ["2.16.0", "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], ["2.17.0", "17 Oct 2026", "Move-in date in the flat form."], ["2.18.0", "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], ["2.19.0", "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], ["2.20.0", "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], ["2.21.0", "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], ["2.22.0", "18 Oct 2026", "Smoother popups that close with a swipe."], ["2.22.1", "18 Oct 2026", "Meter fix: old reading editable for each month."], ["2.22.2", "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], ["2.23.0", "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], ["2.24.0", "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], ["2.24.1", "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], ["2.25.0", "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], ["2.26.0", "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], ["2.26.1", "25 Oct 2026", "Electricity labels show the 15th–15th period."], ["2.27.0", "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], ["2.27.1", "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], ["2.28.0", "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], ["2.29.0", "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], ["2.30.0", "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], ["2.31.0", "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], ["2.31.1", "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], ["2.32.0", "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], ["2.32.1", "4 Nov 2026", "Tenants listed by building, then flat number."], ["2.33.0", "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], ["2.34.0", "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], ["2.35.0", "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], ["2.36.0", "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], ["2.37.0", "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], ["2.38.0", "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], ["2.38.1", "5 Nov 2026", "\"Not entered · Add\" stays on one line."], ["2.39.0", "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], ["2.40.0", "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], ["2.40.1", "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], ["2.41.0", "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], ["2.42.0", "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], ["2.42.1", "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], ["2.42.2", "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], ["2.42.3", "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], ["2.43.0", "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], ["3.0.0", "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], ["3.1.0", "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."], ["3.2.0", "10 Dec 2026", "Notes can be edited; a note that tags a tenant shows a small note mark next to their name on the building page. Building settings button on each building page, with Mark old months as settled (nothing pre-ticked, shows what will change, Undo). Advanced settings removed: Rent and stay is shown plainly, Meter changed is in the room's Electricity box, Delete tenant is at the bottom of More. Settings page with tabs: My account, Team, Tenant logins, Messages, Data & backup; + Add building in the menu. Electricity to do on the Dashboard after the bill date. Rent not yet due shows in plain colour. Small UPI screenshot button. Date and time boxes fit on phones. Boxes spring back at the ends. Files that won't open say why, with Open in Google Drive. Left menu stays still on iPad and computer, Sign out pinned. No yellow electricity colour or lightning icons."], ["3.3.0", "10 Dec 2026", "Fix: pages scroll again on iPad and computer. While the app opens, grey shimmering shapes show instead of the Opening Rent Tracker text, and the same for other places that load. Settings has an Appearance tab for Light, Dark or Same as device."], ["3.3.1", "10 Dec 2026", "Move-out: rent is counted only for months whose due date has come by the move-out date, so a tenant who pays in advance and leaves before the next due date is not charged that month; the amount updates when the date changes. Aadhaar numbers show as 1234 5678 9012 while typing."], ["3.4.0", "10 Dec 2026", "Move-out: Electricity till move-out from the last reading, the reading on the move-out day and the last bill's rate; it is added as a charge and shown on the settlement. Adding a tenant to a sub-meter or fixed room asks for the starting meter reading, filled from the last reading. Move-in sheet in English or Hindi to print and sign, offered right after adding a tenant and under More. Full first names in the Dashboard room blocks. The left menu and phone tabs shimmer while the app opens."], ["3.5.0", "10 Dec 2026", "Delete permanently is now a small link at the bottom right; Delete works only after typing the tenant's name. Moving out on the rent due date no longer counts that month. No month box on Settings. Record payment explains itself under a small (i). Sounds for payments, rent fully paid, new tenant, move-out, saving, notes done and mistakes, with an on/off switch in Settings → Appearance."], ["3.6.0", "11 Dec 2026", "Blue look to match the app icon. Sign-in page reads Tenant and owner management. Tenant sign-up: English or Hindi, new tenants see only free flats, people already living here must match their name and saved mobile number, flats show room type and floor, instant username check with free ideas, no (optional) labels. Spam guard on sign-ups and no lock-out for Admin. Security headers. Phone fixes for Tenant logins and the Electricity box, month box only where it matters, larger text in typing boxes so iPhone and iPad don't zoom. Daily Rebuild kit in Drive."], ["3.7.0", "11 Dec 2026", "Four access levels for the team: Admin, Full access, Manager and View only. Change anyone's access from Settings → Team → Edit. Managers do the daily work but can't change rent or deposit, move tenants in or out, delete payments, or see Aadhaar and documents. View only can't change anything."], ["3.8.0", "11 Dec 2026", "Payment rating out of 10 for every tenant: how many days after the due date rent and electricity are fully paid (70% rent, 30% electricity), lower when paid in parts, recent months count more, and 30% compares with the other tenants. Shown in the tenant box and on the Tenants page, which can sort by rating. The app now remembers the day each electricity bill is entered."], ["3.9.0", "11 Dec 2026", "Final bill picture after a move-out with every pending item and the meter reading (old → new, units × rate), ready to send on WhatsApp. The rating is now a small badge next to the tenant's name; tap it for details. Swap rooms between two tenants, with a picture of who goes where. Big actions (move-out, shift, swap, removing a room or building, importing a backup, settling old months, removing a team member or tenant login, creating all logins, deleting a payment) need the word confirm typed first."], ["3.10.0", "11 Dec 2026", "Shift and Swap are now day-wise: the month of the move is billed as old rent for the days before and new rent from that day, and payments already made for that month move with the tenant. Electricity of the room being left: reading on that day for sub-meter rooms, by days for fixed amounts, and split by days when a monthly bill is entered. The tenant box shows only late money as Pending, with the next due amount below. Dashboard: percent collected, expenses and net for the month, quick chips for late, due today, electricity to enter and agreements ending, and days late on each room."], ["3.11.0", "11 Dec 2026", "Rent counts as due from 12 am on the due date: that day shows Due today in orange and is part of Pending; from the next day it is Overdue. Call option in the tenant box (More). No days-late badge on the Dashboard rooms."], ["3.12.0", "11 Dec 2026", "Bill button next to Record payment in the tenant box. On the building page, red ◂ / ▸ arrows show unpaid rent in earlier or later months, and electricity-coloured arrows for unpaid electricity (one per month, up to three). Tap an arrow to go to that month."], ["3.13.0", "11 Dec 2026", "Building page: one arrow next to the rent or electricity amount (electricity only when that month's bill is in), a clean status column and one line per row. Tenant sign-up needs a selfie from the front camera (no gallery); it is saved with the documents and shows as a small photo in the tenant box. The sign-up page is wide on iPad and computer, in sections, with Back at the top left. Headings in Title Case and and instead of &."], ["3.13.1", "11 Dec 2026", "Building page: the arrow for unpaid rent in other months now sits in the Status column next to the rent pill; the discount dot sits next to the tenant's name; notes show as a small \"Note\" capsule."], ["3.14.0", "11 Dec 2026", "Works offline: changes are saved on this device straight away and sent to Google Drive in the background, even after the app is closed; the app opens without internet; if the same thing was changed on two devices, the app asks which to keep. Faster: opens from the copy on the device, saves only what changed, fonts come with the app. Building page: the arrow sits after the rent pill and Note tags line up."], ["3.14.1", "11 Dec 2026", "Building page: the arrow for earlier months sits left of the rent pill and for later months on the right, with the pills kept in line; no tick on paid electricity (green means paid, orange means due); rent due at month end shows the last date of that month. Cleaner sidebar footer with name, role, save status, version and Sign out."], ["3.15.0", "11 Dec 2026", "Updates are never stuck: with internet the app always opens the newest version, and the old copy on the device is replaced by itself. New Refresh button next to Sign out. Tidier sidebar footer and More page with name, role, save status and version."], ["3.16.0", "11 Dec 2026", "Round call button before Bill in the tenant window; Call removed from the More tab."], ["3.17.0", "11 Dec 2026", "Forgot password: a 6-digit code by email to set a new password (with limits, a 15-minute expiry, sign-out everywhere and an alert email). Status pills now start right under the Status heading; the arrow sits just to their left. Dashboard status pills start under the heading too."], ["3.18.0", "12 Dec 2026", "Solid strip behind the phone clock (no blur); pages no longer bounce or slide sideways; Settings tabs wrap onto two lines; on iPad held upright the arrow no longer touches the Electricity column, \"Own bill\" shows again and tenant names have more room; every password box has an eye button to show or hide the password."], ["3.19.0", "26 Dec 2026", "Version numbers now follow the standard Major.Minor.Patch style. The tenant window shows Pending ₹0 when nothing is late, with the next amount and its due date below. A tenant gets a rating after the first finished month. Building chips and the side menu count only tenants who are late. The Electricity Not Added and Add row sits on one line. Home: the amount sits next to the tenant's name in a bigger size, and the yearly income table shows as cards on phones. The strip behind the phone clock dims when a popup is open. Labels, buttons and tabs use Title Case."], ["3.20.0", "26 Dec 2026", "Phone: a floating glass tab bar with Record inside it and a soft glass bubble on the open page, with less empty space below. Phone and iPad: pull down at the top of any page to refresh; the Refresh button stays on computers."], ["3.21.0", "26 Dec 2026", "Small deletes (payment, note, charge, document, expense, rent increase) happen at once with an Undo button for 5 seconds. Big actions (move-out, shift, swap, removing a room or building, closing months, restoring a backup, removing a team member, login or account, creating all logins) need the button held for 5 seconds instead of typing confirm, then can be undone for 10 seconds; actions on the server wait those 10 seconds before they run."], ["3.22.0", "26 Dec 2026", "New Record Payment: the tenant on one short line with Change, a big amount in the middle that is already filled with what is pending, date and time side by side, and Paid By as simple round options. Save by holding the button for 3 seconds, then Undo is offered. Long hints keep normal sentence case; the last word of a title is always capitalised."], ["3.23.0", "26 Dec 2026", "Status and amounts show as plain coloured text instead of capsules; quick chips on the Dashboard are proper buttons. Buttons, tabs and chips shrink a little when pressed, messages slide in softly, and a message about a mistake gives a small shake. Small buttons are easier to tap on touch screens. Reduced motion on the device turns these off."], ["3.24.0", "26 Dec 2026", "Home: a room box turns yellow when rent is paid but electricity from an older month is still pending. Dark mode: the strip behind the phone clock is dark too (open the app again once after switching). The tab bar glass is clearer, and Settings, Appearance has a Tab Bar Glass slider from 0 (solid) to 100 (clear glass), starting at 80."], ["3.25.0", "26 Dec 2026", "Tenant window: a new Electricity tab after Payments with how the bill works, this month's amount, older pending electricity and the last 12 months. Shared meter: rooms with \"I enter the amount each month\" and the same BP number share one bill. You choose how to split it (equally, by sub-meter reading, by people or by custom percent) and from which month; the building's Electricity page then asks for that meter's bill once and splits it. If the other room is empty, the tenant who stays pays the whole bill."], ["3.26.0", "26 Dec 2026", "WhatsApp messages to tenants (reminder, bill, missing details) are now fully in one language: Hindi for tenants who chose Hindi at sign-up, English for everyone else. English messages start with Hello. The sign-up photo error shows in the chosen language."], ["3.27.0", "26 Dec 2026", "Home is simpler to use: right after the summary and rooms comes Not Paid Yet (who is late, with Record Payment), then electricity to enter and dated notes. Nothing was removed."], ["3.27.1", "26 Dec 2026", "Record Payment: instead of holding the button, slide the circle to the right to save (Enter also works on a computer). Undo is still offered after saving."], ["3.28.0", "31 Dec 2026", "Home: a room box is green when the rent is paid. If any electricity is still pending, this month or an older month, a small yellow lightning icon shows in the top right corner of the box, and the box title shows the pending amount."], ["3.29.0", "1 Jan 2027", "One clear colour system on Home. Red: rent is late, for this month after its date or for any earlier month, even if this month's date has not come yet. Orange: rent is due today. Yellow: part of this month's rent is paid and the date has not passed. Green: all rent is paid. Grey: this month's date has not come and nothing earlier is pending. Dotted: vacant. A yellow lightning icon shows pending electricity. The late count, the side menu, the building chips, the Not Paid Yet list and the boxes all follow this same rule, and the colour key below the buildings is updated."], ["3.29.1", "1 Jan 2027", "Bug fixes: Undo after removing a building brings it back at once. Actions that wait 10 seconds now run even if the screen refreshes, and a new Undo message no longer runs an older waiting action early. Record Payment splits a typed amount correctly and fills in the dues when you change the flat. The tenant window lists only that tenant's payments, from every room they lived in. Not Paid Yet shows money from earlier months and the building footer counts late rooms the same way as the boxes. Shared meter fixes. Ratings always count from November 2026. Managers and view-only users no longer see Swap or Split. Pull down to refresh works again after trying offline. Undoing a payment also removes its screenshot. Month-end tenants see the right due date in their portal."], ["3.29.2", "1 Jan 2027", "iPad portrait fixes: building tables fit with the full Status column, and Not Paid Yet shows the building under the tenant's name with the due date on one line. The yearly income table shows as cards on iPad portrait too. Phone: the lightning icon sits on the corner of the room box so it never covers the room name. The side menu always says Late."]];
+const APP_VERSION = "3.30.0";
+const VERSIONS = [["1.0.0", "15 Oct 2026", "\"Rent Khata\": the first app in one file, with dashboard, buildings, flat page, rent payments, electricity, expenses and backup."], ["2.0.0", "15 Oct 2026", "App moved online on Google Apps Script; data saved in Google Drive; logins for Vaibhav and Sonal."], ["2.1.0", "16 Oct 2026", "Move-in date for tenants; tenant page where tenants log in and see their own bills."], ["2.2.0", "16 Oct 2026", "Tenant sign-up form with people in the house, permanent address and Aadhaar photos; owner can view Aadhaar of pending sign-ups; automatic emails section."], ["2.3.0", "16 Oct 2026", "Tenant profiles: fixed room rent, discounted rent, deposit, returning tenant, old data moved into profiles."], ["2.4.0", "16 Oct 2026", "Light theme by default; tenant can pay the electricity bill directly; current rents became each room's fixed rent."], ["2.4.1", "16 Oct 2026", "Record payment picks the oldest unpaid month; screenshot date no longer changes the rent month."], ["2.5.0", "16 Oct 2026", "Delete a payment from the Payments list; rent before the first recorded month fixed; early payments move the start month back."], ["2.5.1", "16 Oct 2026", "\"Date\" renamed to \"Date of payment\" in Record payment."], ["2.6.0", "16 Oct 2026", "\"Pays after the month ends\" option: due date moves to next month and pending skips the running month."], ["2.7.0", "16 Oct 2026", "Rent, discount and payment options moved into the tenant profile."], ["2.8.0", "16 Oct 2026", "\"Pays after\" due on the last day of the month; switch for \"pays in advance\"."], ["2.9.0", "16 Oct 2026", "Add, edit and delete buildings with colours; sign-up shows flats by building."], ["2.9.1", "16 Oct 2026", "Drive folder renamed to \"Rent Management\"."], ["2.10.0", "16 Oct 2026", "Rent increase from a chosen month; add a flat without a tenant."], ["2.11.0", "16 Oct 2026", "Tenant app logins: username, login box in the tenant profile."], ["2.12.0", "16 Oct 2026", "Remove a tenant's app login."], ["2.13.0", "16 Oct 2026", "Delete a sign-up registration; safer saving."], ["2.14.0", "16 Oct 2026", "Create all tenant logins at once; tenant must change password on first login."], ["2.15.0", "16 Oct 2026", "Tenant page with UPI pay button and payment QR code."], ["2.16.0", "16 Oct 2026", "Delete a tenant permanently, after typing their name to confirm."], ["2.17.0", "17 Oct 2026", "Move-in date in the flat form."], ["2.18.0", "17 Oct 2026", "Dates and deposit in the tenant edit form; flat Edit opens the tenant profile."], ["2.19.0", "17 Oct 2026", "Edit a payment; Payments shows all months with search; building filter on Tenants; sub-meter electricity for Om Shanti Bhawan."], ["2.20.0", "17 Oct 2026", "Cash payment with date not known; electricity bill cycle (15th to 15th); status by rent; people in the house with Aadhaar for each."], ["2.21.0", "18 Oct 2026", "Move-outs building filter; email for users; bill picture; email bills and receipts."], ["2.22.0", "18 Oct 2026", "Smoother popups that close with a swipe."], ["2.22.1", "18 Oct 2026", "Meter fix: old reading editable for each month."], ["2.22.2", "18 Oct 2026", "Deposit 0 shows \"No deposit (₹0)\" instead of \"Not entered\"."], ["2.23.0", "18 Oct 2026", "Address read from the Aadhaar photo (later turned off)."], ["2.24.0", "18 Oct 2026", "Android app support: share sheet and the phone's Back button."], ["2.24.1", "19 Oct 2026", "\"Pays rent in advance\" became a tick box."], ["2.25.0", "25 Oct 2026", "WhatsApp and Email on/off switches in Account → Messages."], ["2.26.0", "25 Oct 2026", "\"Unknown\" occupant for an empty flat's meter reading."], ["2.26.1", "25 Oct 2026", "Electricity labels show the 15th–15th period."], ["2.27.0", "2 Nov 2026", "Payments split into Rent, Electricity and Other charges; charges on a tenant; one payment for many months; red dot for missing info."], ["2.27.1", "2 Nov 2026", "Fix: tenant and receipt links inside popups did nothing."], ["2.28.0", "2 Nov 2026", "Compact Aadhaar row; change Aadhaar per person; address-from-Aadhaar turned off."], ["2.29.0", "2 Nov 2026", "Payments newest first; building page shows only its flats; amount plus tick boxes; monthly Notes with @tags, dates and ticks on the dashboard."], ["2.30.0", "2 Nov 2026", "Payments sort by date or month; colour tags for Rent, Electricity and Other."], ["2.31.0", "3 Nov 2026", "Each payment shows Rent, Electricity and charges as separate rows; the word \"Electricity\" now used everywhere."], ["2.31.1", "3 Nov 2026", "Tick boxes decide where money goes (fixes Rahul's electricity going into rent); charges count in collected; red dot only on the Tenants page."], ["2.32.0", "4 Nov 2026", "Old \"Mark paid\" electricity ticks became payment entries; \"Danger zone\" renamed \"Advanced settings\" (red); pending shown as Rent + Electricity = total."], ["2.32.1", "4 Nov 2026", "Tenants listed by building, then flat number."], ["2.33.0", "4 Nov 2026", "New A4 bill; new assistance number +91 98261 83532; Inter font; popups in the centre with a bigger title; rent agreement upload with \"No rent agreement\" option."], ["2.34.0", "5 Nov 2026", "Bill counts only dues already past their date (\"Bill not generated yet\" for new electricity); no automatic emails, every email asks first; \"Start sending\" on WhatsApp one tenant after another; new WhatsApp text; bigger building name on the bill."], ["2.35.0", "5 Nov 2026", "On a computer, WhatsApp opens WhatsApp Web with the message typed and the bill picture copied."], ["2.36.0", "5 Nov 2026", "Same direct WhatsApp chat on iPad and iPhone."], ["2.37.0", "5 Nov 2026", "Empty details (phone, email, address, moved in date, deposit, Aadhaar) shown in red with an (i) to mark \"not available\"."], ["2.38.0", "5 Nov 2026", "\"Ask for missing details (WhatsApp)\" button with an English and Hindi message."], ["2.38.1", "5 Nov 2026", "\"Not entered · Add\" stays on one line."], ["2.39.0", "5 Nov 2026", "App version shown above \"Saved to Google Drive\" with all versions on click; readable copy of all data as a Google Doc, updated after every save; app now loads from a Drive file so updates need no copy-paste."], ["2.40.0", "8 Nov 2026", "Phone app look: bottom tab bar, building chips on top, round \"Record payment\" button, lists as cards with a WhatsApp button on dues, no more accidental zoom."], ["2.40.1", "8 Nov 2026", "Phone: the page no longer slides up while scrolling; only the list scrolls, top bar and bottom tabs stay in place."], ["2.41.0", "8 Nov 2026", "Tenant sign-up: select building and flat, Aadhaar number for every person, terms in English or Hindi with \"I agree\"; owner gets a 2-page tenant form PDF to print and sign; \"Print tenant form\" in the app; phone: round + button in the middle of the bottom bar, last item no longer hidden."], ["2.42.0", "8 Nov 2026", "Close old months: on each building page (Advanced settings) close rent and/or electricity for a period or a single month, for all or chosen flats; closed months show \"Closed\" and are not counted as pending. Reopen any time. Phone tab bar: Home, Payments, Record (centre), Tenants, More; Rooms moved into More."], ["2.42.1", "8 Nov 2026", "Phone: pop-up windows no longer slide sideways; Payments page has an \"Add UPI screenshot from gallery\" button in place of the computer tip; Record payment says \"Tap to choose a screenshot from your gallery\"."], ["2.42.2", "9 Nov 2026", "iPad: pages scroll again, also when the swipe starts on a table (the phone-only scroll lock no longer applies to iPad and computer)."], ["2.42.3", "9 Nov 2026", "Tenants who pay their own electricity bill show \"Self\" in the Electricity column for every month of their stay (bill picture, flat page, readable copy), not \"Bill not generated yet\"."], ["2.43.0", "9 Nov 2026", "Self electricity: tick \"Electricity bill paid by tenant\" for each month (flat page and building Electricity page). The bill shows a green \"Self ✓\" when ticked, an orange \"Self – not confirmed\" when not, and the Status column is hidden on these bills."], ["3.0.0", "11 Nov 2026", "App now runs on Cloudflare (own link, no Google banner) with updates from GitHub, no copy-paste. New app logo (building with a rupee coin) on the sign-in page, top bar and phone home screen. Self electricity without a tick now shows just \"Self\" in orange."], ["3.1.0", "10 Dec 2026", "New look (khata red and gold, new fonts). Dashboard shows every room as a block coloured by rent status. One box per tenant with Payments, Details, Documents and More tabs; Monthly statement shows 3 months with Show all. Electricity set per room (sub-meter, own meter, fixed amount or entered monthly) with BP number, meter shared, and start from a month, date or bill period; colour wherever electricity appears. Apply a new rent below Electricity in the room. Details edit in place; phone, address, Aadhaar, deposit and moved-in date are required; No email, Date not known and No agreement options. Record payment keeps the amount you type and fills items in the order you tick them; extra money goes to next month's rent or electricity, your choice."], ["3.2.0", "10 Dec 2026", "Notes can be edited; a note that tags a tenant shows a small note mark next to their name on the building page. Building settings button on each building page, with Mark old months as settled (nothing pre-ticked, shows what will change, Undo). Advanced settings removed: Rent and stay is shown plainly, Meter changed is in the room's Electricity box, Delete tenant is at the bottom of More. Settings page with tabs: My account, Team, Tenant logins, Messages, Data & backup; + Add building in the menu. Electricity to do on the Dashboard after the bill date. Rent not yet due shows in plain colour. Small UPI screenshot button. Date and time boxes fit on phones. Boxes spring back at the ends. Files that won't open say why, with Open in Google Drive. Left menu stays still on iPad and computer, Sign out pinned. No yellow electricity colour or lightning icons."], ["3.3.0", "10 Dec 2026", "Fix: pages scroll again on iPad and computer. While the app opens, grey shimmering shapes show instead of the Opening Rent Tracker text, and the same for other places that load. Settings has an Appearance tab for Light, Dark or Same as device."], ["3.3.1", "10 Dec 2026", "Move-out: rent is counted only for months whose due date has come by the move-out date, so a tenant who pays in advance and leaves before the next due date is not charged that month; the amount updates when the date changes. Aadhaar numbers show as 1234 5678 9012 while typing."], ["3.4.0", "10 Dec 2026", "Move-out: Electricity till move-out from the last reading, the reading on the move-out day and the last bill's rate; it is added as a charge and shown on the settlement. Adding a tenant to a sub-meter or fixed room asks for the starting meter reading, filled from the last reading. Move-in sheet in English or Hindi to print and sign, offered right after adding a tenant and under More. Full first names in the Dashboard room blocks. The left menu and phone tabs shimmer while the app opens."], ["3.5.0", "10 Dec 2026", "Delete permanently is now a small link at the bottom right; Delete works only after typing the tenant's name. Moving out on the rent due date no longer counts that month. No month box on Settings. Record payment explains itself under a small (i). Sounds for payments, rent fully paid, new tenant, move-out, saving, notes done and mistakes, with an on/off switch in Settings → Appearance."], ["3.6.0", "11 Dec 2026", "Blue look to match the app icon. Sign-in page reads Tenant and owner management. Tenant sign-up: English or Hindi, new tenants see only free flats, people already living here must match their name and saved mobile number, flats show room type and floor, instant username check with free ideas, no (optional) labels. Spam guard on sign-ups and no lock-out for Admin. Security headers. Phone fixes for Tenant logins and the Electricity box, month box only where it matters, larger text in typing boxes so iPhone and iPad don't zoom. Daily Rebuild kit in Drive."], ["3.7.0", "11 Dec 2026", "Four access levels for the team: Admin, Full access, Manager and View only. Change anyone's access from Settings → Team → Edit. Managers do the daily work but can't change rent or deposit, move tenants in or out, delete payments, or see Aadhaar and documents. View only can't change anything."], ["3.8.0", "11 Dec 2026", "Payment rating out of 10 for every tenant: how many days after the due date rent and electricity are fully paid (70% rent, 30% electricity), lower when paid in parts, recent months count more, and 30% compares with the other tenants. Shown in the tenant box and on the Tenants page, which can sort by rating. The app now remembers the day each electricity bill is entered."], ["3.9.0", "11 Dec 2026", "Final bill picture after a move-out with every pending item and the meter reading (old → new, units × rate), ready to send on WhatsApp. The rating is now a small badge next to the tenant's name; tap it for details. Swap rooms between two tenants, with a picture of who goes where. Big actions (move-out, shift, swap, removing a room or building, importing a backup, settling old months, removing a team member or tenant login, creating all logins, deleting a payment) need the word confirm typed first."], ["3.10.0", "11 Dec 2026", "Shift and Swap are now day-wise: the month of the move is billed as old rent for the days before and new rent from that day, and payments already made for that month move with the tenant. Electricity of the room being left: reading on that day for sub-meter rooms, by days for fixed amounts, and split by days when a monthly bill is entered. The tenant box shows only late money as Pending, with the next due amount below. Dashboard: percent collected, expenses and net for the month, quick chips for late, due today, electricity to enter and agreements ending, and days late on each room."], ["3.11.0", "11 Dec 2026", "Rent counts as due from 12 am on the due date: that day shows Due today in orange and is part of Pending; from the next day it is Overdue. Call option in the tenant box (More). No days-late badge on the Dashboard rooms."], ["3.12.0", "11 Dec 2026", "Bill button next to Record payment in the tenant box. On the building page, red ◂ / ▸ arrows show unpaid rent in earlier or later months, and electricity-coloured arrows for unpaid electricity (one per month, up to three). Tap an arrow to go to that month."], ["3.13.0", "11 Dec 2026", "Building page: one arrow next to the rent or electricity amount (electricity only when that month's bill is in), a clean status column and one line per row. Tenant sign-up needs a selfie from the front camera (no gallery); it is saved with the documents and shows as a small photo in the tenant box. The sign-up page is wide on iPad and computer, in sections, with Back at the top left. Headings in Title Case and and instead of &."], ["3.13.1", "11 Dec 2026", "Building page: the arrow for unpaid rent in other months now sits in the Status column next to the rent pill; the discount dot sits next to the tenant's name; notes show as a small \"Note\" capsule."], ["3.14.0", "11 Dec 2026", "Works offline: changes are saved on this device straight away and sent to Google Drive in the background, even after the app is closed; the app opens without internet; if the same thing was changed on two devices, the app asks which to keep. Faster: opens from the copy on the device, saves only what changed, fonts come with the app. Building page: the arrow sits after the rent pill and Note tags line up."], ["3.14.1", "11 Dec 2026", "Building page: the arrow for earlier months sits left of the rent pill and for later months on the right, with the pills kept in line; no tick on paid electricity (green means paid, orange means due); rent due at month end shows the last date of that month. Cleaner sidebar footer with name, role, save status, version and Sign out."], ["3.15.0", "11 Dec 2026", "Updates are never stuck: with internet the app always opens the newest version, and the old copy on the device is replaced by itself. New Refresh button next to Sign out. Tidier sidebar footer and More page with name, role, save status and version."], ["3.16.0", "11 Dec 2026", "Round call button before Bill in the tenant window; Call removed from the More tab."], ["3.17.0", "11 Dec 2026", "Forgot password: a 6-digit code by email to set a new password (with limits, a 15-minute expiry, sign-out everywhere and an alert email). Status pills now start right under the Status heading; the arrow sits just to their left. Dashboard status pills start under the heading too."], ["3.18.0", "12 Dec 2026", "Solid strip behind the phone clock (no blur); pages no longer bounce or slide sideways; Settings tabs wrap onto two lines; on iPad held upright the arrow no longer touches the Electricity column, \"Own bill\" shows again and tenant names have more room; every password box has an eye button to show or hide the password."], ["3.19.0", "26 Dec 2026", "Version numbers now follow the standard Major.Minor.Patch style. The tenant window shows Pending ₹0 when nothing is late, with the next amount and its due date below. A tenant gets a rating after the first finished month. Building chips and the side menu count only tenants who are late. The Electricity Not Added and Add row sits on one line. Home: the amount sits next to the tenant's name in a bigger size, and the yearly income table shows as cards on phones. The strip behind the phone clock dims when a popup is open. Labels, buttons and tabs use Title Case."], ["3.20.0", "26 Dec 2026", "Phone: a floating glass tab bar with Record inside it and a soft glass bubble on the open page, with less empty space below. Phone and iPad: pull down at the top of any page to refresh; the Refresh button stays on computers."], ["3.21.0", "26 Dec 2026", "Small deletes (payment, note, charge, document, expense, rent increase) happen at once with an Undo button for 5 seconds. Big actions (move-out, shift, swap, removing a room or building, closing months, restoring a backup, removing a team member, login or account, creating all logins) need the button held for 5 seconds instead of typing confirm, then can be undone for 10 seconds; actions on the server wait those 10 seconds before they run."], ["3.22.0", "26 Dec 2026", "New Record Payment: the tenant on one short line with Change, a big amount in the middle that is already filled with what is pending, date and time side by side, and Paid By as simple round options. Save by holding the button for 3 seconds, then Undo is offered. Long hints keep normal sentence case; the last word of a title is always capitalised."], ["3.23.0", "26 Dec 2026", "Status and amounts show as plain coloured text instead of capsules; quick chips on the Dashboard are proper buttons. Buttons, tabs and chips shrink a little when pressed, messages slide in softly, and a message about a mistake gives a small shake. Small buttons are easier to tap on touch screens. Reduced motion on the device turns these off."], ["3.24.0", "26 Dec 2026", "Home: a room box turns yellow when rent is paid but electricity from an older month is still pending. Dark mode: the strip behind the phone clock is dark too (open the app again once after switching). The tab bar glass is clearer, and Settings, Appearance has a Tab Bar Glass slider from 0 (solid) to 100 (clear glass), starting at 80."], ["3.25.0", "26 Dec 2026", "Tenant window: a new Electricity tab after Payments with how the bill works, this month's amount, older pending electricity and the last 12 months. Shared meter: rooms with \"I enter the amount each month\" and the same BP number share one bill. You choose how to split it (equally, by sub-meter reading, by people or by custom percent) and from which month; the building's Electricity page then asks for that meter's bill once and splits it. If the other room is empty, the tenant who stays pays the whole bill."], ["3.26.0", "26 Dec 2026", "WhatsApp messages to tenants (reminder, bill, missing details) are now fully in one language: Hindi for tenants who chose Hindi at sign-up, English for everyone else. English messages start with Hello. The sign-up photo error shows in the chosen language."], ["3.27.0", "26 Dec 2026", "Home is simpler to use: right after the summary and rooms comes Not Paid Yet (who is late, with Record Payment), then electricity to enter and dated notes. Nothing was removed."], ["3.27.1", "26 Dec 2026", "Record Payment: instead of holding the button, slide the circle to the right to save (Enter also works on a computer). Undo is still offered after saving."], ["3.28.0", "31 Dec 2026", "Home: a room box is green when the rent is paid. If any electricity is still pending, this month or an older month, a small yellow lightning icon shows in the top right corner of the box, and the box title shows the pending amount."], ["3.29.0", "1 Jan 2027", "One clear colour system on Home. Red: rent is late, for this month after its date or for any earlier month, even if this month's date has not come yet. Orange: rent is due today. Yellow: part of this month's rent is paid and the date has not passed. Green: all rent is paid. Grey: this month's date has not come and nothing earlier is pending. Dotted: vacant. A yellow lightning icon shows pending electricity. The late count, the side menu, the building chips, the Not Paid Yet list and the boxes all follow this same rule, and the colour key below the buildings is updated."], ["3.29.1", "1 Jan 2027", "Bug fixes: Undo after removing a building brings it back at once. Actions that wait 10 seconds now run even if the screen refreshes, and a new Undo message no longer runs an older waiting action early. Record Payment splits a typed amount correctly and fills in the dues when you change the flat. The tenant window lists only that tenant's payments, from every room they lived in. Not Paid Yet shows money from earlier months and the building footer counts late rooms the same way as the boxes. Shared meter fixes. Ratings always count from November 2026. Managers and view-only users no longer see Swap or Split. Pull down to refresh works again after trying offline. Undoing a payment also removes its screenshot. Month-end tenants see the right due date in their portal."], ["3.29.2", "1 Jan 2027", "iPad portrait fixes: building tables fit with the full Status column, and Not Paid Yet shows the building under the tenant's name with the due date on one line. The yearly income table shows as cards on iPad portrait too. Phone: the lightning icon sits on the corner of the room box so it never covers the room name. The side menu always says Late."], ["3.30.0", "2 Jan 2027", "Design clean-up with no change to features: dark mode now has three depths (pop-up windows are lighter than cards) and the red Late boxes are easier to read. Small buttons have a bigger tap area on touch screens. Tab bar and room names are slightly bigger and darker. One set of named colours, corner sizes, shadows and spacing is used everywhere. Headings and lines avoid a single word on the last line. All amounts use equal-width digits, and UTR and BP numbers show a slashed zero. Hover effects only on mouse devices, one smooth easing for motion, a clear keyboard focus ring, pop-ups that fit with the browser bar showing, link previews, and one icon line width."]];
 const fileCache = {};
 function emptyState(){ return { version:1, units:[], payments:[], expenses:[], settlements:[], docs:[], meta:{ pinHash:null, created:Date.now() } }; }
 function fillFixedElec(st){ (st.units||[]).forEach(u=>{ if(u.vacant||u.selfElecFrom||u.elecType!=="fixed"||!(+u.elecFixed>0)) return; const from=[u.elecFrom||CUR,u.startMonth||CUR].sort().pop(); if(from>CUR) return; u.bijli=u.bijli||{}; monthsBetween(from,CUR).forEach(m=>{ if(u.bijli[m]==null||u.bijli[m]==="") u.bijli[m]=+u.elecFixed; }); }); }
@@ -1427,7 +1437,7 @@ let ptrEl=null, ptrBusy=false; function ptrDone(){ ptrBusy=false; if(ptrEl){ ptr
   if(!("ontouchstart" in window)) return;
   let y0=null, x0=0, pull=0;
   const scroller=t=>{ for(let el=t; el&&el!==document.body; el=el.parentElement){ if(el.classList&&el.classList.contains("content")) return el; } return document.scrollingElement; };
-  const ind=()=>{ if(!ptrEl){ ptrEl=document.createElement("div"); ptrEl.className="ptr"; ptrEl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'; document.body.appendChild(ptrEl); } return ptrEl; };
+  const ind=()=>{ if(!ptrEl){ ptrEl=document.createElement("div"); ptrEl.className="ptr"; ptrEl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'; document.body.appendChild(ptrEl); } return ptrEl; };
   document.addEventListener("touchstart",e=>{ y0=null; pull=0; if(ptrBusy||e.touches.length>1) return; const t=e.target;
     if(!t.closest||t.closest(".scrim,.drawer,.viewer,#cf-root,.tabbar,input,textarea,select")||!t.closest(".content")) return;
     const sc=scroller(t); if(!sc||sc.scrollTop>0) return; y0=e.touches[0].clientY; x0=e.touches[0].clientX; },{passive:true});
@@ -1490,7 +1500,7 @@ function dMore(){
   <div class="more-foot">${footBtns()}<div class="sf-meta">${syncHTML()}<button class="linkbtn verbtn" type="button" data-action="versions">Version ${APP_VERSION} · see all versions</button></div></div>`;
 }
 const userCard = () => `<div class="sf-user"><span class="sf-ava" aria-hidden="true">${esc(((ME&&ME.name)||"?").trim().charAt(0).toUpperCase())}</span><span class="sf-who"><b>${esc(ME?ME.name:"")}</b><span>${esc(ME?(({admin:"Admin",member:"Full access",manager:"Manager",viewer:"View only"})[ME.role]||""):"")}</span></span></div>`;
-const footBtns = () => `<div class="sf-btns"><button type="button" class="sf-btn" data-action="app-refresh"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button><button type="button" class="sf-btn" data-action="logout"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button></div>`;
+const footBtns = () => `<div class="sf-btns"><button type="button" class="sf-btn" data-action="app-refresh"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button><button type="button" class="sf-btn" data-action="logout"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button></div>`;
 function renderSide(){
   const overdue = b => S.units.filter(u=>u.b===b&&!vacantIn(u,CUR)&&rentLateDays(u)>0).length;
   const nb = (v,label,icon,count,alert) => `<button type="button" data-nav="${v}" ${ui.view===v?'aria-current="page"':""}>${icon}<span>${label}</span>${count!=null?`<span class="count ${alert?"alert":""}">${count}</span>`:""}</button>`;
@@ -1641,7 +1651,7 @@ function noteRow(n,showB){ const late=n.date&&!n.done&&n.date<todayISO();
     <div class="s" style="white-space:normal">${n.date?`<b style="color:${late?"var(--over)":"var(--ink)"}">📅 ${esc(dateLabel(n.date))}</b> · `:""}${showB?esc(bname(n.b))+" · ":""}${esc(n.by||"")}${n.by?" · ":""}${esc(shortDate(new Date(n.created).toISOString().slice(0,10)))}</div></div>
     <button class="btn sm ghost" type="button" data-action="note-edit" data-id="${n.id}">Edit</button><button class="btn sm ghost" type="button" data-action="del-note" data-id="${n.id}" aria-label="Delete note">✕</button></div>`; }
 function noteEditRow(n){ return `<div class="li" style="align-items:flex-start"><form data-form="note-edit" data-id="${n.id}" class="nedit">
-    <textarea name="text" required style="min-height:70px;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface)">${esc(n.text)}</textarea>
+    <textarea name="text" required style="min-height:70px;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--surface)">${esc(n.text)}</textarea>
     <div class="actions" style="align-items:flex-end"><div class="field" style="flex:0 1 190px"><label for="ne-date-${n.id}">Date (optional)</label><input id="ne-date-${n.id}" name="date" type="date" value="${esc(n.date||"")}"></div>
     <button class="btn sm primary" type="submit">Save</button><button class="btn sm" type="button" data-action="note-edit-cancel">Cancel</button></div></form></div>`; }
 function dNotes(d){
@@ -2102,7 +2112,7 @@ function dUnit(d){
         const dToday=todayISO()===dueDateOf(u,CUR)&&(rentDue(u,CUR)+elecDue(u,CUR))>0;
         if(late>0) return `<div><div class="tsum-k">Pending${dToday?` <span class="pill p-duetoday" style="margin-left:6px">${(rentDue(u,CUR)+elecDue(u,CUR))>=late?"Due today":money(rentDue(u,CUR)+elecDue(u,CUR))+" due today"}</span>`:""}</div><div class="tsum-v due">${money(late)}</div><div class="small muted">${esc(lateParts(u,t))}</div>${soon>0?`<div class="small">+ ${money(soon)} due on ${esc(shortDate(nd))}</div>`:""}</div>`;
         return out>0?`<div><div class="tsum-k">Pending</div><div class="tsum-v">${money(0)}</div><div class="small muted">Next: ${esc(pendParts(u,t))} due ${esc(shortDate(nd))}</div></div>`:`<div><div class="tsum-k">Balance</div><div class="tsum-v">${out<0?"Advance "+money(-out):"All paid"}</div></div>`; })()}
-      <div class="actions">${(()=>{ const tt=(S.tenants||[]).find(x=>x.id===u.tenantId), ph=String((tt&&tt.phone)||u.phone||"").replace(/\D/g,"").slice(-10); return ph.length===10?`<a class="btn callbtn" href="tel:+91${ph}" title="Call ${esc(ph)}" aria-label="Call ${esc(u.tenant||"tenant")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>`:""; })()}<button class="btn" type="button" data-action="bill-open" data-id="${u.id}">Bill</button><button class="btn primary" type="button" data-action="pay" data-id="${u.id}">Record payment</button>${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp reminder</a>`:""}</div>
+      <div class="actions">${(()=>{ const tt=(S.tenants||[]).find(x=>x.id===u.tenantId), ph=String((tt&&tt.phone)||u.phone||"").replace(/\D/g,"").slice(-10); return ph.length===10?`<a class="btn callbtn" href="tel:+91${ph}" title="Call ${esc(ph)}" aria-label="Call ${esc(u.tenant||"tenant")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>`:""; })()}<button class="btn" type="button" data-action="bill-open" data-id="${u.id}">Bill</button><button class="btn primary" type="button" data-action="pay" data-id="${u.id}">Record payment</button>${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp reminder</a>`:""}</div>
     </div>
 
     ${miss.length&&tab!=="details"&&tab!=="docs"?`<button type="button" class="alertbar" data-dtab="${miss.every(x=>x==="Agreement"||x==="Aadhaar")?"docs":"details"}"><span>Missing: ${esc(miss.map(x=>({Aadhaar:"Aadhaar card",Agreement:"rent agreement",Email:"email",Deposit:"deposit","Permanent address":"permanent address",Phone:"phone","Moved in date":"move-in date"})[x]||x).join(", "))}</span><span class="small" style="white-space:nowrap">Fill in</span></button>`:""}
@@ -2201,7 +2211,7 @@ function dBldg(d){
     <div class="field"><label for="bl-name">Building name</label><input id="bl-name" name="name" required maxlength="40" value="${esc(b?b.name:"")}" placeholder="e.g. Shanti Nagar House"></div>
     <div class="field"><label for="bl-place">Area / city</label><input id="bl-place" name="place" maxlength="40" value="${esc(b?b.place:"")}" placeholder="e.g. Raipur"></div>
     <div class="field" style="max-width:260px"><label for="bl-cyc">Electricity bill cycle starts on day</label><input id="bl-cyc" name="cycleDay" type="number" min="1" max="28" value="${esc(b?(b.cycleDay||15):15)}"><span class="hint">15 means the bill runs from the 15th to the 15th. The bill for 15 Sep – 15 Oct is added to October's rent.</span></div>
-    <div class="field"><span class="lbl">Colour</span><div class="chips">${BCOLORS.map((c,i)=>`<label><input type="radio" name="color" id="bl-c${i}" value="${c}" ${cur===c?"checked":""}><span aria-label="Colour ${i+1}"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${c};vertical-align:-2px"></span></span></label>`).join("")}</div></div>
+    <div class="field"><span class="lbl">Colour</span><div class="chips">${BCOLORS.map((c,i)=>`<label><input type="radio" name="color" id="bl-c${i}" value="${c}" ${cur===c?"checked":""}><span aria-label="Colour ${i+1}"><span style="display:inline-block;width:14px;height:14px;border-radius:6px;background:${c};vertical-align:-2px"></span></span></label>`).join("")}</div></div>
     <button class="btn primary block" type="submit">${b?"Save":"Add building"}</button>
     ${b&&!used?(d.confirmDel?`<div class="confirm"><span>Delete ${esc(b.name)}?</span><div class="actions"><button class="btn sm danger" type="button" data-action="bldg-del" data-id="${esc(k)}">Delete</button><button class="btn sm" type="button" data-action="bldg-keep">Keep</button></div></div>`:`<button class="btn danger block" type="button" data-action="bldg-ask-del">Delete building</button>`):""}
     ${b&&used?`<p class="hint">This building has flats or records, so it can't be deleted. You can rename it.</p>`:""}
@@ -3703,8 +3713,8 @@ function hideLogin(){ ui.locked=false; $("lock-root").innerHTML=""; }
 function authLost(){ TOKEN=null; try{ localStorage.removeItem("rt_token"); }catch(_){} if(!ui.locked) showLogin("Please sign in again."); }
 async function loadAll(quiet){
   if(!quiet) $("view").innerHTML=skeletonHTML();
-  if(!S&&!quiet){ const sb=w=>`<span class="sk sk-dark" style="width:${w};height:16px"></span>`; $("side").innerHTML=`<div class="side-scroll"><div class="brand"><span class="sk sk-dark" style="width:34px;height:34px;border-radius:9px;flex:none"></span><div style="display:grid;gap:6px;flex:1">${sb("70%")}${sb("50%")}</div></div><div style="display:grid;gap:16px;padding:6px 10px">${["60%","55%","50%","45%"].map(sb).join("")}<span style="height:8px"></span>${["70%","80%","65%"].map(sb).join("")}<span style="height:8px"></span>${["55%","75%","45%"].map(sb).join("")}</div></div>`;
-    const ch=$("bchips"); if(ch) ch.innerHTML=["44px","110px","150px","120px"].map(w=>`<span class="sk" style="width:${w};height:34px;border-radius:99px;flex:none"></span>`).join("");
+  if(!S&&!quiet){ const sb=w=>`<span class="sk sk-dark" style="width:${w};height:16px"></span>`; $("side").innerHTML=`<div class="side-scroll"><div class="brand"><span class="sk sk-dark" style="width:34px;height:34px;border-radius:10px;flex:none"></span><div style="display:grid;gap:6px;flex:1">${sb("70%")}${sb("50%")}</div></div><div style="display:grid;gap:16px;padding:6px 10px">${["60%","55%","50%","45%"].map(sb).join("")}<span style="height:8px"></span>${["70%","80%","65%"].map(sb).join("")}<span style="height:8px"></span>${["55%","75%","45%"].map(sb).join("")}</div></div>`;
+    const ch=$("bchips"); if(ch) ch.innerHTML=["44px","110px","150px","120px"].map(w=>`<span class="sk" style="width:${w};height:34px;border-radius:999px;flex:none"></span>`).join("");
     const tb=$("tabbar"); if(tb) tb.innerHTML=Array.from({length:5},()=>`<span style="display:grid;justify-items:center;gap:5px;padding:4px 0"><span class="sk" style="width:22px;height:22px;border-radius:6px"></span><span class="sk" style="width:40px;height:10px"></span></span>`).join(""); }
   const r=await call("loadState");
   folderUrl=r.folderUrl||""; readableUrl=r.readableUrl||""; ui.kit=r.kit||null; ui.readableAt=r.readableAt||0; ME=r.me||null;
@@ -4462,8 +4472,8 @@ document.addEventListener("submit",async ev=>{
 (function(){ const s=document.createElement("div"); s.className="sbar"; s.setAttribute("aria-hidden","true"); document.body.appendChild(s);
   document.addEventListener("scroll",e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains("content")) s.classList.toggle("line",t.scrollTop>2); },true); })();
 // Eye button to show or hide what is typed in every password box.
-(function(){ const EYE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-  SHUT='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9"/><path d="M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
+(function(){ const EYE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  SHUT='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9"/><path d="M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
   const add=inp=>{ if(inp.dataset.eye) return; inp.dataset.eye="1"; const w=document.createElement("span"); w.className="pwwrap"; inp.parentNode.insertBefore(w,inp); w.appendChild(inp);
     const b=document.createElement("button"); b.type="button"; b.className="pweye"; b.innerHTML=EYE; b.setAttribute("aria-label","Show password");
     b.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); const show=inp.type==="password"; inp.type=show?"text":"password"; b.innerHTML=show?SHUT:EYE; b.setAttribute("aria-label",show?"Hide password":"Show password"); inp.focus(); });
